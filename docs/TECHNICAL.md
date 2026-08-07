@@ -11,7 +11,7 @@ $$
 After reparameterizing the three arms, the complete triod sweep can be written as the image of one arm:
 
 $$
-S=\left\{C(t)+s e^{it}:0\le t\le2\pi,\ 0\le s\le1\right\}.
+S=\lbrace C(t)+s e^{it}\mid 0\le t\le2\pi,\ 0\le s\le1\rbrace.
 $$
 
 The stored candidate specifies $C$ on $[0,\pi/12]$ by 97 control points and linear interpolation. Reflection and rotational symmetry extend it to 2,304 linear pieces over $[0,2\pi]$.

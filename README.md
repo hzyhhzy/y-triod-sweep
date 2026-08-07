@@ -1,14 +1,14 @@
-本项目>99%由gpt5.6sol完成，总耗时约3小时
-
 # A Low-Area Full Rotation of a Unit Y-Triod · [中文](README.zh-CN.md)
 
 This repository records a computer-assisted construction for the planar sweep of three unit arms meeting at $120^\circ$. The common endpoint may translate while the triod turns through a full revolution. The goal is to make the area covered by the moving triod as small as possible.
+
+**More than 99% of this project was completed by GPT-5.6-Sol, with a total working time of approximately three hours.**
 
 For a centre path $C(\theta)$, the moving triod and its swept set are
 
 $$
 Y_\theta=\bigcup_{k=0}^{2}
-\left\{C(\theta)+s e^{i(\theta+2\pi k/3)}:0\le s\le1\right\},
+\lbrace C(\theta)+s e^{i(\theta+2\pi k/3)} \mid 0\le s\le1\rbrace,
 \qquad
 S_C=\bigcup_{0\le\theta\le2\pi}Y_\theta.
 $$

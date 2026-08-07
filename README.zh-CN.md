@@ -1,14 +1,14 @@
-本项目>99%由gpt5.6sol完成，总耗时约3小时
-
 # 单位 Y 形三叉的低面积整周旋转 · [English](README.md)
 
 本仓库记录一个计算机辅助构造：三根长度为 1、夹角均为 $120^\circ$ 的线段共用一个端点；三叉转过一整圈时，公共端点可以同时平移，目标是尽量减小扫过区域的面积。
+
+**本项目>99%由gpt5.6sol完成，总耗时约3小时。**
 
 对公共端点轨迹 $C(\theta)$，运动三叉及其扫掠集写成
 
 $$
 Y_\theta=\bigcup_{k=0}^{2}
-\left\{C(\theta)+s e^{i(\theta+2\pi k/3)}:0\le s\le1\right\},
+\lbrace C(\theta)+s e^{i(\theta+2\pi k/3)} \mid 0\le s\le1\rbrace,
 \qquad
 S_C=\bigcup_{0\le\theta\le2\pi}Y_\theta.
 $$
