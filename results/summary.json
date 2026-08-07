@@ -1,0 +1,21 @@
+{
+  "problem": "minimum-area planar sweep of a rotating unit Y-triod with translatable common endpoint",
+  "candidate": "M96 D4-symmetric piecewise-linear centre path",
+  "status": "interval-certified conditional on the stored visibility cycle; not a global optimum proof",
+  "analytic_area_center": "1.7675370412041384742198365633666626230669499193657",
+  "conditional_area_interval": [
+    "1.76753704047941664323720217908329978246",
+    "1.767537041928860305202470947650025463674"
+  ],
+  "interval_width": "1.4494436619652687686e-9",
+  "rounds_to_7_decimal_places": "1.7675370",
+  "full_centre_path_segments": 2304,
+  "analytic_source_arcs": 2188,
+  "krawczyk_root_boxes": 712,
+  "exact_decimal_H_knot_connectors": 234,
+  "nonzero_exact_decimal_H_knot_connectors": 208,
+  "topology_oracle_intervals": 18432,
+  "crosscheck_oracle_intervals": 36864,
+  "crosscheck_analytic_area_difference": "4.86e-11",
+  "remaining_formal_step": "global interval visibility/preimage-count/no-hole certificate"
+}
