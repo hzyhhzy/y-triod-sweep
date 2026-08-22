@@ -12,4 +12,5 @@ dist/
 tmp_*.py
 Thumbs.db
 results/*.generated.json
+regular-stars/video-output/
 .DS_Store

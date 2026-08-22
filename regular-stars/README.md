@@ -175,6 +175,9 @@ python regular-stars/scripts/spike_diagnostics.py --q 128
 # Rebuild the standalone player (the output embeds all data and has no dependencies)
 python regular-stars/scripts/build_rotation_player.py
 node regular-stars/scripts/test_rotation_player.mjs
+
+# Render the four 15-second 2880x2160 motion videos
+python regular-stars/scripts/generate_rotation_videos.py
 ```
 
 Search and refinement entry points are
@@ -208,6 +211,7 @@ regular-stars/
     export_y_candidate.py                Y half-sector format conversion
     build_rotation_player.py             standalone-player generator
     test_rotation_player.mjs             offline interaction regression test
+    generate_rotation_videos.py          antialiased H.264 video renderer
     spike_diagnostics.py                 finite-scale morphology comparison
     validate_assets.py                   normalization and summary checks
   spike_diagnostics.json                 committed n = 4, 5, 6 comparison

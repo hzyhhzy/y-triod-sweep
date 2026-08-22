@@ -152,6 +152,9 @@ python regular-stars/scripts/spike_diagnostics.py --q 128
 # 重建单文件播放器（输出已内嵌全部数据，无外部依赖）
 python regular-stars/scripts/build_rotation_player.py
 node regular-stars/scripts/test_rotation_player.mjs
+
+# 渲染四段 15 秒、2880x2160 的运动视频
+python regular-stars/scripts/generate_rotation_videos.py
 ```
 
 搜索与精修入口为
@@ -185,6 +188,7 @@ regular-stars/
     export_y_candidate.py                Y 半扇区格式转换
     build_rotation_player.py             单文件播放器生成器
     test_rotation_player.mjs             离线交互回归测试
+    generate_rotation_videos.py          抗锯齿 H.264 视频渲染器
     spike_diagnostics.py                 有限尺度形态对比
     validate_assets.py                   归一化与摘要一致性检查
   spike_diagnostics.json                 已提交的 n = 4, 5, 6 对比
