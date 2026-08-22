@@ -1,0 +1,41 @@
+{
+  "status": "best numerical construction found in this study; not a proof of global optimality",
+  "normalization": "five rays of length 1 from a common centre",
+  "n_arms": 5,
+  "arm_length": 1.0,
+  "candidate_file": "candidate_unit_rays.json",
+  "motion_family": "sixfold-equivariant closed centre loop, reflection symmetry relaxed, free piecewise-linear orientation timing",
+  "m": 64,
+  "raw_swept_areas": {
+    "2": 2.2083385407631372,
+    "4": 2.2076277373792908,
+    "8": 2.2072987347895116,
+    "16": 2.2071521244483868,
+    "32": 2.2070833764470448,
+    "64": 2.2070500487007076,
+    "128": 2.2070336311225028,
+    "256": 2.2070254902777452,
+    "512": 2.2070214373103464
+  },
+  "extrapolation": {
+    "observed_last_error_ratio": 2.00861343206859,
+    "first_order_richardson": 2.2070173843429472,
+    "aitken_delta_squared": 2.2070174189547796,
+    "quadratic_in_inverse_q": 2.2070173953544076,
+    "spread_between_extrapolants": 3.4611832511188824e-8,
+    "reported_consensus": 2.2070173995507116,
+    "reported_to_seven_decimal_places": 2.2070174
+  },
+  "orientation_timing": {
+    "minimum_increment": 0.002396302494319505,
+    "maximum_increment": 0.029236377662350654,
+    "negative_increment_count": 0,
+    "monotonicity_was_constrained": false
+  },
+  "full_turn_check": {
+    "centre_loops_per_full_turn": 5,
+    "orientation_advance_per_closed_centre_loop_radians": 1.2566370614359172,
+    "total_lifted_orientation_advance_radians": 6.283185307179586,
+    "join_is_configuration_continuous": true
+  }
+}

@@ -138,6 +138,7 @@ results/
 scripts/
   replay_green.py                        high-precision closed-form replay
   verify_interval.py                     Krawczyk + interval Green verifier
+regular-stars/                            unit-ray n = 4, 5, 6 follow-up study
 .github/workflows/verify.yml             GitHub Actions replay
 SHA256SUMS                                release-file checksums
 ```
@@ -157,6 +158,15 @@ Accordingly, the narrow interval is rigorous **conditional on the stored visibil
 ## Data convention
 
 The decimal control points in `data/candidate_m96.json` are treated as exact input data. Symmetry extends the 97 points on $[0,\pi/12]$ to a 2,304-segment closed centre path.
+
+## Related four-, five-, and six-ray study
+
+The follow-up [`regular-stars/`](regular-stars/README.md) module uses the same
+unit-ray normalization as this Y-triod: every ray has length 1. Its current
+numerical construction upper bounds are approximately `2.0177317` for four
+rays, `2.2070174` for five rays, and `2.3165623` for six rays. The four-ray
+module additionally contains an exact rational certificate proving the
+secondary bound `A <= 2.019158376766653 < 2.02`.
 
 ## License
 

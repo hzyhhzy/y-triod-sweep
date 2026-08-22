@@ -1,0 +1,65 @@
+"""Fast consistency checks for the committed unit-ray candidates and summaries."""
+
+from __future__ import annotations
+
+import json
+import math
+from fractions import Fraction
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_candidate(n: int, directory: Path) -> tuple[dict, dict]:
+    candidate = load(directory / "candidate_unit_rays.json")
+    result = load(directory / "result.json")
+    if int(candidate["n_arms"]) != n or int(result["n_arms"]) != n:
+        raise ValueError(f"n mismatch in {directory}")
+    if float(candidate["arm_length"]) != 1.0 or float(result["arm_length"]) != 1.0:
+        raise ValueError(f"non-unit ray in {directory}")
+    knots = candidate["sector_knots_re_im"]
+    fractions = candidate["sector_orientation_fractions"]
+    if len(fractions) != len(knots) + 1:
+        raise ValueError(f"timing/centre length mismatch in {directory}")
+    if fractions[0] != 0.0 or fractions[-1] != 1.0:
+        raise ValueError(f"sector timing does not span [0,1] in {directory}")
+    full_turn = result["full_turn_check"]
+    total = (
+        int(full_turn["centre_loops_per_full_turn"])
+        * float(full_turn["orientation_advance_per_closed_centre_loop_radians"])
+    )
+    if abs(total - 2.0 * math.pi) > 1e-14:
+        raise ValueError(f"full-turn lift mismatch in {directory}")
+    return candidate, result
+
+
+def main() -> None:
+    cross, result4 = check_candidate(4, ROOT / "n4-cross")
+    candidate5, result5 = check_candidate(5, ROOT / "n5")
+    candidate6, result6 = check_candidate(6, ROOT / "n6")
+
+    if abs(float(cross["raw_checks"]["64"]) - float(result4["direct_union_areas"]["64"])) > 1e-12:
+        raise ValueError("four-ray q=64 area mismatch")
+    for candidate, result, label in ((candidate5, result5, "five"), (candidate6, result6, "six")):
+        for q in ("2", "4", "8", "16", "32"):
+            if abs(float(candidate["checks"][q]) - float(result["raw_swept_areas"][q])) > 1e-12:
+                raise ValueError(f"{label}-ray q={q} area mismatch")
+
+    verification = load(ROOT / "n4-cross" / "strict_verification.json")
+    exact_area = Fraction(verification["exact_area_fraction"])
+    mother_area = Fraction(verification["mother_certificate_area_fraction"])
+    if exact_area != 4 * mother_area:
+        raise ValueError("strict four-ray area was not scaled exactly by four")
+    if not exact_area < Fraction(101, 50) or not verification["verified"]:
+        raise ValueError("strict four-ray unit-ray target was not verified")
+
+    print("regular-star assets are internally consistent and use unit-length rays")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,19 @@
+{
+  "certificate_sha256": "e4b79a57a09b6eb63cae1f82d1a45566578604abdac4538e166ff434a6ad1441",
+  "normalization": "four rays of length 1; exact spatial scale 2 from the mother certificate",
+  "spatial_scale_from_certificate": 2,
+  "area_scale_from_certificate": 4,
+  "base_intervals": 6400,
+  "dense_intervals": 6400,
+  "outer_cells_checked": 12800,
+  "polygon_vertices": 3085,
+  "max_required_square_radius_exact": "416780950263558272000000000000000000000000/1000633381776459137071837971674475877181887303921",
+  "max_required_square_radius_decimal": "4.16517135900096183e-07",
+  "mother_certificate_area_fraction": "201915837676665297256871/400000000000000000000000",
+  "exact_area_fraction": "201915837676665297256871/100000000000000000000000",
+  "exact_area_decimal": "2.019158376766653",
+  "target_fraction": "101/50",
+  "strict_gap_fraction": "84162323334702743129/100000000000000000000000",
+  "strict_gap_decimal": "0.000841623233347",
+  "verified": true
+}

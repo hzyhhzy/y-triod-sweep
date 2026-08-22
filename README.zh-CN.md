@@ -133,6 +133,7 @@ results/
 scripts/
   replay_green.py                        高精度闭式重放
   verify_interval.py                     Krawczyk 与区间 Green 验证器
+regular-stars/                            单位射线 n = 4, 5, 6 后续研究
 .github/workflows/verify.yml             GitHub Actions 自动复算
 SHA256SUMS                                发布文件校验和
 ```
@@ -152,6 +153,13 @@ SHA256SUMS                                发布文件校验和
 ## 数据约定
 
 `data/candidate_m96.json` 中的十进制控制点被视为精确输入。定义在 $[0,\pi/12]$ 上的 97 个点通过对称性扩展为一条包含 2,304 段的闭合中心轨迹。
+
+## 四、五、六射线的后续研究
+
+后续的 [`regular-stars/`](regular-stars/README.zh-CN.md) 模块与本 Y 形三叉
+采用相同归一化：每条射线长度均为 1。当前数值构造上界分别约为：四射线
+`2.0177317`、五射线 `2.2070174`、六射线 `2.3165623`。其中四射线还附有
+精确有理证书，严格证明次要上界 `A <= 2.019158376766653 < 2.02`。
 
 ## 许可证
 

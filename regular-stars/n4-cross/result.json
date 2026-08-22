@@ -1,0 +1,49 @@
+{
+  "status": "best numerical construction found in this study; not a proof of global optimality",
+  "normalization": "four rays of length 1 from a common centre",
+  "n_arms": 4,
+  "arm_length": 1.0,
+  "candidate_file": "candidate_unit_rays.json",
+  "motion_family": "fivefold-equivariant closed centre loop with non-monotone lifted orientation",
+  "m": 20,
+  "direct_union_areas": {
+    "64": 2.018980546723112,
+    "128": 2.018344318274036,
+    "256": 2.0180292710376437,
+    "512": 2.0178728707064737,
+    "1024": 2.0177996066512276,
+    "2048": 2.017764988414366
+  },
+  "extrapolation": {
+    "first_order_last_two": 2.0177303701775045,
+    "quadratic_in_inverse_q_last_three": 2.0177317127046783,
+    "reported_numerical_area": 2.0177317
+  },
+  "critical_curve_radial_crosscheck": {
+    "32": 2.0178598877362757,
+    "64": 2.0178573583374764,
+    "128": 2.017856733259378,
+    "256": 2.0178565777662287,
+    "512": 2.017856538232376
+  },
+  "rigorous_secondary_result": {
+    "certificate_file": "cross_strict_certificate_base_half_length.json",
+    "verifier_file": "verify_unit_certificate.py",
+    "exact_outer_area_fraction": "201915837676665297256871/100000000000000000000000",
+    "exact_outer_area_decimal": "2.01915837676665297256871",
+    "strict_target": 2.02,
+    "verified": true
+  },
+  "orientation_timing": {
+    "monotonic": false,
+    "minimum_sector_angle_degrees_approximately": -1.0044,
+    "maximum_sector_angle_degrees_approximately": 19.0044,
+    "negative_timing_intervals": 10
+  },
+  "full_turn_check": {
+    "centre_loops_per_full_turn": 4,
+    "orientation_advance_per_closed_centre_loop_radians": 1.5707963267948966,
+    "total_lifted_orientation_advance_radians": 6.283185307179586,
+    "join_is_configuration_continuous": true
+  }
+}
