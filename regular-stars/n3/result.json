@@ -1,0 +1,32 @@
+{
+  "status": "best numerical construction found in this study; not a proof of global optimality",
+  "normalization": "three rays of length 1 from a common centre",
+  "n_arms": 3,
+  "arm_length": 1.0,
+  "candidate_file": "candidate_unit_rays.json",
+  "motion_family": "fourfold-equivariant closed centre loop with monotone lifted orientation",
+  "reported_numerical_area": 1.767514234295329,
+  "high_resolution_topology_checks": {
+    "18432_intervals": 1.7675142342953296,
+    "36864_intervals": 1.7675142342953292,
+    "failed_intersections": 0,
+    "maximum_intersection_residual": 1.62e-15
+  },
+  "certified_secondary_result": {
+    "candidate": "the separate interval-checked baseline",
+    "area_center": "1.76753704120413847422",
+    "conditional_interval_lower": "1.76753704047941664324",
+    "conditional_interval_upper": "1.76753704192886030520"
+  },
+  "orientation_timing": {
+    "monotonic": true,
+    "minimum_half_sector_fraction_step": 0.005038079109518867,
+    "negative_timing_intervals": 0
+  },
+  "full_turn_check": {
+    "centre_loops_per_full_turn": 3,
+    "orientation_advance_per_closed_centre_loop_radians": 2.0943951023931953,
+    "total_lifted_orientation_advance_radians": 6.283185307179586,
+    "join_is_configuration_continuous": true
+  }
+}

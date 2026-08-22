@@ -1,36 +1,61 @@
-# Low-area rotations of regular unit-ray stars, n = 4, 5, 6 · [中文](README.zh-CN.md)
+# Low-area rotations of regular unit-ray stars, n = 3, 4, 5, 6 · [中文](README.zh-CN.md)
 
-This module records the follow-up study of regular stars with four, five, and
-six rays. **Every ray has length 1.** Historical searches used length `0.5`;
-the committed centre paths are enlarged by exactly 2 and every reported area
-is enlarged by exactly 4. No headline table mixes the two normalizations.
+This module puts the three-, four-, five-, and six-ray constructions in one
+format. **Every ray has length 1.** Historical searches for `n = 4,5,6` used
+length `0.5`; those centre paths are enlarged by exactly 2 and their reported
+areas by exactly 4. No headline table mixes the two normalizations.
 
-For `n` rays, the moving set is
+For path progress `p`, the moving set is
 
 $$
-X_{n,\theta}=\bigcup_{k=0}^{n-1}
-\left\{c(\theta)+s e^{i(\theta+2\pi k/n)}:0\le s\le1\right\}.
+X_{n,p}=\bigcup_{k=0}^{n-1}
+\left\{c(p)+s e^{i(\phi(p)+2\pi k/n)}:0\le s\le1\right\}.
 $$
 
 ## Current results
 
 | Rays | Best reported area | Status | Orientation behaviour |
 |---:|---:|---|---|
+| 3 | **approximately 1.7675142** | analytic/topology-checked numerical upper-bound candidate | strictly increasing |
 | 4 | **approximately 2.0177317** | high-resolution numerical upper-bound candidate | non-monotone; short backtracking is essential in this basin |
 | 4 | **at most 2.019158376766653** | rigorous computer-assisted upper bound | exact rational certificate; secondary result |
 | 5 | **approximately 2.2070174** | high-resolution numerical upper-bound candidate | strictly increasing, although not constrained |
 | 6 | **approximately 2.3165623** | high-resolution numerical upper-bound candidate | strictly increasing, although not constrained |
 
-The four-ray numerical value is the main four-ray conclusion. The slightly
-larger certified value is kept separately because it proves, without relying
-on floating-point sampling or extrapolation, that a unit-ray cross can make a
+The three-ray study separately retains an interval-checked baseline at
+`1.7675370`. The four-ray numerical value is the main four-ray conclusion; its
+slightly larger certified value is kept separately because it proves, without
+floating-point sampling or extrapolation, that a unit-ray cross can make a
 literal full turn with swept area below `2.02`.
 
-![Best four-ray numerical candidate](figures/n4-cross.png)
+<table>
+  <tr>
+    <td align="center"><strong>3 unit rays</strong><br><img src="figures/n3.png" alt="Numerical sweep candidate for three unit rays" width="230"></td>
+    <td align="center"><strong>4 unit rays</strong><br><img src="figures/n4-cross.png" alt="Numerical sweep candidate for four unit rays" width="230"></td>
+    <td align="center"><strong>5 unit rays</strong><br><img src="figures/n5.png" alt="Numerical sweep candidate for five unit rays" width="230"></td>
+    <td align="center"><strong>6 unit rays</strong><br><img src="figures/n6.png" alt="Numerical sweep candidate for six unit rays" width="230"></td>
+  </tr>
+</table>
 
-![Best five-ray numerical candidate](figures/n5.png)
+The standalone [path player](rotation-player.html) uses path progress, not
+angle, as its slider coordinate. Its default **One centre loop** mode maps the
+whole slider to one closed centre loop and a `360°/n` lifted turn. Switching
+that mode off maps the slider to `n` repetitions and a literal `360°` material
+turn. The displayed angle has seven decimal places; wheel zoom, drag pan, and a
+view-reset button make the four-ray reversals easier to inspect. Mode changes
+remap the current phase without changing the pose, and wheel zoom is capped at
+`1024×`.
 
-![Best six-ray numerical candidate](figures/n6.png)
+## Three rays
+
+The current numerical candidate has analytic fixed-topology area
+`1.767514234295329`. Fresh 18,432- and 36,864-interval topology reconstructions
+both had zero failed intersections and agreed in the last 15 decimal places.
+Its common-format file is obtained by reflecting the stored half-sector into
+one 30-degree orientation sector; four copies close the centre after a
+`2π/3` orientation advance, and three repetitions give a literal full turn.
+The separate interval-checked baseline and its exact scope remain documented
+in the repository's main README and `docs/TECHNICAL.md`.
 
 ## Four rays: why the boundary is more complicated
 
@@ -146,6 +171,10 @@ python regular-stars/scripts/evaluate_highres.py \
 python regular-stars/scripts/plot_candidate.py \
   regular-stars/n5/candidate_unit_rays.json regular-stars/figures/n5.generated.png
 python regular-stars/scripts/spike_diagnostics.py --q 128
+
+# Rebuild the standalone player (the output embeds all data and has no dependencies)
+python regular-stars/scripts/build_rotation_player.py
+node regular-stars/scripts/test_rotation_player.mjs
 ```
 
 Search and refinement entry points are
@@ -157,6 +186,10 @@ Search and refinement entry points are
 
 ```text
 regular-stars/
+  rotation-player.html                   standalone path-progress player
+  n3/
+    candidate_unit_rays.json             best Y-triod motion in common format
+    result.json                          numerical and baseline summary
   n4-cross/
     candidate_unit_rays.json             best numerical motion
     result.json                          normalized convergence summary
@@ -172,11 +205,16 @@ regular-stars/
     asymmetric_refine.py                 reflection-relaxed descent
     evaluate_highres.py                  convergence and extrapolation
     plot_candidate.py                    static figure generation
+    export_y_candidate.py                Y half-sector format conversion
+    build_rotation_player.py             standalone-player generator
+    test_rotation_player.mjs             offline interaction regression test
     spike_diagnostics.py                 finite-scale morphology comparison
     validate_assets.py                   normalization and summary checks
   spike_diagnostics.json                 committed n = 4, 5, 6 comparison
 ```
 
-Only the secondary four-ray bound is rigorously certified. All three headline
+Only the secondary four-ray bound is unconditionally certified by the exact
+outer-cell certificate; the narrow three-ray baseline interval is conditional
+on its stored visibility cycle. All four headline
 numerical values are construction upper-bound candidates, with no claim of
 global optimality.

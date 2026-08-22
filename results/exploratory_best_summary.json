@@ -1,0 +1,15 @@
+{
+  "status": "exploratory numerical analytic result; not interval-certified",
+  "baseline_candidate": "data\\candidate_m96.json",
+  "baseline_area": 1.7675370412041385,
+  "candidate": "data\\candidate_m96_joint_center5_r1em5.json",
+  "topology": "results\\topology_joint_center5_r1em5_n36864.json",
+  "area": 1.7675142342953292,
+  "improvement": 2.2806908809291926e-05,
+  "topology_oracle_n": 36864,
+  "source_arcs": 2487,
+  "max_root_residual": 1.6136471996107275e-15,
+  "failed_intersections": 0,
+  "minimum_half_timing_step": 0.005038079109518867,
+  "orientation_backtracking_intervals": 0
+}

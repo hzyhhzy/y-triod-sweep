@@ -1,19 +1,69 @@
-# A Low-Area Full Rotation of a Unit Y-Triod · [中文](README.zh-CN.md)
+# Low-Area Full Rotations of Regular Unit-Ray Stars, n = 3, 4, 5, 6 · [中文](README.zh-CN.md)
 
-This repository records a computer-assisted construction for the planar sweep of three unit arms meeting at $120^\circ$. The common endpoint may translate while the triod turns through a full revolution. The goal is to make the area covered by the moving triod as small as possible.
+This repository records computer-assisted constructions for regular planar stars
+with three, four, five, or six rays. Every ray has length 1, all rays share one
+endpoint, and that endpoint may translate while the star makes a literal full
+turn. The goal is to minimize the area covered during the motion.
 
-**More than 99% of this project was completed by GPT-5.6-Sol, with a total working time of approximately three hours.**
+**More than 99% of this project was completed by GPT-5.6-Sol, with a total working time of approximately 24 hours.**
 
-For a centre path $C(\theta)$, the moving triod and its swept set are
+Path progress $p$ is deliberately kept separate from the lifted orientation
+$\phi(p)$; in particular, $\phi$ is not required to be monotone. For $n$ rays,
+the moving star and its swept set are
 
 $$
-Y_\theta=\bigcup_{k=0}^{2}
-\lbrace C(\theta)+s e^{i(\theta+2\pi k/3)} \mid 0\le s\le1\rbrace,
-\qquad
-S_C=\bigcup_{0\le\theta\le2\pi}Y_\theta.
+X_{n,p}=\bigcup_{k=0}^{n-1}
+\left\{C(p)+s e^{i(\phi(p)+2\pi k/n)}:0\le s\le1\right\},
+\qquad S=\bigcup_{0\le p\le1}X_{n,p}.
 $$
 
-For the stored visible-boundary cycle, the current construction has analytic Green area
+## Current constructions
+
+All headline values use unit-length rays. They are construction areas, hence
+upper-bound candidates; no row claims global optimality.
+
+| Rays | Main reported area | Numerical/certification status | Lifted orientation in the stored candidate |
+|---:|---:|---|---|
+| 3 | **approximately 1.7675142** | high-resolution analytic/topology-checked numerical candidate; separate interval-checked baseline at `1.7675370` | strictly increasing |
+| 4 | **approximately 2.0177317** | high-resolution numerical candidate; separate exact construction proves `< 2.02` | non-monotone, with short retreats and overshoots |
+| 5 | **approximately 2.2070174** | high-resolution numerical candidate | strictly increasing, although not constrained |
+| 6 | **approximately 2.3165623** | high-resolution numerical candidate | strictly increasing, although not constrained |
+
+<table>
+  <tr>
+    <td align="center"><strong>3 unit rays</strong><br><img src="regular-stars/figures/n3.png" alt="Numerical sweep candidate for three unit rays" width="230"></td>
+    <td align="center"><strong>4 unit rays</strong><br><img src="regular-stars/figures/n4-cross.png" alt="Numerical sweep candidate for four unit rays" width="230"></td>
+    <td align="center"><strong>5 unit rays</strong><br><img src="regular-stars/figures/n5.png" alt="Numerical sweep candidate for five unit rays" width="230"></td>
+    <td align="center"><strong>6 unit rays</strong><br><img src="regular-stars/figures/n6.png" alt="Numerical sweep candidate for six unit rays" width="230"></td>
+  </tr>
+</table>
+
+The standalone [path player](regular-stars/rotation-player.html) shows the
+actual centre motion and a tagged material ray for all four constructions. Its
+slider is path progress rather than angle, so it faithfully represents the
+four-ray backtracking. By default the slider traverses one closed centre loop,
+which advances the lifted orientation by `360°/n`; turn off **One centre loop**
+to display the `n` repeated loops of a literal `360°` material turn. Angles are
+shown to seven decimal places; switching modes remaps the current phase so the
+pose does not jump. The canvas supports wheel zoom up to `1024×`, drag pan, and
+view reset. Download the single HTML file and open it locally.
+
+## Why the four-ray shape looks different
+
+The stored three-, five-, and six-ray candidates have strictly increasing
+orientation schedules. Their macroscopic outlines are consequently relatively
+simple piecewise-smooth lobes with isolated cusps. The best four-ray numerical
+candidate instead couples a fivefold-equivariant centre loop to a non-monotone
+schedule: in each `18°` fundamental sector the lifted angle retreats to about
+`-1.0044°`, overshoots to about `19.0044°`, and returns to `18°`. Those reversals
+reorder the visible tip and fold-envelope branches, producing narrow wedges,
+sharp corners, and many short boundary switches. This is an observation about
+the best candidates found here—not a theorem that even ray counts must be spiky.
+
+## Three rays: numerical improvement and certified baseline
+
+For the stored, interval-checked three-ray baseline visibility cycle, the
+analytic Green area is
 
 $$
 A \approx 1.76753704120413847422.
@@ -21,9 +71,58 @@ $$
 
 This is below the $1.7678$ benchmark that motivated the computation by about $2.63\times10^{-4}$. It is a **candidate upper-bound construction**, not a proof of the global minimum; the precise certification scope is stated below.
 
-![Analytic boundary of the current sweep](figures/analytic-boundary.png)
+### Current three-ray numerical candidate (not interval-certified)
 
-## Main result
+After the certified seed was prepared, a larger local search was run in which both the
+centre path and the orientation timing were variables. The best checked exploratory
+candidate currently stored is
+[`data/candidate_m96_joint_center5_r1em5.json`](data/candidate_m96_joint_center5_r1em5.json),
+with analytic fixed-topology Green area
+
+$$
+\boxed{A_{\mathrm{exp}}\approx1.767514234295329}.
+$$
+
+Relative to the certified seed centre value, this is an improvement of
+
+$$
+1.76753704120413847422-1.7675142342953292
+\approx \boxed{0.000022806908809}.
+$$
+
+![Certified seed and exploratory boundary comparison](figures/exploratory-boundary-comparison.png)
+
+This candidate was checked by independently rebuilding its visible boundary at
+18,432 and 36,864 oracle intervals. Both runs had zero failed intersections and
+gave respectively `1.7675142342953296` and `1.7675142342953292`; the latter cycle
+contains 2,487 source arcs and has maximum intersection residual
+$1.62\times10^{-15}$. These are strong numerical topology checks, but no interval
+certificate has yet been generated for this new cycle.
+
+The search alternated the following operations:
+
+1. Differentiate the elementary $P/H/R$ Green integral on the current visible
+   topology with respect to 192 centre-path coordinates.
+2. Differentiate it with respect to 95 interior half-sector orientation times.
+3. Take a small trust-region step, then discard or accept it only after a fresh
+   polygonal sweep and a fresh analytic topology extraction.
+
+The best timing remains strictly monotone: its smallest half-sector increment is
+$0.0050380791$, with no backtracking interval. Its outline is still the same
+four-cusped shape at macroscopic scale. The added complexity consists of many
+short switches among tip curves $P$, fold envelopes $H$, and radial seams near
+the cusps—not cross-like large forks or whiskers.
+
+Large non-monotone tests were negative. The least damaging deliberately inserted
+backtracking pulse increased the area by about $0.029$, and a 23-variable joint
+CMA-ES search made 651 fresh union evaluations without beating its monotone seed.
+This does **not** prove that every complex or backtracking motion is inferior, but
+it gives no support for a reduction as large as $0.01$ from this search family.
+
+Machine-readable diagnostics are in
+[`results/exploratory_best_summary.json`](results/exploratory_best_summary.json).
+
+### Interval-checked three-ray baseline
 
 For the boundary cycle stored in this repository, 712 nontrivial curve intersections are isolated with two-dimensional Krawczyk boxes and the Green integral is evaluated with outward-rounded interval arithmetic:
 
@@ -50,7 +149,7 @@ to seven digits after the decimal point.
 | Maximum Krawczyk contraction | $8.12\times10^{-9}$ |
 | Conditional interval width | $1.45\times10^{-9}$ |
 
-## Why the final boundary is not a polygon
+### Why the three-ray analytic boundary is not a polygon
 
 On one linear centre-path segment, write
 
@@ -94,7 +193,7 @@ Both $P$ and $H$ have elementary antiderivatives on each branch. The final verif
 
 See [Technical method](docs/TECHNICAL.md) for the derivation.
 
-## Reproduce the calculation
+### Reproduce the three-ray calculation
 
 Python 3.10 or newer is recommended.
 
@@ -125,25 +224,31 @@ Expected certified enclosure:
 ```text
 data/
   candidate_m96.json                    centre-path control points
+  candidate_m96_joint_center5_r1em5.json best exploratory centre/timing candidate
   boundary_cycle_n18432.json            primary analytic boundary cycle
 docs/
   TECHNICAL.md                           detailed method and proof status
   TECHNICAL.zh-CN.md                     Chinese technical notes
 figures/
   analytic-boundary.png
+  exploratory-boundary-comparison.png   seed versus exploratory boundary
 results/
+  exploratory_best_summary.json         exploratory result and validation scope
   interval_certificate.json             committed interval certificate
   summary.json                           concise machine-readable result
   topology_crosscheck.json               independent probe summary
 scripts/
   replay_green.py                        high-precision closed-form replay
   verify_interval.py                     Krawczyk + interval Green verifier
-regular-stars/                            unit-ray n = 4, 5, 6 follow-up study
+regular-stars/                            unit-ray n = 3, 4, 5, 6 study
+  rotation-player.html                   standalone one-loop/full-turn path player
+  figures/n3.png ... n6.png              matching four-panel sweep figures
+  n3/ ... n6/                             normalized candidates and results
 .github/workflows/verify.yml             GitHub Actions replay
 SHA256SUMS                                release-file checksums
 ```
 
-## Proof status and limitations
+## Three-ray proof status and limitations
 
 The following parts are interval-certified:
 
@@ -155,18 +260,17 @@ One global condition remains: the visibility and cyclic order of the 2,188 arcs 
 
 Accordingly, the narrow interval is rigorous **conditional on the stored visibility cycle** and is very strongly cross-checked, but this repository does not yet claim a fully unconditional computer-assisted proof. It also makes no claim of global optimality.
 
-## Data convention
+## Three-ray data convention
 
 The decimal control points in `data/candidate_m96.json` are treated as exact input data. Symmetry extends the 97 points on $[0,\pi/12]$ to a 2,304-segment closed centre path.
 
-## Related four-, five-, and six-ray study
+## Regular-star data and code
 
-The follow-up [`regular-stars/`](regular-stars/README.md) module uses the same
-unit-ray normalization as this Y-triod: every ray has length 1. Its current
-numerical construction upper bounds are approximately `2.0177317` for four
-rays, `2.2070174` for five rays, and `2.3165623` for six rays. The four-ray
-module additionally contains an exact rational certificate proving the
-secondary bound `A <= 2.019158376766653 < 2.02`.
+The [`regular-stars/`](regular-stars/README.md) module places all four ray counts
+in one unit-ray format. It contains the normalized candidates, result JSON,
+matching renderings, common search/refinement/evaluation code, the standalone
+player, and the exact secondary four-ray certificate
+`A <= 2.019158376766653 < 2.02`.
 
 ## License
 

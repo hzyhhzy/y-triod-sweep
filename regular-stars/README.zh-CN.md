@@ -1,34 +1,55 @@
-# 正则单位射线星形的低面积旋转：四、五、六射线 · [English](README.md)
+# 正则单位射线星形的低面积旋转：三、四、五、六射线 · [English](README.md)
 
-本模块记录四、五、六射线正则星形的后续研究。**每条射线的长度统一为
-1**。历史搜索使用长度 `0.5`；这里提交的中心轨迹已精确放大 2 倍，所有
-面积精确乘 4，主结果表不会混用两种归一化。
+本模块把三、四、五、六射线正则星形放进同一格式。**每条射线的长度统一
+为 1**。历史上的 `n = 4,5,6` 搜索使用长度 `0.5`；这里提交的相应中心
+轨迹已精确放大 2 倍，面积精确乘 4，主结果表不会混用两种归一化。
 
-对 `n` 条射线，运动图形写成
+对路径进度 `p`，运动图形写成
 
 $$
-X_{n,\theta}=\bigcup_{k=0}^{n-1}
-\left\{c(\theta)+s e^{i(\theta+2\pi k/n)}:0\le s\le1\right\}.
+X_{n,p}=\bigcup_{k=0}^{n-1}
+\left\{c(p)+s e^{i(\phi(p)+2\pi k/n)}:0\le s\le1\right\}.
 $$
 
 ## 当前结果
 
 | 射线数 | 当前最好面积 | 严格性 | 姿态角行为 |
 |---:|---:|---|---|
+| 3 | **约 1.7675142** | 解析／拓扑复核数值上界候选 | 严格递增 |
 | 4 | **约 2.0177317** | 高分辨率数值上界候选 | 非单调；该盆地中短暂回转是关键 |
 | 4 | **至多 2.019158376766653** | 严格的计算机辅助上界 | 精确有理证书；次要结论 |
 | 5 | **约 2.2070174** | 高分辨率数值上界候选 | 优化时未强制，但结果严格递增 |
 | 6 | **约 2.3165623** | 高分辨率数值上界候选 | 优化时未强制，但结果严格递增 |
 
-四射线以较小的 **2.0177317 数值结果为主结论**。较大的严格证书单独
-保留，因为它无需浮点采样或外推，严格证明单位射线十字可以真正转一整圈，
-且扫掠面积小于 `2.02`。
+三射线另行保留 `1.7675370` 的区间检验基准。四射线以较小的
+**2.0177317 数值结果为主结论**；较大的严格证书单独保留，因为它无需
+浮点采样或外推，严格证明单位射线十字可以真正转一整圈，且扫掠面积小于
+`2.02`。
 
-![四射线最佳数值候选](figures/n4-cross.png)
+<table>
+  <tr>
+    <td align="center"><strong>3 条单位射线</strong><br><img src="figures/n3.png" alt="三条单位射线的数值扫掠候选" width="230"></td>
+    <td align="center"><strong>4 条单位射线</strong><br><img src="figures/n4-cross.png" alt="四条单位射线的数值扫掠候选" width="230"></td>
+    <td align="center"><strong>5 条单位射线</strong><br><img src="figures/n5.png" alt="五条单位射线的数值扫掠候选" width="230"></td>
+    <td align="center"><strong>6 条单位射线</strong><br><img src="figures/n6.png" alt="六条单位射线的数值扫掠候选" width="230"></td>
+  </tr>
+</table>
 
-![五射线最佳数值候选](figures/n5.png)
+单文件[路径播放器](rotation-player.html)以路径进度而不是角度作为滑块坐标。
+默认开启“单次中心环”，整条滑杆对应一个闭合中心环和 `360°/n` 的提升角；
+关闭该开关后，滑杆才对应中心环重复 `n` 遍、材料射线真正转满 `360°`。
+角度显示到小数点后七位；还可用滚轮缩放、拖动平移和“视图复位”观察
+四射线的回转细节。切换模式时会自动换算进度、保持当前姿态不变；滚轮
+最大可放大到 `1024×`。
 
-![六射线最佳数值候选](figures/n6.png)
+## 三射线
+
+当前数值候选的固定拓扑解析面积为 `1.767514234295329`。重新进行的
+18,432 与 36,864 区间拓扑重建都没有失败交点，所得面积在小数点后
+15 位一致。公共格式文件把保存的半扇区反射成一个 30 度姿态扇区；四个
+复制段在姿态前进 `2π/3` 后闭合中心，再重复三次即得到真正整周旋转。
+独立的区间检验基准及其严格性范围仍见主 README 与
+`docs/TECHNICAL.zh-CN.md`。
 
 ## 四射线：为什么边界更复杂
 
@@ -127,6 +148,10 @@ python regular-stars/scripts/evaluate_highres.py \
 python regular-stars/scripts/plot_candidate.py \
   regular-stars/n5/candidate_unit_rays.json regular-stars/figures/n5.generated.png
 python regular-stars/scripts/spike_diagnostics.py --q 128
+
+# 重建单文件播放器（输出已内嵌全部数据，无外部依赖）
+python regular-stars/scripts/build_rotation_player.py
+node regular-stars/scripts/test_rotation_player.mjs
 ```
 
 搜索与精修入口为
@@ -138,6 +163,10 @@ python regular-stars/scripts/spike_diagnostics.py --q 128
 
 ```text
 regular-stars/
+  rotation-player.html                   单文件路径进度播放器
+  n3/
+    candidate_unit_rays.json             公共格式的最佳 Y 形三叉轨迹
+    result.json                          数值结果与基准摘要
   n4-cross/
     candidate_unit_rays.json             最佳数值轨迹
     result.json                          单位射线收敛摘要
@@ -153,10 +182,14 @@ regular-stars/
     asymmetric_refine.py                 放开镜面对称的精修
     evaluate_highres.py                  收敛与外推
     plot_candidate.py                    静态绘图
+    export_y_candidate.py                Y 半扇区格式转换
+    build_rotation_player.py             单文件播放器生成器
+    test_rotation_player.mjs             离线交互回归测试
     spike_diagnostics.py                 有限尺度形态对比
     validate_assets.py                   归一化与摘要一致性检查
   spike_diagnostics.json                 已提交的 n = 4, 5, 6 对比
 ```
 
-只有四射线的次要上界通过严格证书。三个主数值均是构造上界候选，不声称
+只有四射线的次要上界由精确外包单元证书无条件认证；三射线的窄基准区间
+以已保存可见边界循环正确为条件。四个主数值均是构造上界候选，不声称
 全局最优。

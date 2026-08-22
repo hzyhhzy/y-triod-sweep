@@ -61,7 +61,8 @@ def main() -> None:
     axis.set_title(f"{n} unit rays — numerical sweep candidate", fontsize=12)
     figure.tight_layout(pad=0.6)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(args.output, bbox_inches="tight", facecolor="white")
+    # Keep a fixed square canvas so README comparison panels align exactly.
+    figure.savefig(args.output, facecolor="white")
     plt.close(figure)
     print(json.dumps({"output": str(args.output), "render_q": args.q, "raw_area": float(geometry.area)}))
 

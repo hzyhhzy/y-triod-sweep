@@ -1,4 +1,4 @@
-"""Fast consistency checks for the committed unit-ray candidates and summaries."""
+"""Fast consistency checks for the stored unit-ray candidates and summaries."""
 
 from __future__ import annotations
 
@@ -39,10 +39,15 @@ def check_candidate(n: int, directory: Path) -> tuple[dict, dict]:
 
 
 def main() -> None:
+    candidate3, result3 = check_candidate(3, ROOT / "n3")
     cross, result4 = check_candidate(4, ROOT / "n4-cross")
     candidate5, result5 = check_candidate(5, ROOT / "n5")
     candidate6, result6 = check_candidate(6, ROOT / "n6")
 
+    if bool(candidate3["allows_backtracking"]) or not result3["orientation_timing"]["monotonic"]:
+        raise ValueError("three-ray timing should be strictly increasing")
+    if abs(float(result3["reported_numerical_area"]) - 1.767514234295329) > 1e-15:
+        raise ValueError("three-ray reported area mismatch")
     if abs(float(cross["raw_checks"]["64"]) - float(result4["direct_union_areas"]["64"])) > 1e-12:
         raise ValueError("four-ray q=64 area mismatch")
     for candidate, result, label in ((candidate5, result5, "five"), (candidate6, result6, "six")):
