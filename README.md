@@ -317,7 +317,6 @@ multi-shape-envelope-search/              current joint search and portable eval
 n4-envelope-search/                       improved cross and fold-aware search
 star-spike-structure/                     spike searches, theory proofs and tests
 docs/history/                            previous README text, figures and builder fixes
-.github/workflows/verify.yml             GitHub Actions replay
 SHA256SUMS                                release-file checksums
 ```
 

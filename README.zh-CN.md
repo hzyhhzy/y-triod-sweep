@@ -289,7 +289,6 @@ multi-shape-envelope-search/              当前联合优化与独立评估器
 n4-envelope-search/                       改进十字与折叠包络搜索
 star-spike-structure/                     尖刺研究、理论证明及测试
 docs/history/                            旧 README、图片及已有修复的快照
-.github/workflows/verify.yml             GitHub Actions 自动复算
 SHA256SUMS                                发布文件校验和
 ```
 
