@@ -1,0 +1,10 @@
+{
+  "q": 2048,
+  "chord_hulls_area": 2.205402137584248,
+  "endpoint_interpolation_bound": 4.8628398419741903e-11,
+  "floating_outer_cover_area": 2.205402139197151,
+  "buffer_radius": 1.4880764374363621e-10,
+  "formal_certificate": false,
+  "seconds": 42.32392690004781,
+  "source": "five-ray-followups/from4_best32.json"
+}

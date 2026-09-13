@@ -1,0 +1,26 @@
+{
+  "candidate": "n4-envelope-search/joint20_basin.json",
+  "rows": [
+    {
+      "q": 32,
+      "area": 2.0167810060859783,
+      "seconds": 0.1383828999241814,
+      "valid": true,
+      "type": "Polygon"
+    },
+    {
+      "q": 64,
+      "area": 2.0167790310411435,
+      "seconds": 0.2860458000795916,
+      "valid": true,
+      "type": "Polygon"
+    },
+    {
+      "q": 128,
+      "area": 2.016778543247702,
+      "seconds": 0.45636940002441406,
+      "valid": true,
+      "type": "Polygon"
+    }
+  ]
+}

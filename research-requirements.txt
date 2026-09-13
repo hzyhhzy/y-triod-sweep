@@ -1,0 +1,5 @@
+-r regular-stars/requirements.txt
+scipy>=1.15
+threadpoolctl>=3.0
+sympy>=1.13
+mpmath>=1.3

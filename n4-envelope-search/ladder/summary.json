@@ -1,0 +1,67 @@
+[
+  {
+    "run": 0,
+    "delta": 0,
+    "calls": 132,
+    "best": 2.0169947871041534,
+    "seconds": 6.127919499995187,
+    "message": "Optimization terminated successfully",
+    "convergence": {
+      "32": 2.016966561062188,
+      "64": 2.016959900476246,
+      "128": 2.016958268768314
+    }
+  },
+  {
+    "run": 1,
+    "delta": -0.01,
+    "calls": 584,
+    "best": 2.017001854399848,
+    "seconds": 24.43312750000041,
+    "message": "Optimization terminated successfully",
+    "convergence": {
+      "32": 2.016973726409401,
+      "64": 2.01696707748347,
+      "128": 2.016965445367344
+    }
+  },
+  {
+    "run": 2,
+    "delta": 0.01,
+    "calls": 809,
+    "best": 2.016997634403037,
+    "seconds": 31.793751399964094,
+    "message": "Optimization terminated successfully",
+    "convergence": {
+      "32": 2.016969365110174,
+      "64": 2.01696275063636,
+      "128": 2.0169611230190343
+    }
+  },
+  {
+    "run": 3,
+    "delta": -0.025,
+    "calls": 900,
+    "best": 2.0169985840065876,
+    "seconds": 38.09982170001604,
+    "message": "Optimization terminated successfully",
+    "convergence": {
+      "32": 2.01697010649495,
+      "64": 2.016963514899548,
+      "128": 2.0169618923325943
+    }
+  },
+  {
+    "run": 4,
+    "delta": 0.04,
+    "calls": 863,
+    "best": 2.0169953178516655,
+    "seconds": 33.334946700022556,
+    "message": "Optimization terminated successfully",
+    "convergence": {
+      "32": 2.0169670146686145,
+      "64": 2.0169603718146467,
+      "128": 2.0169587413322114
+    }
+  }
+]

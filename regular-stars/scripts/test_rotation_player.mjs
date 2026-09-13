@@ -8,7 +8,11 @@ import path from "node:path";
 
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const playerPath = path.join(scriptDirectory, "..", "rotation-player.html");
+if (!process.argv.includes("--legacy")) {
+  await import("../../multi-shape-envelope-search/test_player.mjs");
+  process.exit(0);
+}
+const playerPath = path.join(scriptDirectory, "..", "legacy-rotation-player.html");
 const html = fs.readFileSync(playerPath, "utf8");
 assert.ok(html.length < 1_000_000, "player should remain a compact single file");
 assert.equal(/<script\s+src=/i.test(html), false, "player must not load external scripts");

@@ -1,0 +1,580 @@
+{
+  "status": "HEURISTIC_LOCAL_NESTED_REFINEMENT; no global or infinite-limit claim",
+  "n": 5,
+  "original_joint": 8,
+  "sector_shift": -24,
+  "source": "multi-shape-envelope-search\\retained\\rays5.json",
+  "angle_backtracking_allowed": true,
+  "spatial_symmetry_retained": 6,
+  "reflection_not_imposed": true,
+  "levels": [
+    {
+      "level": 1,
+      "half_window_original_intervals": 1.0,
+      "nodes_per_sector": 66,
+      "free_indices": [
+        32,
+        33,
+        34
+      ],
+      "new_indices": [
+        32,
+        34
+      ],
+      "before_by_q": {
+        "64": 2.205412755501218,
+        "128": 2.205412751363636,
+        "256": 2.205412750329367
+      },
+      "trial_by_q": {
+        "64": 2.205412714741811,
+        "128": 2.2054127106036816,
+        "256": 2.2054127095693006
+      },
+      "gain_by_q": {
+        "64": 4.075940696068869e-08,
+        "128": 4.075995452268444e-08,
+        "256": 4.076006643316532e-08
+      },
+      "gain_last_pair_difference": 1.1191048088221578e-13,
+      "accepted": true,
+      "area_gain_from_previous_retained": 4.07653359957294e-08,
+      "new_exposed_acute_corners_count": 0,
+      "new_exposed_acute_corners": [],
+      "metrics": {
+        "area": 2.2054127095693006,
+        "exterior_length_only": 9.96275655002967,
+        "convex_corners_below_degrees": {
+          "30": 0,
+          "10": 0,
+          "1": 0,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [],
+        "holes": 27,
+        "total_hole_area": 1.0585793595444314e-13
+      },
+      "run": {
+        "calls": 455,
+        "seconds": 80.02079760003835,
+        "baseline_q24": 2.2054127892220463,
+        "best_q24": 2.2054127484705726,
+        "best_dimensionless_parameters": [
+          5.0159597015966515e-05,
+          -0.0001330594977590465,
+          -0.00027067872098086637,
+          0.00022587242662995883,
+          -0.0003471908101574082,
+          -0.0005220683043659533,
+          -0.0008675197881158149,
+          -0.0006140945110013192,
+          -0.00016352160389862674
+        ],
+        "spatial_scale": 0.003155962749968692,
+        "angle_scale_radians": 0.001247531285842592,
+        "messages": [
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.2054127892220463
+          },
+          {
+            "call": 2,
+            "area": 2.2054127886387005
+          },
+          {
+            "call": 15,
+            "area": 2.205412763026952
+          },
+          {
+            "call": 19,
+            "area": 2.2054127627492193
+          },
+          {
+            "call": 29,
+            "area": 2.205412757566858
+          },
+          {
+            "call": 30,
+            "area": 2.2054127572079714
+          },
+          {
+            "call": 43,
+            "area": 2.2054127495651246
+          },
+          {
+            "call": 44,
+            "area": 2.2054127491569746
+          },
+          {
+            "call": 57,
+            "area": 2.2054127490608404
+          },
+          {
+            "call": 58,
+            "area": 2.205412748603952
+          },
+          {
+            "call": 72,
+            "area": 2.2054127484723143
+          },
+          {
+            "call": 86,
+            "area": 2.2054127484705726
+          }
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "half_window_original_intervals": 0.5,
+      "nodes_per_sector": 68,
+      "free_indices": [
+        33,
+        34,
+        35
+      ],
+      "new_indices": [
+        33,
+        35
+      ],
+      "before_by_q": {
+        "64": 2.2054127147292193,
+        "128": 2.2054127106005392,
+        "256": 2.205412709568526
+      },
+      "trial_by_q": {
+        "64": 2.2054127077086596,
+        "128": 2.205412703579277,
+        "256": 2.205412702547095
+      },
+      "gain_by_q": {
+        "64": 7.020559689152606e-09,
+        "128": 7.0212622382825884e-09,
+        "256": 7.0214309921823315e-09
+      },
+      "gain_last_pair_difference": 1.687538997430238e-13,
+      "accepted": true,
+      "area_gain_from_previous_retained": 7.02220548376431e-09,
+      "new_exposed_acute_corners_count": 0,
+      "new_exposed_acute_corners": [],
+      "metrics": {
+        "area": 2.205412702547095,
+        "exterior_length_only": 9.962756567477708,
+        "convex_corners_below_degrees": {
+          "30": 0,
+          "10": 0,
+          "1": 0,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [],
+        "holes": 31,
+        "total_hole_area": 1.0585793524437954e-13
+      },
+      "run": {
+        "calls": 493,
+        "seconds": 80.1098763999762,
+        "baseline_q24": 2.2054127483811747,
+        "best_q24": 2.2054127413649214,
+        "best_dimensionless_parameters": [
+          -0.0003075771799960416,
+          0.002678259888103058,
+          -0.0027023873296297476,
+          -6.98414103564267e-05,
+          2.4512872406495364e-05,
+          4.556795455954643e-05,
+          -0.0006691611415158226,
+          0.0008905209532802322,
+          -0.0008763421915728403
+        ],
+        "spatial_scale": 0.0015781493779299762,
+        "angle_scale_radians": 0.0006239221973004872,
+        "messages": [
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.2054127483811747
+          },
+          {
+            "call": 2,
+            "area": 2.2054127482797523
+          },
+          {
+            "call": 15,
+            "area": 2.2054127455612136
+          },
+          {
+            "call": 18,
+            "area": 2.2054127455594514
+          },
+          {
+            "call": 19,
+            "area": 2.205412745501172
+          },
+          {
+            "call": 29,
+            "area": 2.2054127450332346
+          },
+          {
+            "call": 30,
+            "area": 2.205412744942908
+          },
+          {
+            "call": 43,
+            "area": 2.205412742297057
+          },
+          {
+            "call": 44,
+            "area": 2.205412742150592
+          },
+          {
+            "call": 57,
+            "area": 2.2054127420429643
+          },
+          {
+            "call": 58,
+            "area": 2.2054127419196043
+          },
+          {
+            "call": 72,
+            "area": 2.20541274190215
+          },
+          {
+            "call": 86,
+            "area": 2.2054127418858887
+          },
+          {
+            "call": 149,
+            "area": 2.205412741400569
+          },
+          {
+            "call": 150,
+            "area": 2.2054127413819105
+          },
+          {
+            "call": 163,
+            "area": 2.2054127413686335
+          },
+          {
+            "call": 176,
+            "area": 2.2054127413649214
+          }
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "half_window_original_intervals": 0.25,
+      "nodes_per_sector": 70,
+      "free_indices": [
+        34,
+        35,
+        36
+      ],
+      "new_indices": [
+        34,
+        36
+      ],
+      "before_by_q": {
+        "64": 2.2054127077074215,
+        "128": 2.205412703579092,
+        "256": 2.2054127025471066
+      },
+      "trial_by_q": {
+        "64": 2.205412706980793,
+        "128": 2.205412702852379,
+        "256": 2.2054127018203755
+      },
+      "gain_by_q": {
+        "64": 7.266285351192892e-10,
+        "128": 7.267129120691607e-10,
+        "256": 7.267311197267645e-10
+      },
+      "gain_last_pair_difference": 1.8207657603852567e-14,
+      "accepted": true,
+      "area_gain_from_previous_retained": 7.267195734073084e-10,
+      "new_exposed_acute_corners_count": 0,
+      "new_exposed_acute_corners": [],
+      "metrics": {
+        "area": 2.2054127018203755,
+        "exterior_length_only": 9.962756568767357,
+        "convex_corners_below_degrees": {
+          "30": 0,
+          "10": 0,
+          "1": 0,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [],
+        "holes": 9,
+        "total_hole_area": 3.293022806981629e-14
+      },
+      "run": {
+        "calls": 409,
+        "seconds": 80.04604489996564,
+        "baseline_q24": 2.2054127413544884,
+        "best_q24": 2.2054127406283013,
+        "best_dimensionless_parameters": [
+          9.591244673329983e-05,
+          -0.0007022718871087444,
+          0.0006450610086583124,
+          -0.0004535744211818198,
+          0.004924676726255587,
+          -0.005149500815415683,
+          -0.00023795161715355374,
+          -0.0001246873840662907,
+          -6.23387553221662e-05
+        ],
+        "spatial_scale": 0.000788564760745858,
+        "angle_scale_radians": 0.0003117597785788141,
+        "messages": [
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.2054127413544884
+          },
+          {
+            "call": 2,
+            "area": 2.2054127413266924
+          },
+          {
+            "call": 5,
+            "area": 2.2054127413217244
+          },
+          {
+            "call": 15,
+            "area": 2.2054127411015956
+          },
+          {
+            "call": 19,
+            "area": 2.205412741098389
+          },
+          {
+            "call": 24,
+            "area": 2.205412741097421
+          },
+          {
+            "call": 30,
+            "area": 2.2054127409901447
+          },
+          {
+            "call": 38,
+            "area": 2.205412740984776
+          },
+          {
+            "call": 44,
+            "area": 2.205412740929377
+          },
+          {
+            "call": 45,
+            "area": 2.2054127407934896
+          },
+          {
+            "call": 51,
+            "area": 2.205412740789521
+          },
+          {
+            "call": 52,
+            "area": 2.2054127407665836
+          },
+          {
+            "call": 67,
+            "area": 2.2054127407528337
+          },
+          {
+            "call": 81,
+            "area": 2.2054127407328
+          },
+          {
+            "call": 95,
+            "area": 2.2054127407295194
+          },
+          {
+            "call": 195,
+            "area": 2.2054127407294235
+          },
+          {
+            "call": 207,
+            "area": 2.205412740707542
+          },
+          {
+            "call": 211,
+            "area": 2.205412740644174
+          },
+          {
+            "call": 212,
+            "area": 2.2054127406285757
+          },
+          {
+            "call": 231,
+            "area": 2.2054127406285136
+          },
+          {
+            "call": 250,
+            "area": 2.2054127406283013
+          }
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "half_window_original_intervals": 0.125,
+      "nodes_per_sector": 72,
+      "free_indices": [
+        35,
+        36,
+        37
+      ],
+      "new_indices": [
+        35,
+        37
+      ],
+      "before_by_q": {
+        "64": 2.2054127069804843,
+        "128": 2.2054127028521693,
+        "256": 2.205412701820252
+      },
+      "trial_by_q": {
+        "64": 2.205412706898148,
+        "128": 2.205412702769837,
+        "256": 2.205412701737951
+      },
+      "gain_by_q": {
+        "64": 8.233635995225086e-11,
+        "128": 8.233236314936221e-11,
+        "256": 8.23012769046727e-11
+      },
+      "gain_last_pair_difference": 3.108624468950438e-14,
+      "accepted": true,
+      "area_gain_from_previous_retained": 8.242473370501102e-11,
+      "new_exposed_acute_corners_count": 0,
+      "new_exposed_acute_corners": [],
+      "metrics": {
+        "area": 2.205412701737951,
+        "exterior_length_only": 9.962756569096149,
+        "convex_corners_below_degrees": {
+          "30": 0,
+          "10": 0,
+          "1": 0,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [],
+        "holes": 19,
+        "total_hole_area": 1.0585793481739054e-13
+      },
+      "run": {
+        "calls": 443,
+        "seconds": 80.09708440001123,
+        "baseline_q24": 2.2054127406274016,
+        "best_q24": 2.205412740544994,
+        "best_dimensionless_parameters": [
+          -1.9972150007009794e-06,
+          7.524035114483129e-05,
+          2.330200532829644e-05,
+          2.6821083176243176e-06,
+          0.00011189972978423431,
+          9.576014975164067e-05,
+          -0.00017242976680501032,
+          -8.488226642777325e-05,
+          8.072126219545628e-05
+        ],
+        "spatial_scale": 0.000395674724283071,
+        "angle_scale_radians": 0.00015643497967051434,
+        "messages": [
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.2054127406274016
+          },
+          {
+            "call": 2,
+            "area": 2.205412740627159
+          },
+          {
+            "call": 3,
+            "area": 2.2054127406259
+          },
+          {
+            "call": 6,
+            "area": 2.2054127406245354
+          },
+          {
+            "call": 15,
+            "area": 2.205412740583502
+          },
+          {
+            "call": 17,
+            "area": 2.205412740581679
+          },
+          {
+            "call": 22,
+            "area": 2.20541274057662
+          },
+          {
+            "call": 30,
+            "area": 2.205412740575681
+          },
+          {
+            "call": 31,
+            "area": 2.205412740564861
+          },
+          {
+            "call": 38,
+            "area": 2.205412740554736
+          },
+          {
+            "call": 56,
+            "area": 2.2054127405533572
+          },
+          {
+            "call": 71,
+            "area": 2.2054127405469424
+          },
+          {
+            "call": 86,
+            "area": 2.2054127405452277
+          },
+          {
+            "call": 103,
+            "area": 2.205412740544994
+          }
+        ]
+      }
+    }
+  ],
+  "baseline": {
+    "area": 2.2054127503346366,
+    "exterior_length_only": 9.962756471130232,
+    "convex_corners_below_degrees": {
+      "30": 0,
+      "10": 0,
+      "1": 0,
+      "0.1": 0,
+      "0.01": 0,
+      "0.001": 0
+    },
+    "sharpest": [],
+    "holes": 14,
+    "total_hole_area": 3.293022787630497e-14
+  }
+}

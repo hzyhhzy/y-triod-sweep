@@ -76,9 +76,12 @@ def parse_player_data(repo: Path) -> dict[str, dict]:
     if not match:
         raise ValueError(f"could not find embedded motion data in {player}")
     data = json.loads(match.group(1))
-    if sorted(data) != ["3", "4", "5", "6"]:
-        raise ValueError("the player does not contain exactly the four expected datasets")
-    return data
+    keys = ["3", "4", "5", "6"]
+    if not all(key in data and data[key].get("kind", "rays") == "rays" for key in keys):
+        raise ValueError("the player does not contain the four required ray datasets")
+    # The current player also contains filled polygons and historical controls.
+    # This program still renders exactly the four requested latest ray motions.
+    return {key: data[key] for key in keys}
 
 
 def rotate(point: complex, angle: float) -> complex:

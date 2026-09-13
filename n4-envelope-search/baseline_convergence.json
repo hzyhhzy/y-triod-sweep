@@ -1,0 +1,54 @@
+{
+  "candidate": "polygon-sweep-study/continued-optimization/cross/compact10_independent3.json",
+  "rows": [
+    {
+      "q": 4,
+      "area": 2.017882140510665,
+      "seconds": 0.0371820000000298,
+      "valid": true,
+      "type": "MultiPolygon"
+    },
+    {
+      "q": 8,
+      "area": 2.0173599824332347,
+      "seconds": 0.01601160003338009,
+      "valid": true,
+      "type": "MultiPolygon"
+    },
+    {
+      "q": 16,
+      "area": 2.0172328623356317,
+      "seconds": 0.027339600026607513,
+      "valid": true,
+      "type": "MultiPolygon"
+    },
+    {
+      "q": 32,
+      "area": 2.0172032988823996,
+      "seconds": 0.05760200007352978,
+      "valid": true,
+      "type": "MultiPolygon"
+    },
+    {
+      "q": 64,
+      "area": 2.0171960107859683,
+      "seconds": 0.11228959995787591,
+      "valid": true,
+      "type": "MultiPolygon"
+    },
+    {
+      "q": 128,
+      "area": 2.0171941994883813,
+      "seconds": 0.20777820004150271,
+      "valid": true,
+      "type": "MultiPolygon"
+    },
+    {
+      "q": 256,
+      "area": 2.0171937490871,
+      "seconds": 0.402286299970001,
+      "valid": true,
+      "type": "MultiPolygon"
+    }
+  ]
+}

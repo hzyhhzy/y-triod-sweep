@@ -1,224 +1,176 @@
-# Low-area rotations of regular unit-ray stars, n = 3, 4, 5, 6 · [中文](README.zh-CN.md)
+# Current regular-star and filled-polygon sweeps · [中文](README.zh-CN.md)
 
-This module puts the three-, four-, five-, and six-ray constructions in one
-format. **Every ray has length 1.** Historical searches for `n = 4,5,6` used
-length `0.5`; those centre paths are enlarged by exactly 2 and their reported
-areas by exactly 4. No headline table mixes the two normalizations.
+Integrated 2026-09-13 from the 2026-09-08 research checkpoint. Every radial arm
+has length 1; filled polygons have circumradius 1. The optimization concerns
+the continuous motion of the complete rigid body, with angular backtracking
+allowed. No current numerical headline is a certified minimum.
 
-For path progress `p`, the moving set is
+## Current candidates
 
-$$
-X_{n,p}=\bigcup_{k=0}^{n-1}
-\left\{c(p)+s e^{i(\phi(p)+2\pi k/n)}:0\le s\le1\right\}.
-$$
+| Body | Numerical area | Orientation | Source motion |
+|---|---:|---|---|
+| 3 rays | **1.7673813** | increasing | [96-interval sector](../multi-shape-envelope-search/retained/rays3.json) |
+| 4 rays | **2.0165604** | backtracking | [40-interval sector](../n4-envelope-search/joint40_from20.json) |
+| 5 rays | **2.2053945** | backtracking | [32-interval spiky representative](../star-spike-structure/five-ray-followups/from4_best32.json) |
+| 6 rays | **2.3156443** | backtracking | [64-interval sector](../multi-shape-envelope-search/retained/rays6.json) |
+| Filled equilateral triangle | **2.52749** | increasing | [128-interval sector](../multi-shape-envelope-search/retained/triangle.json) |
+| Filled square | **2.86634** | increasing | [64-interval sector](../multi-shape-envelope-search/retained/square.json) |
 
-## Current results
+These are estimates of continuous swept unions, not unions of finitely many
+static poses. Seven printed decimals do not imply seven certified decimals.
+The two polygon improvements are small; they are not new rigorous certificates.
+The cross still has no construction below area 2.
 
-| Rays | Best reported area | Status | Orientation behaviour |
-|---:|---:|---|---|
-| 3 | **approximately 1.7675142** | analytic/topology-checked numerical upper-bound candidate | strictly increasing |
-| 4 | **approximately 2.0177317** | high-resolution numerical upper-bound candidate | non-monotone; short backtracking is essential in this basin |
-| 4 | **at most 2.019158376766653** | rigorous computer-assisted upper bound | exact rational certificate; secondary result |
-| 5 | **approximately 2.2070174** | high-resolution numerical upper-bound candidate | strictly increasing, although not constrained |
-| 6 | **approximately 2.3165623** | high-resolution numerical upper-bound candidate | strictly increasing, although not constrained |
+<table><tr>
+  <td align="center"><img src="figures/n3.png" alt="Current three-ray sweep" width="230"></td>
+  <td align="center"><img src="figures/n4-cross.png" alt="Current four-ray sweep" width="230"></td>
+  <td align="center"><img src="figures/n5.png" alt="Current five-ray sweep" width="230"></td>
+  <td align="center"><img src="figures/n6.png" alt="Current six-ray sweep" width="230"></td>
+</tr></table>
 
-The three-ray study separately retains an interval-checked baseline at
-`1.7675370`. The four-ray numerical value is the main four-ray conclusion; its
-slightly larger certified value is kept separately because it proves, without
-floating-point sampling or extrapolation, that a unit-ray cross can make a
-literal full turn with swept area below `2.02`.
+<table><tr>
+  <td align="center"><img src="figures/triangle.png" alt="Filled triangle sweep" width="280"></td>
+  <td align="center"><img src="figures/square.png" alt="Filled square sweep" width="280"></td>
+</tr></table>
 
-<table>
-  <tr>
-    <td align="center"><strong>3 unit rays</strong><br><img src="figures/n3.png" alt="Numerical sweep candidate for three unit rays" width="230"></td>
-    <td align="center"><strong>4 unit rays</strong><br><img src="figures/n4-cross.png" alt="Numerical sweep candidate for four unit rays" width="230"></td>
-    <td align="center"><strong>5 unit rays</strong><br><img src="figures/n5.png" alt="Numerical sweep candidate for five unit rays" width="230"></td>
-    <td align="center"><strong>6 unit rays</strong><br><img src="figures/n6.png" alt="Numerical sweep candidate for six unit rays" width="230"></td>
-  </tr>
-</table>
+[current-constructions.json](current-constructions.json) is the current result
+index: it records the source-file hashes, area estimates, motion parameters,
+backward angular travel and old-reference comparisons. Source JSONs retain
+their original provenance; later validation status is in the linked reports.
 
-The standalone [path player](rotation-player.html) uses path progress, not
-angle, as its slider coordinate. Its default **One centre loop** mode maps the
-whole slider to one closed centre loop and a `360°/n` lifted turn. Switching
-that mode off maps the slider to `n` repetitions and a literal `360°` material
-turn. The displayed angle has seven decimal places; wheel zoom, drag pan, and a
-view-reset button make the four-ray reversals easier to inspect. Mode changes
-remap the current phase without changing the pose, and wheel zoom is capped at
-`1024×`.
+## Player and exact motion convention
 
-## Three rays
+Open [rotation-player.html](rotation-player.html), or download it and open it
+locally. All geometry and motion data are inline. The selector contains six
+current bodies, the four former public ray motions, and the earlier local
+monotone five-ray control: **11 versions in total**.
 
-The current numerical candidate has analytic fixed-topology area
-`1.767514234295329`. Fresh 18,432- and 36,864-interval topology reconstructions
-both had zero failed intersections and agreed in the last 15 decimal places.
-Its common-format file is obtained by reflecting the stored half-sector into
-one 30-degree orientation sector; four copies close the centre after a
-`2π/3` orientation advance, and three repetitions give a literal full turn.
-The separate interval-checked baseline and its exact scope remain documented
-in the repository's main README and `docs/TECHNICAL.md`.
+The slider measures path progress, so genuine reversals for 4, 5 and 6 rays
+remain visible. By default it traverses one closed centre cycle, with net
+orientation increase `360°/n`. Disable **One centre loop** for n repetitions
+and a literal 360-degree material turn. The lifted angle has seven decimals;
+the mode switch preserves the pose. Wheel zoom reaches 1024x, with drag pan
+and view reset.
 
-## Four rays: why the boundary is more complicated
+For n rays or polygon sides, let s=n+1, omega=exp(-2 pi i/s) and
+Delta=2 pi/(ns). Each file stores centre knots z_0,...,z_(m-1) and angle
+fractions f_0,...,f_m, with f_0=0 and f_m=1. Define z_m=omega z_0.
+Interpolate centre and lifted angle linearly between knots. Sector k uses
+centre omega^k c and angle k Delta+theta. Adjacent sectors join continuously;
+s sectors close the centre and advance the lifted angle by 2 pi/n.
+Repeating that cycle n times completes a literal full turn without enlarging
+the sweep. Nonmonotone fractions are allowed. These symmetry/closure choices
+restrict the search family; the unrestricted problem does not impose them.
 
-The best four-ray path uses a fivefold-equivariant configuration loop. Within
-one `18°` sector its lifted orientation retreats to about `-1.0044°`, advances
-past the sector endpoint to about `19.0044°`, and returns to `18°`. Five copies
-close the centre path after a physical quarter-turn; repeating that loop four
-times gives a literal `360°` lifted rotation without enlarging the swept set.
+The outline has small numerical display guards to preserve narrow tongues.
+Its filled area is slightly larger than the separately reported sweep estimate.
+Sample inclusion checks are not exact-arithmetic area certificates.
 
-Direct polygonal-union areas for the unit-ray normalization are:
+## Spikes and theory
 
-| Subdivisions per interval | Area |
-|---:|---:|
-| 256 | 2.018029271037644 |
-| 512 | 2.017872870706474 |
-| 1,024 | 2.017799606651228 |
-| 2,048 | 2.017764988414366 |
+The current five-ray representative has 12 numerically checked acute tips,
+opening approximately 0.2660616 degrees. Its area is about 0.0000183 below the
+earlier local monotone control at 2.2054127500. A net 72-degree centre cycle
+has about 10.8050557 degrees of backward travel. Later roughly 5e-8 local
+refinements are retained in the research logs, not promoted to the headline.
 
-First-order extrapolation from the last two levels gives `2.0177303702`.
-Eliminating the `1/q` and `1/q²` terms from the last three gives
-`2.0177317127`, so the numerical result is reported as approximately
-**2.0177317**.
+The cross remains especially thin and multiply switched, but acute tips also
+occur in the 3-, 5- and 6-ray candidates. The 6-ray path backtracks by about
+0.9329676 degrees per net 60-degree cycle. There is no proved parity law.
 
-The independent rigorous certificate starts from the original half-length
-rational mother certificate and applies the exact similarity `x -> 2x`.
-Integer and GMP-rational checks give
+See [THEORY.md](../star-spike-structure/THEORY.md),
+[OPTIMAL_LIMIT.md](../star-spike-structure/OPTIMAL_LIMIT.md) and
+[LARGE_N_LIMIT.md](../star-spike-structure/LARGE_N_LIMIT.md) for:
 
-$$
-A\le
-\frac{201915837676665297256871}{100000000000000000000000}
-=2.01915837676665297256871<2.02.
-$$
+- finite analytic decomposition of each fixed finite analytic motion;
+- equal area infima for finite PL and unrestricted continuous motions;
+- legal infinite-tip and higher-dimensional fractal-boundary constructions;
+- the total-curvature necessary condition for infinitely many uniformly sharp tips;
+- the still unresolved structure/existence of an exact fixed-n optimizer;
+- the direct proof that A_n tends to pi as equally spaced unit rays become dense,
+  without imposing monotone angles or finite motion complexity.
 
-This is a rigorous upper-bound construction, not a lower bound and not a proof
-of global optimality.
+## Algorithms and independent checks
 
-## Five and six rays
+[Joint search](../multi-shape-envelope-search/README.md) releases centre
+coordinates and independent angle timing together. Its evaluator splits swept
+parameter rectangles at analytic fold events, then unions approximations to
+the sheet boundaries. Filled polygons include the initial solid body and all
+moving edge sweeps, not just the vertices.
 
-Both candidates use the natural `(n+1)`-equivariant family. One closed centre
-loop advances the lifted body orientation by `2π/n`; repeating the same loop
-`n` times gives a literal full turn. Configuration continuity at the joins
-follows from the regular star's `2π/n` rotational symmetry.
+The independent [endpoint-hull checker](../multi-shape-envelope-search/validate.py)
+uses no fold equations. It convex-hulls adjacent poses of each ray, or each
+complete filled polygon, and adds a rotational interpolation guard.
+Both pipelines use floating-point GEOS: their agreement is evidence, not
+a formal interval certificate. The [cross report](../n4-envelope-search/README.md)
+retains the earlier direct-union and parameter-triangulation checks.
 
-The finite-strip union is an outer approximation with an observed leading
-`1/q` error. At the four finest levels:
-
-| Rays | q = 64 | q = 128 | q = 256 | q = 512 | extrapolated |
-|---:|---:|---:|---:|---:|---:|
-| 5 | 2.2070500487 | 2.2070336311 | 2.2070254903 | 2.2070214373 | **2.2070173996** |
-| 6 | 2.3165846406 | 2.3165734540 | 2.3165678817 | 2.3165651018 | **2.3165623281** |
-
-For five rays, Richardson, Aitken, and a quadratic fit in `1/q` span only
-`3.46e-8` after rescaling. For six rays, Richardson and Aitken differ by
-`1.25e-8`. These agreements quantify discretization of each fixed candidate;
-they do not bound the unknown global-search gap.
-
-Reflection symmetry was relaxed in the final refinements. The remaining
-asymmetry is tiny. Monotonicity was never imposed, yet all 64 orientation
-increments are positive for both candidates.
-
-## Spikes, backtracking, and parity
-
-The computations do not support a simple odd/even theorem. The better
-four-ray construction genuinely benefits from orientation backtracking and a
-sharp, multiply switched boundary. In the tested equivariant families, the
-five- and six-ray backtracking/spiky branches were worse: at the same `q = 32`
-check, the best tested five-ray spiky branch was about `0.0248` area units
-above the smooth unit-ray candidate, while the six-ray penalty was about
-`0.003`. Thus the contrast is a basin- and contact-geometry observation, not a
-proof that all even `n` should be spiky or that spikes are globally impossible
-for `n = 5,6`.
-
-## Algorithms
-
-The numerical pipeline is:
-
-1. Represent one equivariant sector by a piecewise-linear centre path and
-   piecewise-linear lifted orientation timing.
-2. Compare circular, smooth Y-like, and backtracking cross-like initial paths.
-3. Use CMA-ES for basin discovery.
-4. Use deterministic coordinate descent at increasing `m` and `q` inside the
-   narrow final basin.
-5. Relax reflection symmetry and keep an update only when it survives a finer
-   independent area check.
-6. Evaluate the final fixed candidate through `q = 512` and compare
-   Richardson, Aitken, and inverse-resolution fits.
-
-The four-ray strict verifier is separate from this floating-point pipeline. It
-covers each continuous-time swept patch by exact rational outer cells, proves
-that all cells lie inside an integer polygon, and computes the polygon area by
-the integer shoelace formula.
-
-## Reproduce
+## Reproduce from a clean clone
 
 From the repository root:
 
 ```bash
-python -m pip install -r regular-stars/requirements.txt
+python -m pip install -r research-requirements.txt
+python multi-shape-envelope-search/test_geometry.py
+python n4-envelope-search/test_envelope.py
+python star-spike-structure/test_structure.py
+python star-spike-structure/test_limit_research.py
+python star-spike-structure/test_large_n.py
 python regular-stars/scripts/validate_assets.py
-
-# Rigorous unit-ray four-ray bound
-python regular-stars/n4-cross/verify_unit_certificate.py \
-  regular-stars/n4-cross/cross_strict_certificate_base_half_length.json \
-  --result regular-stars/n4-cross/strict_verification.generated.json
-
-# Fixed-candidate high-resolution evaluation (q=512 is resource intensive)
-python regular-stars/scripts/evaluate_highres.py \
-  --n 5 --input regular-stars/n5/candidate_unit_rays.json \
-  --output regular-stars/n5/highres.generated.json \
-  --q 64 128 256 512
-
-# Figures and morphology diagnostics
-python regular-stars/scripts/plot_candidate.py \
-  regular-stars/n5/candidate_unit_rays.json regular-stars/figures/n5.generated.png
-python regular-stars/scripts/spike_diagnostics.py --q 128
-
-# Rebuild the standalone player (the output embeds all data and has no dependencies)
-python regular-stars/scripts/build_rotation_player.py
+python regular-stars/scripts/test_current_snapshot.py
 node regular-stars/scripts/test_rotation_player.mjs
 
-# Render the four 15-second 2880x2160 motion videos
+# Rebuild current display data, matched figures and result index
+python regular-stars/scripts/build_rotation_player.py
+python regular-stars/scripts/export_current_results.py
+
+# Re-evaluate a saved trajectory; always write a separate generated result
+python multi-shape-envelope-search/geometry.py multi-shape-envelope-search/retained/rays6.json --q 8 16 32
+python multi-shape-envelope-search/validate.py n4-envelope-search/joint40_from20.json --q 32 64 128 --output results/cross_recheck.generated.json
+```
+
+`test_large_n.py` checks algebra and example paths; the written analytic proof,
+not finite testing, establishes the large-n theorem. The player tests are
+programmatic DOM/canvas regressions, not screenshots or browser visual QA.
+
+The video renderer reads the latest four ray datasets from the player and
+ignores the additional solid bodies. It retains the existing 15-second,
+one-cycle, 2880x2160 output format:
+
+```bash
 python regular-stars/scripts/generate_rotation_videos.py
 ```
 
-Search and refinement entry points are
-[`scripts/search_equal_rays.py`](scripts/search_equal_rays.py),
-[`scripts/coordinate_refine.py`](scripts/coordinate_refine.py), and
-[`scripts/asymmetric_refine.py`](scripts/asymmetric_refine.py).
+Original seed-import helpers and historical cross-preview scripts retain some
+original-workspace/archive paths. They are not needed for the portable
+commands above: all retained candidates and search seeds are bundled.
+Third-party archives and their source projects have not been redistributed.
 
-## Files and proof status
+## Historical data and certificates
 
-```text
-regular-stars/
-  rotation-player.html                   standalone path-progress player
-  n3/
-    candidate_unit_rays.json             best Y-triod motion in common format
-    result.json                          numerical and baseline summary
-  n4-cross/
-    candidate_unit_rays.json             best numerical motion
-    result.json                          normalized convergence summary
-    cross_strict_certificate_base_half_length.json
-    verify_unit_certificate.py           exact verification + exact scale-up
-    strict_verification.json             committed exact verification record
-  n5/, n6/
-    candidate_unit_rays.json
-    result.json
-  scripts/
-    search_equal_rays.py                 CMA-ES basin search
-    coordinate_refine.py                 symmetric coordinate descent
-    asymmetric_refine.py                 reflection-relaxed descent
-    evaluate_highres.py                  convergence and extrapolation
-    plot_candidate.py                    static figure generation
-    export_y_candidate.py                Y half-sector format conversion
-    build_rotation_player.py             standalone-player generator
-    test_rotation_player.mjs             offline interaction regression test
-    generate_rotation_videos.py          antialiased H.264 video renderer
-    spike_diagnostics.py                 finite-scale morphology comparison
-    validate_assets.py                   normalization and summary checks
-  spike_diagnostics.json                 committed n = 4, 5, 6 comparison
+The directories `n3/`, `n4-cross/`, `n5/` and `n6/` retain the former normalized
+candidates and original result files. They are **historical baselines**, not the
+current result index. The former public player is
+[legacy-rotation-player.html](legacy-rotation-player.html), and the earlier
+full documentation and figures are in
+[the historical module README](../docs/history/regular-stars.original.md).
+
+The exact secondary four-ray certificate is unchanged:
+
+$$
+A\le 2.01915837676665297256871<2.02.
+$$
+
+It certifies its own construction, not the newer 2.0165604 numerical motion.
+The historical three-ray interval at 1.7675370 remains conditional on the
+stored visible-boundary cycle, as explained in the main README.
+
+```bash
+python regular-stars/n4-cross/verify_unit_certificate.py regular-stars/n4-cross/cross_strict_certificate_base_half_length.json --result results/cross_strict.generated.json
+
+# Explicit historical player mode; never overwrites the current player
+python regular-stars/scripts/build_rotation_player.py --legacy
+node regular-stars/scripts/test_rotation_player.mjs --legacy
 ```
 
-Only the secondary four-ray bound is unconditionally certified by the exact
-outer-cell certificate; the narrow three-ray baseline interval is conditional
-on its stored visibility cycle. All four headline
-numerical values are construction upper-bound candidates, with no claim of
-global optimality.
+No build or evaluation command commits, pushes, or deploys the website.

@@ -4,6 +4,8 @@ This repository records computer-assisted constructions for regular planar stars
 with three, four, five, or six rays. Every ray has length 1, all rays share one
 endpoint, and that endpoint may translate while the star makes a literal full
 turn. The goal is to minimize the area covered during the motion.
+The current player also includes filled equilateral triangles and squares
+with circumradius 1; these are solid bodies, not just their radial spokes.
 
 **More than 99% of this project was completed by GPT-5.6-Sol, with a total working time of approximately 24 hours.**
 
@@ -24,10 +26,17 @@ upper-bound candidates; no row claims global optimality.
 
 | Rays | Main reported area | Numerical/certification status | Lifted orientation in the stored candidate |
 |---:|---:|---|---|
-| 3 | **approximately 1.7675142** | high-resolution analytic/topology-checked numerical candidate; separate interval-checked baseline at `1.7675370` | strictly increasing |
-| 4 | **approximately 2.0177317** | high-resolution numerical candidate; separate exact construction proves `< 2.02` | non-monotone, with short retreats and overshoots |
-| 5 | **approximately 2.2070174** | high-resolution numerical candidate | strictly increasing, although not constrained |
-| 6 | **approximately 2.3165623** | high-resolution numerical candidate | strictly increasing, although not constrained |
+| 3 | **approximately 1.7673813** | fold-aware numerical candidate; historical conditional interval baseline at `1.7675370` | increasing |
+| 4 | **approximately 2.0165604** | independently cross-checked numerical candidate; separate exact construction still proves `< 2.02` | non-monotone |
+| 5 | **approximately 2.2053945** | independently cross-checked 32-interval spiky representative | non-monotone |
+| 6 | **approximately 2.3156443** | independently cross-checked numerical candidate | non-monotone |
+
+Updated on 2026-09-13 from the 2026-09-08 research checkpoint. Extra displayed
+digits are identifiers for numerical estimates, not certified precision.
+The four-ray target below 2 has **not** been reached. The five-ray headline
+uses the independently checked representative rather than later approximately
+`5e-8` local refinements. Source paths and hashes are in
+[current-constructions.json](regular-stars/current-constructions.json).
 
 <table>
   <tr>
@@ -39,28 +48,86 @@ upper-bound candidates; no row claims global optimality.
 </table>
 
 The standalone [path player](regular-stars/rotation-player.html) shows the
-actual centre motion and a tagged material ray for all four constructions. Its
+actual centre motion and a tagged material ray for all four ray counts, plus
+the complete interiors of the two filled polygons. Its
 slider is path progress rather than angle, so it faithfully represents the
-four-ray backtracking. By default the slider traverses one closed centre loop,
+four-, five-, and six-ray backtracking. It preserves the former public ray
+motions and the earlier monotone local five-ray control for comparison.
+By default the slider traverses one closed centre loop,
 which advances the lifted orientation by `360°/n`; turn off **One centre loop**
 to display the `n` repeated loops of a literal `360°` material turn. Angles are
 shown to seven decimal places; switching modes remaps the current phase so the
 pose does not jump. The canvas supports wheel zoom up to `1024×`, drag pan, and
 view reset. Download the single HTML file and open it locally.
 
-## Why the four-ray shape looks different
+The hosted version is [available here](https://hzyhhzy.github.io/regular-star-sweeps/regular-star-sweeps.html);
+it changes only after the separate website checkout is committed and pushed.
 
-The stored three-, five-, and six-ray candidates have strictly increasing
-orientation schedules. Their macroscopic outlines are consequently relatively
-simple piecewise-smooth lobes with isolated cusps. The best four-ray numerical
-candidate instead couples a fivefold-equivariant centre loop to a non-monotone
-schedule: in each `18°` fundamental sector the lifted angle retreats to about
-`-1.0044°`, overshoots to about `19.0044°`, and returns to `18°`. Those reversals
-reorder the visible tip and fold-envelope branches, producing narrow wedges,
-sharp corners, and many short boundary switches. This is an observation about
-the best candidates found here—not a theorem that even ray counts must be spiky.
+## Filled polygons
 
-## Three rays: numerical improvement and certified baseline
+| Filled body | Circumradius | Numerical swept area |
+|---|---:|---:|
+| Equilateral triangle | 1 | **approximately 2.52749** |
+| Square | 1 | **approximately 2.86634** |
+
+<table><tr>
+  <td align="center"><img src="regular-stars/figures/triangle.png" alt="Filled triangle sweep" width="280"></td>
+  <td align="center"><img src="regular-stars/figures/square.png" alt="Filled square sweep" width="280"></td>
+</tr></table>
+
+The small polygon improvements are numerical, not new certificates.
+See the [joint-search report](multi-shape-envelope-search/README.md) for baselines,
+continuous-interior coverage, independent checks, and accuracy limitations.
+
+## Spikes, backtracking, and parity
+
+The cross still has particularly thin boundary tongues and frequent visibility
+switches, but it is no longer correct to contrast it with three supposedly
+spike-free cases. Current source-tangent diagnostics detect acute exposed
+corners in **all four** retained ray counts. Increasing orientation alone does
+not prevent corners: the three-ray motion remains monotone.
+
+The new five-ray representative has 12 numerically checked acute tips with
+opening approximately `0.2660616°`. Its area is about `0.0000183` below the
+earlier local five-ray control (`2.2054127500`), and its centre cycle has about
+`10.8050557°` cumulative backward travel while advancing by a net `72°`.
+The six-ray candidate also backtracks, by about `0.9329676°` per net `60°` cycle.
+There is no demonstrated odd/even rule or global theorem requiring spikes.
+
+## Infinite spikes and the large-number-of-rays limit
+
+The [theory summary](star-spike-structure/THEORY.md) and
+[optimal-limit study](star-spike-structure/OPTIMAL_LIMIT.md) distinguish:
+
+- finite piecewise-analytic motions, whose true boundaries have finite analytic decompositions;
+- admissible motions with infinitely many sharp tips but boundary dimension 1;
+- admissible motions with a higher-dimensional fractal boundary patch.
+
+All three classes can approach the area infimum arbitrarily closely. Whether
+an exact minimizer exists for a fixed ray count, and whether it must have
+infinitely many tips, remains unresolved. Finite numerical experiments do not
+settle that question.
+
+For equally spaced unit rays, however, we give a direct analytic proof that
+the full-turn area infimum tends to the unit-disk area, even allowing arbitrary
+continuous translation and angular backtracking:
+
+$$
+\pi-2\pi\delta-\frac{16\pi^2}{n\delta}\le A_n\le\pi,
+\qquad 0<\delta<\frac12,
+\qquad \lim_{n\to\infty}A_n=\pi.
+$$
+
+The proof also gives disk convergence of near-optimal actual swept sets after
+aligning their initial centres. It does not rely on Hausdorff density implying
+area convergence. See the [complete proof, with English summary](star-spike-structure/LARGE_N_LIMIT.md).
+
+## Earlier three-ray analytic calculation and certified baseline
+
+The historical calculations below are retained for their stronger analytic
+evaluation and certificate information. The current, smaller numerical
+candidate is `multi-shape-envelope-search/retained/rays3.json`; the historical
+interval certificate does **not** certify that new candidate.
 
 For the stored, interval-checked three-ray baseline visibility cycle, the
 analytic Green area is
@@ -71,11 +138,11 @@ $$
 
 This is below the $1.7678$ benchmark that motivated the computation by about $2.63\times10^{-4}$. It is a **candidate upper-bound construction**, not a proof of the global minimum; the precise certification scope is stated below.
 
-### Current three-ray numerical candidate (not interval-certified)
+### Historical three-ray analytic candidate (not interval-certified)
 
 After the certified seed was prepared, a larger local search was run in which both the
 centre path and the orientation timing were variables. The best checked exploratory
-candidate currently stored is
+candidate at that stage was
 [`data/candidate_m96_joint_center5_r1em5.json`](data/candidate_m96_joint_center5_r1em5.json),
 with analytic fixed-topology Green area
 
@@ -224,7 +291,7 @@ Expected certified enclosure:
 ```text
 data/
   candidate_m96.json                    centre-path control points
-  candidate_m96_joint_center5_r1em5.json best exploratory centre/timing candidate
+  candidate_m96_joint_center5_r1em5.json historical analytic centre/timing candidate
   boundary_cycle_n18432.json            primary analytic boundary cycle
 docs/
   TECHNICAL.md                           detailed method and proof status
@@ -241,9 +308,15 @@ scripts/
   replay_green.py                        high-precision closed-form replay
   verify_interval.py                     Krawczyk + interval Green verifier
 regular-stars/                            unit-ray n = 3, 4, 5, 6 study
-  rotation-player.html                   standalone one-loop/full-turn path player
+  rotation-player.html                   current six-shape standalone player
+  legacy-rotation-player.html            former public four-ray-count player
+  current-constructions.json             current candidate paths, areas and hashes
   figures/n3.png ... n6.png              matching four-panel sweep figures
-  n3/ ... n6/                             normalized candidates and results
+  n3/ ... n6/                             historical normalized candidates and results
+multi-shape-envelope-search/              current joint search and portable evaluator
+n4-envelope-search/                       improved cross and fold-aware search
+star-spike-structure/                     spike searches, theory proofs and tests
+docs/history/                            previous README text, figures and builder fixes
 .github/workflows/verify.yml             GitHub Actions replay
 SHA256SUMS                                release-file checksums
 ```
@@ -266,11 +339,15 @@ The decimal control points in `data/candidate_m96.json` are treated as exact inp
 
 ## Regular-star data and code
 
-The [`regular-stars/`](regular-stars/README.md) module places all four ray counts
-in one unit-ray format. It contains the normalized candidates, result JSON,
-matching renderings, common search/refinement/evaluation code, the standalone
-player, and the exact secondary four-ray certificate
-`A <= 2.019158376766653 < 2.02`.
+The [`regular-stars/`](regular-stars/README.md) module links the current trajectories
+and matching figures, the standalone player, portable checks and video renderer.
+The old `n3/` through `n6/` data remain as historical baselines, including the
+unchanged exact secondary cross certificate `A <= 2.019158376766653 < 2.02`.
+
+For the current numerical and theory tests, install `research-requirements.txt`
+and follow the module's reproduction commands. The original root
+`requirements.txt` and analytic-verification workflow remain dedicated to the
+historical three-ray certificate.
 
 ## License
 

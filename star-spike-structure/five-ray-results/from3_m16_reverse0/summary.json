@@ -1,0 +1,930 @@
+{
+  "status": "BOUNDED_HEURISTIC; no geometric nonexistence conclusion",
+  "args": {
+    "source": 3,
+    "m": 16,
+    "reverse": 0.0,
+    "seconds": 260.0,
+    "calls": 2500
+  },
+  "initial": {
+    "area": 2.3700744300446637,
+    "exterior_length_only": 10.399453756956762,
+    "convex_corners_below_degrees": {
+      "30": 24,
+      "10": 0,
+      "1": 0,
+      "0.1": 0,
+      "0.01": 0,
+      "0.001": 0
+    },
+    "sharpest": [
+      {
+        "point": [
+          -0.656156342296,
+          -1.136015614951
+        ],
+        "opening_degrees_chord": 13.991750986068581,
+        "adjacent_edge_min_length": 4.4543215198881756e-05,
+        "nearest_joint_endpoint_distance": 2.1160885798634848e-13,
+        "joint": 31,
+        "arm": 3,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.99256463172182
+      },
+      {
+        "point": [
+          0.656156342296,
+          1.136015614951
+        ],
+        "opening_degrees_chord": 13.991750986068581,
+        "adjacent_edge_min_length": 4.4543215198881756e-05,
+        "nearest_joint_endpoint_distance": 2.1129898073679096e-13,
+        "joint": 79,
+        "arm": 0,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721473
+      },
+      {
+        "point": [
+          -1.311896552791,
+          0.000240253807
+        ],
+        "opening_degrees_chord": 13.99175111987418,
+        "adjacent_edge_min_length": 4.4543214572859396e-05,
+        "nearest_joint_endpoint_distance": 4.74048154331183e-13,
+        "joint": 47,
+        "arm": 2,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721734
+      },
+      {
+        "point": [
+          1.311896552791,
+          -0.000240253807
+        ],
+        "opening_degrees_chord": 13.99175111987418,
+        "adjacent_edge_min_length": 4.4543214572859396e-05,
+        "nearest_joint_endpoint_distance": 4.740374880968956e-13,
+        "joint": 95,
+        "arm": 4,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631719858
+      },
+      {
+        "point": [
+          0.655740210495,
+          -1.136255868758
+        ],
+        "opening_degrees_chord": 13.99175194029715,
+        "adjacent_edge_min_length": 4.45432148498736e-05,
+        "nearest_joint_endpoint_distance": 2.6579557719746044e-13,
+        "joint": 15,
+        "arm": 4,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721548
+      },
+      {
+        "point": [
+          -0.655740210495,
+          1.136255868758
+        ],
+        "opening_degrees_chord": 13.99175194029715,
+        "adjacent_edge_min_length": 4.45432148498736e-05,
+        "nearest_joint_endpoint_distance": 2.6606450195508803e-13,
+        "joint": 63,
+        "arm": 1,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.99256463172149
+      },
+      {
+        "point": [
+          -1.311896552791,
+          -0.000240253807
+        ],
+        "opening_degrees_chord": 13.99175195083302,
+        "adjacent_edge_min_length": 4.4543214572859396e-05,
+        "nearest_joint_endpoint_distance": 4.740635615981008e-13,
+        "joint": 49,
+        "arm": 2,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721581
+      },
+      {
+        "point": [
+          1.311896552791,
+          0.000240253807
+        ],
+        "opening_degrees_chord": 13.99175195083302,
+        "adjacent_edge_min_length": 4.4543214572859396e-05,
+        "nearest_joint_endpoint_distance": 4.742034383284183e-13,
+        "joint": 1,
+        "arm": 0,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721493
+      },
+      {
+        "point": [
+          0.656156342296,
+          -1.136015614951
+        ],
+        "opening_degrees_chord": 13.991752058836965,
+        "adjacent_edge_min_length": 4.4543215198881756e-05,
+        "nearest_joint_endpoint_distance": 2.1129898073679096e-13,
+        "joint": 17,
+        "arm": 4,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721446
+      },
+      {
+        "point": [
+          -0.656156342296,
+          1.136015614951
+        ],
+        "opening_degrees_chord": 13.991752058836965,
+        "adjacent_edge_min_length": 4.4543215198881756e-05,
+        "nearest_joint_endpoint_distance": 2.1147938965577785e-13,
+        "joint": 65,
+        "arm": 1,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721129
+      },
+      {
+        "point": [
+          -0.655740210495,
+          -1.136255868758
+        ],
+        "opening_degrees_chord": 13.991752574744936,
+        "adjacent_edge_min_length": 4.45432148498736e-05,
+        "nearest_joint_endpoint_distance": 2.659409656793079e-13,
+        "joint": 33,
+        "arm": 3,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.992564631721772
+      },
+      {
+        "point": [
+          0.655740210495,
+          1.136255868758
+        ],
+        "opening_degrees_chord": 13.991752574744936,
+        "adjacent_edge_min_length": 4.45432148498736e-05,
+        "nearest_joint_endpoint_distance": 2.65918810197156e-13,
+        "joint": 81,
+        "arm": 0,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 13.99256463172223
+      },
+      {
+        "point": [
+          -0.655340386633,
+          -1.129166781182
+        ],
+        "opening_degrees_chord": 23.163143739149092,
+        "adjacent_edge_min_length": 1.776603383232063e-05,
+        "nearest_joint_endpoint_distance": 2.6801825490624727e-13,
+        "joint": 29,
+        "arm": 3,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 23.173475285792605
+      },
+      {
+        "point": [
+          0.655340386633,
+          -1.129166781182
+        ],
+        "opening_degrees_chord": 23.16314374009093,
+        "adjacent_edge_min_length": 1.776603383232063e-05,
+        "nearest_joint_endpoint_distance": 2.6811782607570247e-13,
+        "joint": 19,
+        "arm": 4,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 23.17347528579428
+      },
+      {
+        "point": [
+          0.655340386633,
+          1.129166781182
+        ],
+        "opening_degrees_chord": 23.16314374009093,
+        "adjacent_edge_min_length": 1.776603383232063e-05,
+        "nearest_joint_endpoint_distance": 2.682189457267972e-13,
+        "joint": 77,
+        "arm": 0,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 23.173475285798478
+      },
+      {
+        "point": [
+          -0.655340386633,
+          1.129166781182
+        ],
+        "opening_degrees_chord": 23.16314374009093,
+        "adjacent_edge_min_length": 1.776603383232063e-05,
+        "nearest_joint_endpoint_distance": 2.682189457267972e-13,
+        "joint": 67,
+        "arm": 1,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 23.17347528579573
+      },
+      {
+        "point": [
+          -0.650216924296,
+          -1.132124813541
+        ],
+        "opening_degrees_chord": 23.163144099972243,
+        "adjacent_edge_min_length": 1.7766033944170468e-05,
+        "nearest_joint_endpoint_distance": 6.580958304189573e-13,
+        "joint": 35,
+        "arm": 3,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 23.173475285792897
+      },
+      {
+        "point": [
+          0.650216924296,
+          1.132124813541
+        ],
+        "opening_degrees_chord": 23.16314410012751,
+        "adjacent_edge_min_length": 1.7766033944170468e-05,
+        "nearest_joint_endpoint_distance": 6.57608864788453e-13,
+        "joint": 83,
+        "arm": 0,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 23.17347528579297
+      },
+      {
+        "point": [
+          0.650216924297,
+          -1.132124813541
+        ],
+        "opening_degrees_chord": 23.16314410122598,
+        "adjacent_edge_min_length": 1.7766033944161696e-05,
+        "nearest_joint_endpoint_distance": 4.0473598730834437e-13,
+        "joint": 13,
+        "arm": 4,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 23.173475285794176
+      },
+      {
+        "point": [
+          -0.650216924297,
+          1.132124813541
+        ],
+        "opening_degrees_chord": 23.16314410122598,
+        "adjacent_edge_min_length": 1.7766033944161696e-05,
+        "nearest_joint_endpoint_distance": 4.046307844795092e-13,
+        "joint": 61,
+        "arm": 1,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 23.17347528579356
+      },
+      {
+        "point": [
+          -1.30555731093,
+          0.002958032359
+        ],
+        "opening_degrees_chord": 23.163144232307275,
+        "adjacent_edge_min_length": 1.776603379163137e-05,
+        "nearest_joint_endpoint_distance": 6.089194963270763e-13,
+        "joint": 45,
+        "arm": 2,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 23.173475285793266
+      },
+      {
+        "point": [
+          1.30555731093,
+          -0.002958032359
+        ],
+        "opening_degrees_chord": 23.163144232307275,
+        "adjacent_edge_min_length": 1.776603379163137e-05,
+        "nearest_joint_endpoint_distance": 6.089220173226559e-13,
+        "joint": 93,
+        "arm": 4,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 23.173475285793117
+      },
+      {
+        "point": [
+          -1.305557310929,
+          -0.002958032359
+        ],
+        "opening_degrees_chord": 23.16314423254431,
+        "adjacent_edge_min_length": 1.7766033791430905e-05,
+        "nearest_joint_endpoint_distance": 3.9755106032291845e-13,
+        "joint": 51,
+        "arm": 2,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 23.17347528579318
+      },
+      {
+        "point": [
+          1.305557310929,
+          0.002958032359
+        ],
+        "opening_degrees_chord": 23.16314423254431,
+        "adjacent_edge_min_length": 1.7766033791430905e-05,
+        "nearest_joint_endpoint_distance": 3.9756071965346766e-13,
+        "joint": 3,
+        "arm": 0,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 23.17347528579408
+      }
+    ],
+    "holes": 5,
+    "total_hole_area": 2.814067795306301e-14
+  },
+  "final": {
+    "area": 2.205419580429352,
+    "exterior_length_only": 9.965970103824656,
+    "convex_corners_below_degrees": {
+      "30": 0,
+      "10": 0,
+      "1": 0,
+      "0.1": 0,
+      "0.01": 0,
+      "0.001": 0
+    },
+    "sharpest": [],
+    "holes": 0,
+    "total_hole_area": 0.0
+  },
+  "convergence": {
+    "32": 2.2054196348078765,
+    "64": 2.2054195934440783,
+    "128": 2.205419583029155,
+    "256": 2.205419580429352
+  },
+  "backward_intervals": 0,
+  "total_backward_angle_degrees_one_cycle": -0.0,
+  "calls": 941,
+  "seconds": 64.82825610006694,
+  "message": "Optimization terminated successfully",
+  "history": [
+    {
+      "call": 1,
+      "area_q8": 2.370073587360846
+    },
+    {
+      "call": 2,
+      "area_q8": 2.3700735690991723
+    },
+    {
+      "call": 3,
+      "area_q8": 2.370073378822887
+    },
+    {
+      "call": 5,
+      "area_q8": 2.370073274225289
+    },
+    {
+      "call": 25,
+      "area_q8": 2.338311264387033
+    },
+    {
+      "call": 26,
+      "area_q8": 2.3383112209859904
+    },
+    {
+      "call": 29,
+      "area_q8": 2.3383110498437127
+    },
+    {
+      "call": 31,
+      "area_q8": 2.3383109697882807
+    },
+    {
+      "call": 32,
+      "area_q8": 2.3383105350018507
+    },
+    {
+      "call": 50,
+      "area_q8": 2.3335550580795745
+    },
+    {
+      "call": 51,
+      "area_q8": 2.33355493057216
+    },
+    {
+      "call": 52,
+      "area_q8": 2.333554791707125
+    },
+    {
+      "call": 56,
+      "area_q8": 2.3335547658090494
+    },
+    {
+      "call": 57,
+      "area_q8": 2.333554303653389
+    },
+    {
+      "call": 74,
+      "area_q8": 2.3089443353394676
+    },
+    {
+      "call": 76,
+      "area_q8": 2.308943841326795
+    },
+    {
+      "call": 81,
+      "area_q8": 2.3089436246712074
+    },
+    {
+      "call": 98,
+      "area_q8": 2.2817347190958235
+    },
+    {
+      "call": 100,
+      "area_q8": 2.281734167051577
+    },
+    {
+      "call": 101,
+      "area_q8": 2.281733888094827
+    },
+    {
+      "call": 122,
+      "area_q8": 2.2481303601473517
+    },
+    {
+      "call": 123,
+      "area_q8": 2.2481300749895246
+    },
+    {
+      "call": 125,
+      "area_q8": 2.2481297555304596
+    },
+    {
+      "call": 126,
+      "area_q8": 2.248129749049093
+    },
+    {
+      "call": 139,
+      "area_q8": 2.2481293835751006
+    },
+    {
+      "call": 147,
+      "area_q8": 2.2453006285803485
+    },
+    {
+      "call": 148,
+      "area_q8": 2.2453003308663977
+    },
+    {
+      "call": 151,
+      "area_q8": 2.245300035642028
+    },
+    {
+      "call": 171,
+      "area_q8": 2.2374692794562785
+    },
+    {
+      "call": 172,
+      "area_q8": 2.237468967957465
+    },
+    {
+      "call": 173,
+      "area_q8": 2.2374687036881595
+    },
+    {
+      "call": 177,
+      "area_q8": 2.2374684955667115
+    },
+    {
+      "call": 195,
+      "area_q8": 2.2330132464920496
+    },
+    {
+      "call": 197,
+      "area_q8": 2.2330126819039138
+    },
+    {
+      "call": 199,
+      "area_q8": 2.2330126497906653
+    },
+    {
+      "call": 201,
+      "area_q8": 2.2330124702393395
+    },
+    {
+      "call": 219,
+      "area_q8": 2.2232110905576534
+    },
+    {
+      "call": 220,
+      "area_q8": 2.2232107736045585
+    },
+    {
+      "call": 221,
+      "area_q8": 2.2232105293672126
+    },
+    {
+      "call": 224,
+      "area_q8": 2.223210338272059
+    },
+    {
+      "call": 225,
+      "area_q8": 2.223210298296817
+    },
+    {
+      "call": 237,
+      "area_q8": 2.2232100201738114
+    },
+    {
+      "call": 244,
+      "area_q8": 2.2230472098900247
+    },
+    {
+      "call": 245,
+      "area_q8": 2.218674124090421
+    },
+    {
+      "call": 246,
+      "area_q8": 2.2186738068363123
+    },
+    {
+      "call": 251,
+      "area_q8": 2.218673328950061
+    },
+    {
+      "call": 270,
+      "area_q8": 2.2173660559090003
+    },
+    {
+      "call": 271,
+      "area_q8": 2.2173657437869756
+    },
+    {
+      "call": 278,
+      "area_q8": 2.2173652852549806
+    },
+    {
+      "call": 294,
+      "area_q8": 2.2146688367764495
+    },
+    {
+      "call": 295,
+      "area_q8": 2.214668541268733
+    },
+    {
+      "call": 296,
+      "area_q8": 2.214668263140799
+    },
+    {
+      "call": 300,
+      "area_q8": 2.214668055017043
+    },
+    {
+      "call": 305,
+      "area_q8": 2.2146680505876457
+    },
+    {
+      "call": 319,
+      "area_q8": 2.2141360701405315
+    },
+    {
+      "call": 321,
+      "area_q8": 2.2141354963435176
+    },
+    {
+      "call": 332,
+      "area_q8": 2.2141352725741372
+    },
+    {
+      "call": 344,
+      "area_q8": 2.213709239146747
+    },
+    {
+      "call": 345,
+      "area_q8": 2.213708942965896
+    },
+    {
+      "call": 348,
+      "area_q8": 2.2137086042271146
+    },
+    {
+      "call": 368,
+      "area_q8": 2.213194787321584
+    },
+    {
+      "call": 369,
+      "area_q8": 2.2131946745935833
+    },
+    {
+      "call": 370,
+      "area_q8": 2.213194213422756
+    },
+    {
+      "call": 383,
+      "area_q8": 2.213194194935766
+    },
+    {
+      "call": 392,
+      "area_q8": 2.2121976642172183
+    },
+    {
+      "call": 394,
+      "area_q8": 2.2121971250340606
+    },
+    {
+      "call": 416,
+      "area_q8": 2.2119568945709913
+    },
+    {
+      "call": 417,
+      "area_q8": 2.2113256283617684
+    },
+    {
+      "call": 418,
+      "area_q8": 2.211325325457387
+    },
+    {
+      "call": 421,
+      "area_q8": 2.2113250067449477
+    },
+    {
+      "call": 441,
+      "area_q8": 2.209632636394289
+    },
+    {
+      "call": 442,
+      "area_q8": 2.20963245409984
+    },
+    {
+      "call": 444,
+      "area_q8": 2.209632354109199
+    },
+    {
+      "call": 449,
+      "area_q8": 2.2096319401122617
+    },
+    {
+      "call": 450,
+      "area_q8": 2.20963179683467
+    },
+    {
+      "call": 466,
+      "area_q8": 2.208700013540044
+    },
+    {
+      "call": 467,
+      "area_q8": 2.208699926154822
+    },
+    {
+      "call": 469,
+      "area_q8": 2.2086997863450764
+    },
+    {
+      "call": 474,
+      "area_q8": 2.2086993224486533
+    },
+    {
+      "call": 477,
+      "area_q8": 2.2086990854254913
+    },
+    {
+      "call": 490,
+      "area_q8": 2.2071990944088196
+    },
+    {
+      "call": 493,
+      "area_q8": 2.2071988800086064
+    },
+    {
+      "call": 494,
+      "area_q8": 2.207198615748606
+    },
+    {
+      "call": 505,
+      "area_q8": 2.207198383214283
+    },
+    {
+      "call": 514,
+      "area_q8": 2.2065462357650985
+    },
+    {
+      "call": 515,
+      "area_q8": 2.206545997753732
+    },
+    {
+      "call": 520,
+      "area_q8": 2.206545638911468
+    },
+    {
+      "call": 538,
+      "area_q8": 2.2065340336152786
+    },
+    {
+      "call": 539,
+      "area_q8": 2.2061495927703314
+    },
+    {
+      "call": 540,
+      "area_q8": 2.2061492903094493
+    },
+    {
+      "call": 545,
+      "area_q8": 2.2061491577139853
+    },
+    {
+      "call": 546,
+      "area_q8": 2.206149140120856
+    },
+    {
+      "call": 563,
+      "area_q8": 2.2060807033452376
+    },
+    {
+      "call": 564,
+      "area_q8": 2.2058300847864443
+    },
+    {
+      "call": 565,
+      "area_q8": 2.2058298242669223
+    },
+    {
+      "call": 589,
+      "area_q8": 2.205748314967552
+    },
+    {
+      "call": 591,
+      "area_q8": 2.2057481246692063
+    },
+    {
+      "call": 604,
+      "area_q8": 2.2057480771968425
+    },
+    {
+      "call": 613,
+      "area_q8": 2.2057220056518227
+    },
+    {
+      "call": 615,
+      "area_q8": 2.2057218324919496
+    },
+    {
+      "call": 620,
+      "area_q8": 2.2057217860582363
+    },
+    {
+      "call": 637,
+      "area_q8": 2.205633105661004
+    },
+    {
+      "call": 638,
+      "area_q8": 2.2056330421261627
+    },
+    {
+      "call": 644,
+      "area_q8": 2.2056330392982986
+    },
+    {
+      "call": 649,
+      "area_q8": 2.205632991248822
+    },
+    {
+      "call": 662,
+      "area_q8": 2.2056236865505925
+    },
+    {
+      "call": 663,
+      "area_q8": 2.2056236536619025
+    },
+    {
+      "call": 668,
+      "area_q8": 2.205623650232326
+    },
+    {
+      "call": 671,
+      "area_q8": 2.205623640506154
+    },
+    {
+      "call": 674,
+      "area_q8": 2.2056236341941315
+    },
+    {
+      "call": 675,
+      "area_q8": 2.2056236143957233
+    },
+    {
+      "call": 686,
+      "area_q8": 2.205611019493606
+    },
+    {
+      "call": 688,
+      "area_q8": 2.2056109886982145
+    },
+    {
+      "call": 693,
+      "area_q8": 2.2056109861399698
+    },
+    {
+      "call": 696,
+      "area_q8": 2.2056108976808484
+    },
+    {
+      "call": 701,
+      "area_q8": 2.205610861456516
+    },
+    {
+      "call": 710,
+      "area_q8": 2.2055839649844686
+    },
+    {
+      "call": 712,
+      "area_q8": 2.2055838899510087
+    },
+    {
+      "call": 724,
+      "area_q8": 2.205583863971324
+    },
+    {
+      "call": 725,
+      "area_q8": 2.2055838638176133
+    },
+    {
+      "call": 734,
+      "area_q8": 2.2055551194594187
+    },
+    {
+      "call": 736,
+      "area_q8": 2.2055549215175927
+    },
+    {
+      "call": 758,
+      "area_q8": 2.2055389072732354
+    },
+    {
+      "call": 759,
+      "area_q8": 2.2055185982900904
+    },
+    {
+      "call": 761,
+      "area_q8": 2.2055184829349366
+    },
+    {
+      "call": 765,
+      "area_q8": 2.205518473530071
+    },
+    {
+      "call": 783,
+      "area_q8": 2.205479036785446
+    },
+    {
+      "call": 784,
+      "area_q8": 2.205478937459792
+    },
+    {
+      "call": 793,
+      "area_q8": 2.205478902405596
+    },
+    {
+      "call": 807,
+      "area_q8": 2.2054332462913835
+    },
+    {
+      "call": 808,
+      "area_q8": 2.20543318404182
+    },
+    {
+      "call": 813,
+      "area_q8": 2.2054331669298057
+    },
+    {
+      "call": 832,
+      "area_q8": 2.205421840963072
+    },
+    {
+      "call": 833,
+      "area_q8": 2.2054218169569686
+    },
+    {
+      "call": 849,
+      "area_q8": 2.205421811366219
+    },
+    {
+      "call": 856,
+      "area_q8": 2.2054207697259
+    },
+    {
+      "call": 858,
+      "area_q8": 2.2054207576298417
+    },
+    {
+      "call": 860,
+      "area_q8": 2.205420742840218
+    },
+    {
+      "call": 880,
+      "area_q8": 2.2054204633431933
+    },
+    {
+      "call": 882,
+      "area_q8": 2.205420456753846
+    },
+    {
+      "call": 909,
+      "area_q8": 2.2054204563234863
+    }
+  ]
+}

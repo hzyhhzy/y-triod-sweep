@@ -1,0 +1,30 @@
+{
+  "player": "G:\\code\\hzyhhzy.github.io\\regular-star-sweeps\\regular-star-sweeps.html",
+  "bytes": 2519041,
+  "datasets": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "triangle",
+    "square"
+  ],
+  "variants": 11,
+  "checked": [
+    "exact retained motion parameters",
+    "unchanged old ray data",
+    "all single-loop/full-turn endpoints",
+    "pose-preserving mode conversion",
+    "dataset-specific centre caches and every knot",
+    "4/5/6-ray backtracking",
+    "five-ray spiky source and monotone control",
+    "five-ray research numbers and local document links",
+    "filled polygon interiors, circumradius and material edge",
+    "seven-decimal angles",
+    "1024x cursor-centred zoom",
+    "pan, reset and playback",
+    "320/360/736 canvas sizes",
+    "no external dependencies"
+  ],
+  "browserVisualCheck": "Not performed; these are numerical and DOM/canvas mock checks, not browser QA."
+}

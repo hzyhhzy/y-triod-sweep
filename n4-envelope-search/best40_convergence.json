@@ -1,0 +1,40 @@
+{
+  "candidate": "n4-envelope-search/joint40_from20.json",
+  "rows": [
+    {
+      "q": 16,
+      "area": 2.0165624104600055,
+      "seconds": 0.20526860002428293,
+      "valid": true,
+      "type": "Polygon"
+    },
+    {
+      "q": 32,
+      "area": 2.016560879543945,
+      "seconds": 0.2820787000237033,
+      "valid": true,
+      "type": "Polygon"
+    },
+    {
+      "q": 64,
+      "area": 2.016560501585086,
+      "seconds": 0.5190888999495655,
+      "valid": true,
+      "type": "Polygon"
+    },
+    {
+      "q": 128,
+      "area": 2.0165604073153736,
+      "seconds": 1.0113259000936523,
+      "valid": true,
+      "type": "Polygon"
+    },
+    {
+      "q": 256,
+      "area": 2.016560383792941,
+      "seconds": 2.3281751999165863,
+      "valid": true,
+      "type": "Polygon"
+    }
+  ]
+}

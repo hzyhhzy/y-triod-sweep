@@ -1,0 +1,91 @@
+{
+  "candidate": "n4-envelope-search/joint40_from20.json",
+  "status": "independent numerical verification; not a rigorous certificate",
+  "fold": [
+    {
+      "q": 32,
+      "area": 2.016560879543945,
+      "seconds": 0.2274048998951912
+    },
+    {
+      "q": 64,
+      "area": 2.016560501585086,
+      "seconds": 0.47657459997572005
+    },
+    {
+      "q": 128,
+      "area": 2.0165604073153736,
+      "seconds": 0.9053149999817833
+    },
+    {
+      "q": 256,
+      "area": 2.016560383792941,
+      "seconds": 2.031125400098972
+    }
+  ],
+  "direct": [
+    {
+      "q": 128,
+      "area": 2.0167651615057993,
+      "continuous_time_chord_error": 1.200082277996728e-08,
+      "floating_outer_area": 2.0167653173054645,
+      "seconds": 11.388203299953602
+    },
+    {
+      "q": 256,
+      "area": 2.0166620294953717,
+      "continuous_time_chord_error": 3.000205750502971e-09,
+      "floating_outer_area": 2.0166620686559127,
+      "seconds": 24.578620800049976
+    },
+    {
+      "q": 512,
+      "area": 2.0166104932367093,
+      "continuous_time_chord_error": 7.500514653813184e-10,
+      "floating_outer_area": 2.0166105032264934,
+      "seconds": 53.582797099952586
+    }
+  ],
+  "triangulation": [
+    {
+      "q": 16,
+      "area": 2.0168245326783807,
+      "seconds": 5.548357299994677
+    },
+    {
+      "q": 32,
+      "area": 2.0166926722146137,
+      "seconds": 10.730978799983859
+    },
+    {
+      "q": 64,
+      "area": 2.0166262960925843,
+      "seconds": 20.333697199937887
+    }
+  ],
+  "fold_intercept": 2.0165603759521304,
+  "motion": {
+    "arm_length": 1,
+    "sectors_per_closed_cycle": 5,
+    "lifted_net_rotation_degrees": 90.0,
+    "literal_full_turn": "repeat the closed cycle four times; same swept set",
+    "center_closure_residual": 0.0,
+    "angle_seam_residual": 0.0,
+    "backward_travel_degrees_per_closed_cycle": 10.153321424783522,
+    "max_backward_segment_degrees": 0.2927063116372563,
+    "sampled_points": 680400,
+    "boundary_padding": 2.9502449869964762e-08,
+    "uncovered_sampled_points": 0,
+    "max_distance_of_uncovered_points": 0.0,
+    "warning": "sampled inclusion is not a continuous-time certificate"
+  },
+  "direct_intercept": 2.016558976809083,
+  "triangulation_intercept": 2.016559622710458,
+  "comparison": {
+    "current_area_estimate": 2.0165603759521304,
+    "half_arm_area_estimate": 0.5041400939880326,
+    "previous_fold_intercept": 2.01719359895,
+    "improvement_over_previous": 0.0006332229978696091,
+    "remaining_to_target_2": 0.016560375952130446
+  }
+}

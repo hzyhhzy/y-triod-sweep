@@ -1,0 +1,144 @@
+{
+  "args": {
+    "candidate": "n4-envelope-search/plateaus10.json",
+    "output": "n4-envelope-search/plateaus10_restart.json",
+    "factor": 1,
+    "q": 32,
+    "richardson": true,
+    "method": "SLSQP",
+    "model": "plateaus",
+    "iterations": 180,
+    "maxfun": 12000,
+    "perturb": 0,
+    "seed": 7,
+    "epsilon": 1e-05
+  },
+  "success": true,
+  "message": "Optimization terminated successfully",
+  "calls": 143,
+  "seconds": 11.50379480002448,
+  "best": 2.0169547604862776,
+  "convergence": {
+    "16": 2.0169959362628314,
+    "32": 2.016965054430416,
+    "64": 2.0169576887882417,
+    "128": 2.016955943666148
+  },
+  "history": [
+    {
+      "call": 1,
+      "objective": 2.0169570186682537,
+      "seconds": 0.07077660004142672
+    },
+    {
+      "call": 9,
+      "objective": 2.016956969632957,
+      "seconds": 0.6724703999934718
+    },
+    {
+      "call": 31,
+      "objective": 2.0169569689334232,
+      "seconds": 2.3217138000763953
+    },
+    {
+      "call": 51,
+      "objective": 2.0169569332631374,
+      "seconds": 3.8051017000107095
+    },
+    {
+      "call": 58,
+      "objective": 2.0169560747391393,
+      "seconds": 4.305490500060841
+    },
+    {
+      "call": 60,
+      "objective": 2.016956073576511,
+      "seconds": 4.4525330000324175
+    },
+    {
+      "call": 63,
+      "objective": 2.016955982681323,
+      "seconds": 4.6789318000664935
+    },
+    {
+      "call": 77,
+      "objective": 2.016955943642902,
+      "seconds": 5.737084000022151
+    },
+    {
+      "call": 84,
+      "objective": 2.016955471558101,
+      "seconds": 6.284922300023027
+    },
+    {
+      "call": 87,
+      "objective": 2.0169554693108083,
+      "seconds": 6.507309200009331
+    },
+    {
+      "call": 90,
+      "objective": 2.0169554126624463,
+      "seconds": 6.75696740008425
+    },
+    {
+      "call": 91,
+      "objective": 2.0169552346760025,
+      "seconds": 6.827265199972317
+    },
+    {
+      "call": 97,
+      "objective": 2.016955198003038,
+      "seconds": 7.271756500005722
+    },
+    {
+      "call": 100,
+      "objective": 2.0169551965300068,
+      "seconds": 7.4991325000301
+    },
+    {
+      "call": 101,
+      "objective": 2.016955194790482,
+      "seconds": 7.566826399997808
+    },
+    {
+      "call": 102,
+      "objective": 2.016955110223254,
+      "seconds": 7.637696100049652
+    },
+    {
+      "call": 109,
+      "objective": 2.0169549295992923,
+      "seconds": 8.137791600078344
+    },
+    {
+      "call": 111,
+      "objective": 2.0169549291919338,
+      "seconds": 8.291207700036466
+    },
+    {
+      "call": 113,
+      "objective": 2.016954928179944,
+      "seconds": 8.443253400037065
+    },
+    {
+      "call": 114,
+      "objective": 2.016954842164262,
+      "seconds": 8.518139800056815
+    },
+    {
+      "call": 121,
+      "objective": 2.0169547619103234,
+      "seconds": 9.079218600061722
+    },
+    {
+      "call": 123,
+      "objective": 2.0169547616561836,
+      "seconds": 9.221138500026427
+    },
+    {
+      "call": 129,
+      "objective": 2.0169547604862776,
+      "seconds": 9.694053000072017
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "candidate": "multi-shape-envelope-search/triangle_modes12.json",
+  "status": "NUMERICAL_CANDIDATE; floating-point checks only",
+  "fold": [
+    {
+      "q": 8,
+      "area": 2.527489892414026,
+      "seconds": 0.4530095000518486
+    },
+    {
+      "q": 16,
+      "area": 2.5274899445791106,
+      "seconds": 0.8273907999973744
+    },
+    {
+      "q": 32,
+      "area": 2.527489957675615,
+      "seconds": 1.6354964000638574
+    }
+  ],
+  "independent": [
+    {
+      "q": 32,
+      "raw_area": 2.5277177180592356,
+      "floating_outer_area": 2.5277177363184724,
+      "guard": 2.4925243508654354e-09,
+      "seconds": 3.2876534999813884
+    },
+    {
+      "q": 64,
+      "raw_area": 2.5275975699931723,
+      "floating_outer_area": 2.527597575656889,
+      "guard": 7.731310877201177e-10,
+      "seconds": 7.5309350999305025
+    },
+    {
+      "q": 128,
+      "raw_area": 2.5275397398303574,
+      "floating_outer_area": 2.527539742345131,
+      "guard": 3.4328277193190887e-10,
+      "seconds": 12.865593499969691
+    }
+  ],
+  "fold_intercept": 2.527489962041116,
+  "motion": {
+    "net_angle_degrees_one_cycle": 120.0,
+    "repetitions_for_360": 3,
+    "closure": "algebraic sector copies; explicit closed final point",
+    "backward_intervals_per_sector": 0,
+    "total_backward_degrees_one_cycle": -0.0,
+    "maximum_sector_excursion_degrees": 30.0
+  },
+  "independent_intercept": 2.5274834055810205
+}

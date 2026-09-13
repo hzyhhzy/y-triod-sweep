@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import runpy
+import sys
 from pathlib import Path
 
 import numpy as np
 
-from search_equal_rays import swept_geometry
+from search_equal_rays import shapely, swept_geometry
 
 
 MODULE = Path(__file__).resolve().parents[1]
@@ -54,6 +57,43 @@ def polygon_payload(geometry) -> list[dict[str, list]]:
     ]
 
 
+def conservative_display_outline(geometry, tolerance: float, interpolation_guard: float):
+    """Return a compact outline that still contains the sampled sweep.
+
+    ``simplify(..., preserve_topology=True)`` preserves polygon topology, not
+    set containment.  In particular, it used to shave a thin tongue off the
+    four-ray sweep at its initial left-facing arm.  Buffering the simplified
+    outline by the same Hausdorff tolerance keeps the payload small while
+    making it an outer display envelope.
+    """
+    outline = (
+        geometry.simplify(tolerance, preserve_topology=True)
+        if tolerance > 0
+        else geometry
+    )
+    # The guard also covers the circular-arc/chord error between q samples and
+    # the final seven-decimal coordinate serialization.
+    rounding_guard = 2e-7
+    outline = outline.buffer(
+        max(0.0, tolerance) + interpolation_guard + rounding_guard,
+        quad_segs=2,
+        join_style="mitre",
+    )
+    if not outline.covers(geometry):
+        missing = geometry.difference(outline)
+        raise ValueError(
+            "display-outline simplification lost part of the sampled sweep "
+            f"(missing area {missing.area:.17g})"
+        )
+    return outline
+
+
+def payload_as_geometry(payload: list[dict[str, list]]):
+    """Rebuild a payload after decimal rounding for a containment check."""
+    polygons = [shapely.Polygon(item["outer"], item["holes"]) for item in payload]
+    return shapely.union_all(polygons)
+
+
 def build_dataset(n: int, q: int, simplify: float) -> dict:
     raw = json.loads(CANDIDATES[n].read_text(encoding="utf-8"))
     if int(raw["n_arms"]) != n or float(raw["arm_length"]) != 1.0:
@@ -62,18 +102,46 @@ def build_dataset(n: int, q: int, simplify: float) -> dict:
     fractions = np.asarray(raw["sector_orientation_fractions"], dtype=float)
     if len(fractions) != len(base) + 1:
         raise ValueError(f"n={n} candidate has incompatible path and timing arrays")
-    geometry = swept_geometry(base, fractions, n, q, arm_length=1.0)
-    geometry = geometry.simplify(simplify, preserve_topology=True)
-    min_x, min_y, max_x, max_y = map(float, geometry.bounds)
+    symmetry = int(raw.get("symmetry_order", n + 1))
+    maximum_substep_angle = (
+        float(np.max(np.abs(np.diff(fractions))))
+        * 2.0
+        * math.pi
+        / (n * symmetry * q)
+    )
+    # Linear interpolation of a C^2 unit-circle arc has error at most
+    # max|u''|/8 = delta_angle^2/8.  This makes the display envelope cover the
+    # continuous pose interpolation, not just the q sample poses.
+    interpolation_guard = maximum_substep_angle**2 / 8.0
+    sampled_sweep = swept_geometry(base, fractions, n, q, arm_length=1.0)
+    # The four-ray outline has only about five thousand q=32 vertices and its
+    # very thin boundary tongues are the feature users zoom in to inspect.
+    # Keep those vertices; the smooth n=3,5,6 outlines are much larger and use
+    # the compact conservative simplification above.
+    display_simplify = 0.0 if n == 4 else simplify
+    geometry = conservative_display_outline(
+        sampled_sweep,
+        display_simplify,
+        interpolation_guard,
+    )
+    polygons = polygon_payload(geometry)
+    rounded_geometry = payload_as_geometry(polygons)
+    if not rounded_geometry.covers(sampled_sweep):
+        missing = sampled_sweep.difference(rounded_geometry)
+        raise ValueError(
+            "rounded display payload lost part of the sampled sweep "
+            f"for n={n} (missing area {missing.area:.17g})"
+        )
+    min_x, min_y, max_x, max_y = map(float, rounded_geometry.bounds)
     return {
         "n": n,
-        "symmetry": int(raw.get("symmetry_order", n + 1)),
+        "symmetry": symmetry,
         "area": REPORTED_AREAS[n],
         "outlineQ": q,
         "backtracking": bool(np.any(np.diff(fractions) < 0)),
         "base": [[round(float(z.real), 12), round(float(z.imag), 12)] for z in base],
         "fractions": [round(float(value), 14) for value in fractions],
-        "polygons": polygon_payload(geometry),
+        "polygons": polygons,
         "bounds": [min_x, min_y, max_x, max_y],
     }
 
@@ -127,6 +195,8 @@ HTML_TEMPLATE = r'''<!doctype html>
     }
     main { width: min(980px, 100%); margin: 0 auto; padding: 24px 16px 32px; }
     h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 650; }
+    .repo-link { margin: 0 0 6px; }
+    .repo-link a { color: var(--button-active); }
     .intro { margin: 0 0 18px; color: var(--muted); }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
     .star-choice { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -188,6 +258,7 @@ HTML_TEMPLATE = r'''<!doctype html>
 <body>
 <main>
   <h1>Regular-star path player · 正则星形路径播放器</h1>
+  <p class="repo-link"><a href="https://github.com/hzyhhzy/y-triod-sweep">Research repository · 研究项目仓库</a></p>
   <p class="intro">The slider is path progress, not orientation angle, so the four-ray candidate can visibly retreat and advance. 滑块表示路径进度而非角度，因此能忠实显示四射线的回转。</p>
   <div class="toolbar">
     <div class="star-choice" role="group" aria-label="Number of unit rays">
@@ -576,11 +647,23 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dra
 
 
 def main() -> None:
+    # Keep the original builder (including the thin-tongue containment fix)
+    # available explicitly, but never overwrite current results with old data.
+    if "--legacy" not in sys.argv:
+        if len(sys.argv) != 1:
+            raise SystemExit("The current builder has fixed display settings. Use --legacy for historical --q/--output options.")
+        builder = MODULE.parent / "multi-shape-envelope-search/build_player.py"
+        sys.path.insert(0, str(builder.parent))
+        runpy.run_path(str(builder), run_name="__main__")
+        return
+    sys.argv.remove("--legacy")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=MODULE / "rotation-player.html")
+    parser.add_argument("--output", type=Path, default=MODULE / "legacy-rotation-player.html")
     parser.add_argument("--q", type=int, default=32, help="finite sweep subdivisions per path interval")
     parser.add_argument("--simplify", type=float, default=4e-4, help="boundary simplification tolerance")
     args = parser.parse_args()
+    if args.output.resolve() == (MODULE / "rotation-player.html").resolve():
+        raise SystemExit("Refusing to replace the current player with historical datasets.")
     payload = {str(n): build_dataset(n, args.q, args.simplify) for n in CANDIDATES}
     html = HTML_TEMPLATE.replace("__DATA__", json.dumps(payload, separators=(",", ":")))
     args.output.parent.mkdir(parents=True, exist_ok=True)

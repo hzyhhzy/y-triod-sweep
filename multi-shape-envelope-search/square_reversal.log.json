@@ -1,0 +1,36 @@
+{
+  "args": {
+    "candidate": "multi-shape-envelope-search/square128_seed.json",
+    "output": "multi-shape-envelope-search/square_reversal.json",
+    "modes": 5,
+    "q": 2,
+    "calls": 1300,
+    "seconds": 360.0,
+    "iterations": 100,
+    "seed": 91,
+    "perturb": 0.12,
+    "reverse": 0.08,
+    "asymmetric": false,
+    "full_knots": false
+  },
+  "baseline_objective": 2.8663510296957586,
+  "best_objective": 2.8663510296957586,
+  "calls": 1242,
+  "seconds": 362.7950031000655,
+  "message": "stopped at explicit evaluation/time budget",
+  "success": false,
+  "convergence": {
+    "4": 2.866351472604095,
+    "8": 2.8663515834163102,
+    "16": 2.866351611114962
+  },
+  "backward_intervals": 0,
+  "total_backward_degrees_one_loop": -0.0,
+  "history": [
+    {
+      "call": 1,
+      "value": 2.8663510296957586,
+      "seconds": 0.24449479999020696
+    }
+  ]
+}

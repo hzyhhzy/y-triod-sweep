@@ -1,0 +1,84 @@
+{
+  "working_decimal_digits": 80,
+  "rows": [
+    {
+      "n": 3,
+      "joint": 184,
+      "arm": 1,
+      "source_pair": "inward_ray_vs_previous_endpoint",
+      "tangent_opening_degrees_40_digits": "0.1776212106660381010374666956455856856514",
+      "three_direction_cone_degrees_40_digits": "0.1776212106660381010374666956455856856514",
+      "cone_is_acute": true,
+      "wedge_width_over_axial_distance_limit": "0.0031000774302666202434691063942",
+      "minimum_chord_opening_by_q": [
+        {
+          "q": 64,
+          "degrees": 0.17761531596187297
+        },
+        {
+          "q": 128,
+          "degrees": 0.17761966055590506
+        },
+        {
+          "q": 256,
+          "degrees": 0.17762117726348947
+        }
+      ],
+      "status": "80-digit evaluation of tangent formula; topology pairing is numerical"
+    },
+    {
+      "n": 4,
+      "joint": 80,
+      "arm": 2,
+      "source_pair": "previous_endpoint_vs_next_endpoint",
+      "tangent_opening_degrees_40_digits": "0.03086969385864642041795465492976485275335",
+      "three_direction_cone_degrees_40_digits": "0.03086969385864642041795465492976485275335",
+      "cone_is_acute": true,
+      "wedge_width_over_axial_distance_limit": "0.000538777809949156346277650782209",
+      "minimum_chord_opening_by_q": [
+        {
+          "q": 64,
+          "degrees": 0.030869718597074325
+        },
+        {
+          "q": 128,
+          "degrees": 0.030869064589666095
+        },
+        {
+          "q": 256,
+          "degrees": 0.030866315783526943
+        }
+      ],
+      "status": "80-digit evaluation of tangent formula; topology pairing is numerical"
+    },
+    {
+      "n": 5,
+      "note": "No exterior opening below 30 degrees in this diagnostic."
+    },
+    {
+      "n": 6,
+      "joint": 328,
+      "arm": 4,
+      "source_pair": "inward_ray_vs_next_endpoint",
+      "tangent_opening_degrees_40_digits": "16.34232229202634614786066956869816082273",
+      "three_direction_cone_degrees_40_digits": "16.34232229202634614786066956869816082273",
+      "cone_is_acute": true,
+      "wedge_width_over_axial_distance_limit": "0.287176907340085832544898059236",
+      "minimum_chord_opening_by_q": [
+        {
+          "q": 64,
+          "degrees": 16.34229338226686
+        },
+        {
+          "q": 128,
+          "degrees": 16.342310011969033
+        },
+        {
+          "q": 256,
+          "degrees": 16.342275330063273
+        }
+      ],
+      "status": "80-digit evaluation of tangent formula; topology pairing is numerical"
+    }
+  ]
+}

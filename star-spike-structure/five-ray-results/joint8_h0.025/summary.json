@@ -1,0 +1,771 @@
+{
+  "status": "LOCAL_SPIKE_RELAXATION; no global conclusion",
+  "args": {
+    "joint": 8,
+    "height": 0.025,
+    "seconds": 100.0
+  },
+  "source_baseline_area_q256": 2.2054127503293537,
+  "planted_arm": 0,
+  "initial": {
+    "area": 2.284767045580983,
+    "exterior_length_only": 10.470512335608053,
+    "convex_corners_below_degrees": {
+      "30": 6,
+      "10": 0,
+      "1": 0,
+      "0.1": 0,
+      "0.01": 0,
+      "0.001": 0
+    },
+    "sharpest": [
+      {
+        "point": [
+          -0.741068881506,
+          1.080289477366
+        ],
+        "opening_degrees_chord": 12.447351919095269,
+        "adjacent_edge_min_length": 0.00019640659758625955,
+        "nearest_joint_endpoint_distance": 2.4359472478026876e-12,
+        "joint": 293,
+        "arm": 1,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 12.447358061099655
+      },
+      {
+        "point": [
+          0.741068881506,
+          -1.080289477366
+        ],
+        "opening_degrees_chord": 12.447351919095269,
+        "adjacent_edge_min_length": 0.00019640659758625955,
+        "nearest_joint_endpoint_distance": 2.435790364295313e-12,
+        "joint": 98,
+        "arm": 4,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 12.447358061099383
+      },
+      {
+        "point": [
+          -0.565023690087,
+          -1.181929216021
+        ],
+        "opening_degrees_chord": 12.447352049154603,
+        "adjacent_edge_min_length": 0.00019640659717611925,
+        "nearest_joint_endpoint_distance": 2.695272254751398e-12,
+        "joint": 163,
+        "arm": 3,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 12.447358061099388
+      },
+      {
+        "point": [
+          0.565023690087,
+          1.181929216021
+        ],
+        "opening_degrees_chord": 12.447352049154603,
+        "adjacent_edge_min_length": 0.00019640659717611925,
+        "nearest_joint_endpoint_distance": 2.6953651068968462e-12,
+        "joint": 358,
+        "arm": 0,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 12.447358061099692
+      },
+      {
+        "point": [
+          -1.306092571593,
+          -0.101639738655
+        ],
+        "opening_degrees_chord": 12.447352149527148,
+        "adjacent_edge_min_length": 0.00019640659763191855,
+        "nearest_joint_endpoint_distance": 2.416240812668384e-12,
+        "joint": 228,
+        "arm": 2,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 12.447358061099411
+      },
+      {
+        "point": [
+          1.306092571593,
+          0.101639738655
+        ],
+        "opening_degrees_chord": 12.447352149527148,
+        "adjacent_edge_min_length": 0.00019640659763191855,
+        "nearest_joint_endpoint_distance": 2.4162475748608016e-12,
+        "joint": 33,
+        "arm": 0,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 12.447358061099317
+      }
+    ],
+    "holes": 16,
+    "total_hole_area": 3.7378646262337983e-14
+  },
+  "final": {
+    "area": 2.205446317945697,
+    "exterior_length_only": 10.061143603063051,
+    "convex_corners_below_degrees": {
+      "30": 6,
+      "10": 6,
+      "1": 0,
+      "0.1": 0,
+      "0.01": 0,
+      "0.001": 0
+    },
+    "sharpest": [
+      {
+        "point": [
+          -0.709126389044,
+          -0.266213752436
+        ],
+        "opening_degrees_chord": 3.3098558205960558,
+        "adjacent_edge_min_length": 1.3362858126242065e-05,
+        "nearest_joint_endpoint_distance": 4.438939480816062e-13,
+        "joint": 359,
+        "arm": 2,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 3.309881116977827
+      },
+      {
+        "point": [
+          0.709126389044,
+          0.266213752436
+        ],
+        "opening_degrees_chord": 3.3098558205960558,
+        "adjacent_edge_min_length": 1.3362858126242065e-05,
+        "nearest_joint_endpoint_distance": 4.439160923376714e-13,
+        "joint": 164,
+        "arm": 0,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 3.3098811169792546
+      },
+      {
+        "point": [
+          -0.585111066968,
+          0.481014591188
+        ],
+        "opening_degrees_chord": 3.3098580532295045,
+        "adjacent_edge_min_length": 1.3362857524121344e-05,
+        "nearest_joint_endpoint_distance": 1.8322003545253328e-13,
+        "joint": 34,
+        "arm": 2,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 3.3098811169782465
+      },
+      {
+        "point": [
+          0.585111066968,
+          -0.481014591188
+        ],
+        "opening_degrees_chord": 3.3098580532295045,
+        "adjacent_edge_min_length": 1.3362857524121344e-05,
+        "nearest_joint_endpoint_distance": 1.8386976814318436e-13,
+        "joint": 229,
+        "arm": 4,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 3.30988111697958
+      },
+      {
+        "point": [
+          -0.124015322076,
+          -0.747228343624
+        ],
+        "opening_degrees_chord": 3.3098582276234083,
+        "adjacent_edge_min_length": 1.3362858239473906e-05,
+        "nearest_joint_endpoint_distance": 2.6416544359268147e-13,
+        "joint": 294,
+        "arm": 3,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 3.3098811169756566
+      },
+      {
+        "point": [
+          0.124015322076,
+          0.747228343624
+        ],
+        "opening_degrees_chord": 3.3098582276234083,
+        "adjacent_edge_min_length": 1.3362858239473906e-05,
+        "nearest_joint_endpoint_distance": 2.643007166732109e-13,
+        "joint": 99,
+        "arm": 1,
+        "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 3.3098811169787274
+      }
+    ],
+    "holes": 15,
+    "total_hole_area": 7.002166675582586e-14
+  },
+  "convergence": {
+    "64": 2.20544632345317,
+    "128": 2.2054463190468807,
+    "256": 2.205446317945697
+  },
+  "backward_intervals": 2,
+  "free_indices": [
+    32,
+    33,
+    34
+  ],
+  "reflection_not_imposed": true,
+  "run": {
+    "calls": 692,
+    "seconds": 100.0789950999897,
+    "baseline_q24": 2.2847670299843523,
+    "best_q24": 2.2054463593452676,
+    "best_dimensionless_parameters": [
+      0.028582175358534107,
+      -0.271895747233969,
+      0.11478079650541069,
+      -0.6282294293593512,
+      -0.34096543967076914,
+      0.023757812687207065,
+      -0.06722897327061812,
+      -0.03290858326689998,
+      0.09996734158722624
+    ],
+    "spatial_scale": 0.0425,
+    "angle_scale_radians": 0.04,
+    "messages": [
+      "Iteration limit reached",
+      "explicit total call/time budget reached"
+    ],
+    "history": [
+      {
+        "call": 1,
+        "area": 2.2847670299843523
+      },
+      {
+        "call": 2,
+        "area": 2.2847669837008815
+      },
+      {
+        "call": 10,
+        "area": 2.2847669414012346
+      },
+      {
+        "call": 12,
+        "area": 2.2628496871913852
+      },
+      {
+        "call": 15,
+        "area": 2.2628496765575363
+      },
+      {
+        "call": 17,
+        "area": 2.262849197105231
+      },
+      {
+        "call": 18,
+        "area": 2.262848220114432
+      },
+      {
+        "call": 24,
+        "area": 2.2473655733414835
+      },
+      {
+        "call": 26,
+        "area": 2.247365550209219
+      },
+      {
+        "call": 27,
+        "area": 2.247364795649419
+      },
+      {
+        "call": 35,
+        "area": 2.2256940049785374
+      },
+      {
+        "call": 36,
+        "area": 2.225693953643373
+      },
+      {
+        "call": 43,
+        "area": 2.22569322230232
+      },
+      {
+        "call": 44,
+        "area": 2.2256926285526393
+      },
+      {
+        "call": 46,
+        "area": 2.2187523788073227
+      },
+      {
+        "call": 47,
+        "area": 2.2171597464550103
+      },
+      {
+        "call": 48,
+        "area": 2.2171596293206917
+      },
+      {
+        "call": 58,
+        "area": 2.209643438940122
+      },
+      {
+        "call": 59,
+        "area": 2.2096433464063026
+      },
+      {
+        "call": 65,
+        "area": 2.209643310728408
+      },
+      {
+        "call": 69,
+        "area": 2.209223541200837
+      },
+      {
+        "call": 70,
+        "area": 2.2078265931397736
+      },
+      {
+        "call": 71,
+        "area": 2.2078265335077294
+      },
+      {
+        "call": 77,
+        "area": 2.207826494787478
+      },
+      {
+        "call": 81,
+        "area": 2.2068438260990457
+      },
+      {
+        "call": 82,
+        "area": 2.206843772084673
+      },
+      {
+        "call": 87,
+        "area": 2.2068437653605737
+      },
+      {
+        "call": 92,
+        "area": 2.2066524151052103
+      },
+      {
+        "call": 93,
+        "area": 2.206652347423641
+      },
+      {
+        "call": 103,
+        "area": 2.206438835280552
+      },
+      {
+        "call": 104,
+        "area": 2.2064387671732852
+      },
+      {
+        "call": 115,
+        "area": 2.2063773765590495
+      },
+      {
+        "call": 116,
+        "area": 2.2063773064897587
+      },
+      {
+        "call": 127,
+        "area": 2.2063290129091584
+      },
+      {
+        "call": 128,
+        "area": 2.2063289412925924
+      },
+      {
+        "call": 139,
+        "area": 2.2062802259625203
+      },
+      {
+        "call": 140,
+        "area": 2.2062801528217943
+      },
+      {
+        "call": 151,
+        "area": 2.2062309930617046
+      },
+      {
+        "call": 152,
+        "area": 2.2062309184224587
+      },
+      {
+        "call": 163,
+        "area": 2.206182019086195
+      },
+      {
+        "call": 164,
+        "area": 2.2061819434778798
+      },
+      {
+        "call": 175,
+        "area": 2.206132357162267
+      },
+      {
+        "call": 176,
+        "area": 2.2061322807428945
+      },
+      {
+        "call": 188,
+        "area": 2.206122043516265
+      },
+      {
+        "call": 189,
+        "area": 2.206121981304907
+      },
+      {
+        "call": 202,
+        "area": 2.2061209644011384
+      },
+      {
+        "call": 203,
+        "area": 2.206120902174079
+      },
+      {
+        "call": 213,
+        "area": 2.206058394316549
+      },
+      {
+        "call": 214,
+        "area": 2.2060583177876465
+      },
+      {
+        "call": 226,
+        "area": 2.2060499625563823
+      },
+      {
+        "call": 227,
+        "area": 2.206049885898178
+      },
+      {
+        "call": 239,
+        "area": 2.2060440826790324
+      },
+      {
+        "call": 240,
+        "area": 2.2060440058898068
+      },
+      {
+        "call": 252,
+        "area": 2.2060393855484284
+      },
+      {
+        "call": 253,
+        "area": 2.2060393086497463
+      },
+      {
+        "call": 265,
+        "area": 2.2060367145940774
+      },
+      {
+        "call": 270,
+        "area": 2.2060366740431534
+      },
+      {
+        "call": 271,
+        "area": 2.2060366520450234
+      },
+      {
+        "call": 276,
+        "area": 2.2059869561875383
+      },
+      {
+        "call": 277,
+        "area": 2.205986903151625
+      },
+      {
+        "call": 282,
+        "area": 2.205986863008716
+      },
+      {
+        "call": 286,
+        "area": 2.205967070231034
+      },
+      {
+        "call": 287,
+        "area": 2.2059137007033205
+      },
+      {
+        "call": 288,
+        "area": 2.2058871321109534
+      },
+      {
+        "call": 289,
+        "area": 2.2058870931538612
+      },
+      {
+        "call": 294,
+        "area": 2.2058870829743076
+      },
+      {
+        "call": 298,
+        "area": 2.2058788692844304
+      },
+      {
+        "call": 299,
+        "area": 2.205861772595998
+      },
+      {
+        "call": 300,
+        "area": 2.2058617147125643
+      },
+      {
+        "call": 309,
+        "area": 2.2058234558719247
+      },
+      {
+        "call": 313,
+        "area": 2.2058234413336524
+      },
+      {
+        "call": 316,
+        "area": 2.2058234268574117
+      },
+      {
+        "call": 319,
+        "area": 2.205766435765844
+      },
+      {
+        "call": 320,
+        "area": 2.205766397201156
+      },
+      {
+        "call": 329,
+        "area": 2.2056154561453702
+      },
+      {
+        "call": 330,
+        "area": 2.205615413773991
+      },
+      {
+        "call": 340,
+        "area": 2.2055958530528414
+      },
+      {
+        "call": 341,
+        "area": 2.2055958103471682
+      },
+      {
+        "call": 352,
+        "area": 2.2055835145303333
+      },
+      {
+        "call": 353,
+        "area": 2.205583471437522
+      },
+      {
+        "call": 364,
+        "area": 2.205567926651104
+      },
+      {
+        "call": 365,
+        "area": 2.205567883107003
+      },
+      {
+        "call": 376,
+        "area": 2.2055519875468357
+      },
+      {
+        "call": 377,
+        "area": 2.2055519435602293
+      },
+      {
+        "call": 389,
+        "area": 2.2055498679238865
+      },
+      {
+        "call": 390,
+        "area": 2.2055498238792794
+      },
+      {
+        "call": 402,
+        "area": 2.205548247216936
+      },
+      {
+        "call": 403,
+        "area": 2.2055482087219946
+      },
+      {
+        "call": 413,
+        "area": 2.205545334725777
+      },
+      {
+        "call": 415,
+        "area": 2.205545300363331
+      },
+      {
+        "call": 416,
+        "area": 2.2055452707609735
+      },
+      {
+        "call": 423,
+        "area": 2.2055237867103608
+      },
+      {
+        "call": 424,
+        "area": 2.205523771049617
+      },
+      {
+        "call": 426,
+        "area": 2.205523753020023
+      },
+      {
+        "call": 427,
+        "area": 2.2055237467962696
+      },
+      {
+        "call": 433,
+        "area": 2.205514101456863
+      },
+      {
+        "call": 434,
+        "area": 2.205514081161254
+      },
+      {
+        "call": 436,
+        "area": 2.205514076957942
+      },
+      {
+        "call": 437,
+        "area": 2.2055140702137384
+      },
+      {
+        "call": 443,
+        "area": 2.205501876802955
+      },
+      {
+        "call": 447,
+        "area": 2.2055018461867633
+      },
+      {
+        "call": 453,
+        "area": 2.2054844572277124
+      },
+      {
+        "call": 457,
+        "area": 2.20548442913907
+      },
+      {
+        "call": 464,
+        "area": 2.2054832608953907
+      },
+      {
+        "call": 468,
+        "area": 2.20548325247515
+      },
+      {
+        "call": 469,
+        "area": 2.2054832378676696
+      },
+      {
+        "call": 474,
+        "area": 2.2054735699399077
+      },
+      {
+        "call": 478,
+        "area": 2.20547355519559
+      },
+      {
+        "call": 479,
+        "area": 2.205473554072345
+      },
+      {
+        "call": 481,
+        "area": 2.205473548657223
+      },
+      {
+        "call": 483,
+        "area": 2.2054735484486927
+      },
+      {
+        "call": 484,
+        "area": 2.2054708318722294
+      },
+      {
+        "call": 486,
+        "area": 2.205470811686907
+      },
+      {
+        "call": 487,
+        "area": 2.205470800110701
+      },
+      {
+        "call": 494,
+        "area": 2.205467638549495
+      },
+      {
+        "call": 495,
+        "area": 2.2054676325278626
+      },
+      {
+        "call": 496,
+        "area": 2.2054676187123214
+      },
+      {
+        "call": 497,
+        "area": 2.205467609152932
+      },
+      {
+        "call": 504,
+        "area": 2.2054630781216247
+      },
+      {
+        "call": 505,
+        "area": 2.2054630378964495
+      },
+      {
+        "call": 507,
+        "area": 2.2054630364424463
+      },
+      {
+        "call": 514,
+        "area": 2.2054605647038015
+      },
+      {
+        "call": 515,
+        "area": 2.2054605205382174
+      },
+      {
+        "call": 525,
+        "area": 2.2054591972759843
+      },
+      {
+        "call": 526,
+        "area": 2.2054591583350867
+      },
+      {
+        "call": 535,
+        "area": 2.205454772436047
+      },
+      {
+        "call": 536,
+        "area": 2.205454760093126
+      },
+      {
+        "call": 540,
+        "area": 2.2054547552093204
+      },
+      {
+        "call": 545,
+        "area": 2.2054532764861703
+      },
+      {
+        "call": 549,
+        "area": 2.2054532535405675
+      },
+      {
+        "call": 555,
+        "area": 2.2054463863980462
+      },
+      {
+        "call": 556,
+        "area": 2.205446386121975
+      },
+      {
+        "call": 558,
+        "area": 2.2054463842982557
+      },
+      {
+        "call": 559,
+        "area": 2.2054463593452676
+      }
+    ]
+  }
+}

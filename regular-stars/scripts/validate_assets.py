@@ -4,8 +4,13 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from fractions import Fraction
 from pathlib import Path
+
+import numpy as np
+
+from search_equal_rays import shapely, swept_geometry
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,6 +43,22 @@ def check_candidate(n: int, directory: Path) -> tuple[dict, dict]:
     return candidate, result
 
 
+def load_player_data(filename="rotation-player.html") -> dict:
+    html = (ROOT / filename).read_text(encoding="utf-8")
+    prefix = "const DATA = "
+    start = html.index(prefix) + len(prefix)
+    finish = html.index(";\nconst canvas", start)
+    return json.loads(html[start:finish])
+
+
+def player_outline(dataset: dict):
+    polygons = [
+        shapely.Polygon(item["outer"], item["holes"])
+        for item in dataset["polygons"]
+    ]
+    return shapely.union_all(polygons)
+
+
 def main() -> None:
     candidate3, result3 = check_candidate(3, ROOT / "n3")
     cross, result4 = check_candidate(4, ROOT / "n4-cross")
@@ -63,7 +84,45 @@ def main() -> None:
     if not exact_area < Fraction(101, 50) or not verification["verified"]:
         raise ValueError("strict four-ray unit-ray target was not verified")
 
-    print("regular-star assets are internally consistent and use unit-length rays")
+    # The old normalized candidates and certificate are retained unchanged.
+    player_cross = load_player_data("legacy-rotation-player.html")["4"]
+    outline = player_outline(player_cross)
+    base = np.asarray([complex(*point) for point in cross["sector_knots_re_im"]])
+    fractions = np.asarray(cross["sector_orientation_fractions"], dtype=float)
+    sampled_sweep = swept_geometry(
+        base,
+        fractions,
+        4,
+        int(player_cross["outlineQ"]),
+        arm_length=1.0,
+    )
+    if not outline.covers(sampled_sweep):
+        raise ValueError("four-ray player outline does not contain its sampled sweep")
+    centre = base[0]
+    initial_left_arm = shapely.LineString(
+        [(centre.real, centre.imag), (centre.real - 1.0, centre.imag)]
+    )
+    if not outline.covers(initial_left_arm):
+        missing = initial_left_arm.difference(outline)
+        raise ValueError(
+            "four-ray player outline clips the initial left arm "
+            f"by length {missing.length:.17g}"
+        )
+
+    # Check the current fold-aware player against its own source motion too.
+    sys.path.insert(0, str(ROOT.parent / "multi-shape-envelope-search"))
+    import geometry as current_geometry
+    from build_player import inclusion_test
+    latest = load_player_data()
+    for key, dataset in latest.items():
+        raw, z, f = current_geometry.load(ROOT.parent / dataset["candidate"])
+        if not np.array_equal(dataset["base"], np.column_stack((z.real, z.imag))):
+            raise ValueError(f"{key}: current player centre data differ from source")
+        if not np.array_equal(dataset["fractions"], f):
+            raise ValueError(f"{key}: current player angle data differ from source")
+        check = inclusion_test(player_outline(dataset), raw, z, f)
+        print(f"{key}: {check['tested']} {check['unit']}, uncovered = {check['uncovered']}")
+    print("historical certificates and current six-shape player assets are consistent")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,163 @@
+{
+  "status": "RESEARCH_CHECKPOINT; exact global optimizer and necessary fractality unresolved",
+  "units": "unit arm length",
+  "angle_backtracking_allowed": true,
+  "optimization_phases": 33,
+  "recorded_objective_calls_excluding_verification": 25012,
+  "source_sha256": {
+    "3": {
+      "path": "multi-shape-envelope-search/retained/rays3.json",
+      "sha256": "c167d7481f29d1a91400a1cbdbb32c7b7ab7767cf391d9c64aee431aa969da79"
+    },
+    "4": {
+      "path": "n4-envelope-search/joint40_from20.json",
+      "sha256": "5224468b2605e53019e66d96c37ade3a15b18979b68674b404fab55b42977f4c"
+    },
+    "5": {
+      "path": "multi-shape-envelope-search/retained/rays5.json",
+      "sha256": "aa76957ea129f0fc04f7d60a8d1a7370752bdd7f62c528dca592333195439c28"
+    },
+    "6": {
+      "path": "multi-shape-envelope-search/retained/rays6.json",
+      "sha256": "7f3787b4f00d7587fc65ac17331c729f0b3e5d33f6b0bcfc86b530572065f85e"
+    }
+  },
+  "five_ray_representative": {
+    "path": "five-ray-followups/from4_best32.json",
+    "area_q512": 2.205394473219796,
+    "acute_corners": 12,
+    "minimum_angle_degrees": 0.266061628489926,
+    "old_area_q256": 2.205412750334347,
+    "estimated_improvement_over_old": 1.8277114551157325e-05,
+    "new_no_acute_corner_control_area_q512": 2.2054068717871895,
+    "estimated_improvement_over_control": 1.2398567393656634e-05,
+    "independent_floating_outer_cover": {
+      "q": 2048,
+      "chord_hulls_area": 2.205402137584248,
+      "endpoint_interpolation_bound": 4.8628398419741903e-11,
+      "floating_outer_cover_area": 2.205402139197151,
+      "buffer_radius": 1.4880764374363621e-10,
+      "formal_certificate": false,
+      "seconds": 42.32392690004781,
+      "source": "five-ray-followups/from4_best32.json"
+    },
+    "formal_certificate": false
+  },
+  "nested_counts": [
+    {
+      "tag": "n3_sharpest",
+      "n": 3,
+      "initial": 16,
+      "later": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "new_node_realizations_not_branch_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "n4_sharpest",
+      "n": 4,
+      "initial": 25,
+      "later": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "new_node_realizations_not_branch_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "n5_follow_spiky",
+      "n": 5,
+      "initial": 12,
+      "later": [
+        12,
+        12,
+        12
+      ],
+      "new_node_realizations_not_branch_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "n5_new_spiky",
+      "n": 5,
+      "initial": 12,
+      "later": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "new_node_realizations_not_branch_counts": [
+        0,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "n5_sharpest",
+      "n": 5,
+      "initial": 0,
+      "later": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_node_realizations_not_branch_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "n6_sharpest",
+      "n": 6,
+      "initial": 14,
+      "later": [
+        21,
+        14,
+        14,
+        14
+      ],
+      "new_node_realizations_not_branch_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "proved_qualified_statements": [
+    "Uniformly sharp infinitely many exposed tips force infinite endpoint total curvature.",
+    "Every finite regular star n>=3 admits a full-turn sweep with infinitely many acute tips and boundary Hausdorff dimension 1.",
+    "Every finite regular star n>=3 admits a full-turn sweep with a boundary patch of Hausdorff dimension log_2(3).",
+    "Finite analytic, infinitely sharp dimension-1, and high-dimensional-fractal-boundary sweeps have the same area infimum under unrestricted continuous motions."
+  ],
+  "not_proved": [
+    "Infimum attainment",
+    "Global optimality of any retained candidate",
+    "Necessary infinite spikes at the exact optimum",
+    "Necessary fractality at the exact optimum",
+    "All spiky five-ray candidates outperform all nonspiky five-ray candidates"
+  ],
+  "webpage_changed": false,
+  "github_changed": false
+}

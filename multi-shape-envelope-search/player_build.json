@@ -1,0 +1,126 @@
+{
+  "output": "C:\\Users\\sigmoid\\Documents\\guagu1\\y-triod-sweep\\regular-stars\\rotation-player.html",
+  "bytes": 2519041,
+  "source_html_sha256_unchanged": "987fd7d0e0e1abffd71a35b23dba9440d3a3195e1883ccc9e1018f5fa9318b6d",
+  "datasets": [
+    {
+      "dataset": "3",
+      "candidate": "multi-shape-envelope-search/retained/rays3.json",
+      "q": 128,
+      "area_estimate": 1.7673813230812934,
+      "display_outline_area": 1.7673818540392292,
+      "vertices": 11248,
+      "chord_guard": 1.1358775456746834e-09,
+      "total_display_guard": 5.313587754567468e-08,
+      "contains_numerical_fold_geometry": true,
+      "inclusion_check": {
+        "tested": 1959552,
+        "unit": "arm points",
+        "uncovered": 0
+      }
+    },
+    {
+      "dataset": "4",
+      "candidate": "n4-envelope-search/joint40_from20.json",
+      "q": 128,
+      "area_estimate": 2.0165604,
+      "display_outline_area": 2.0165614078837124,
+      "vertices": 14488,
+      "chord_guard": 2.919034640590564e-08,
+      "total_display_guard": 8.119034640590564e-08,
+      "contains_numerical_fold_geometry": true,
+      "inclusion_check": {
+        "tested": 1360800,
+        "unit": "arm points",
+        "uncovered": 0
+      }
+    },
+    {
+      "dataset": "5-control",
+      "candidate": "multi-shape-envelope-search/retained/rays5.json",
+      "q": 128,
+      "area_estimate": 2.2054127499872593,
+      "display_outline_area": 2.2054133622969956,
+      "vertices": 11128,
+      "chord_guard": 7.559001578518934e-09,
+      "total_display_guard": 5.955900157851893e-08,
+      "contains_numerical_fold_geometry": true,
+      "inclusion_check": {
+        "tested": 3265920,
+        "unit": "arm points",
+        "uncovered": 0
+      }
+    },
+    {
+      "dataset": "5",
+      "candidate": "star-spike-structure/five-ray-followups/from4_best32.json",
+      "q": 128,
+      "area_estimate": 2.205394473219796,
+      "display_outline_area": 2.205395286581648,
+      "vertices": 13123,
+      "chord_guard": 2.7892128706395564e-08,
+      "total_display_guard": 7.989212870639557e-08,
+      "contains_numerical_fold_geometry": true,
+      "inclusion_check": {
+        "tested": 1632960,
+        "unit": "arm points",
+        "uncovered": 0
+      }
+    },
+    {
+      "dataset": "6",
+      "candidate": "multi-shape-envelope-search/retained/rays6.json",
+      "q": 128,
+      "area_estimate": 2.315644252769376,
+      "display_outline_area": 2.31564480738128,
+      "vertices": 11689,
+      "chord_guard": 2.4064115154932817e-09,
+      "total_display_guard": 5.440641151549328e-08,
+      "contains_numerical_fold_geometry": true,
+      "inclusion_check": {
+        "tested": 4572288,
+        "unit": "arm points",
+        "uncovered": 0
+      }
+    },
+    {
+      "dataset": "triangle",
+      "candidate": "multi-shape-envelope-search/retained/triangle.json",
+      "q": 128,
+      "area_estimate": 2.527489962041116,
+      "display_outline_area": 2.5274902945866153,
+      "vertices": 12402,
+      "chord_guard": 3.0826260735735437e-10,
+      "total_display_guard": 5.230826260735735e-08,
+      "contains_numerical_fold_geometry": true,
+      "inclusion_check": {
+        "tested": 10752,
+        "unit": "complete filled poses",
+        "uncovered": 0
+      }
+    },
+    {
+      "dataset": "square",
+      "candidate": "multi-shape-envelope-search/retained/square.json",
+      "q": 128,
+      "area_estimate": 2.8663407665709304,
+      "display_outline_area": 2.866341041698833,
+      "vertices": 12036,
+      "chord_guard": 3.971492988501812e-10,
+      "total_display_guard": 5.239714929885018e-08,
+      "contains_numerical_fold_geometry": true,
+      "inclusion_check": {
+        "tested": 6720,
+        "unit": "complete filled poses",
+        "uncovered": 0
+      }
+    }
+  ],
+  "previous_ray_datasets_preserved": [
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "warning": "Display guard and tests are floating-point checks, not mathematical certificates."
+}

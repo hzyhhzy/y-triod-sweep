@@ -1,0 +1,20 @@
+{
+  "output": "C:\\Users\\sigmoid\\Documents\\guagu1\\regular-star-sweeps-preview.html",
+  "source": "C:\\Users\\sigmoid\\Documents\\guagu1\\y-triod-sweep\\regular-stars\\rotation-player.html",
+  "source_sha256": "987fd7d0e0e1abffd71a35b23dba9440d3a3195e1883ccc9e1018f5fa9318b6d",
+  "candidate": "C:\\Users\\sigmoid\\Documents\\guagu1\\n4-envelope-search\\joint40_from20.json",
+  "default_rays": 4,
+  "other_datasets_unchanged": true,
+  "bytes": 446203,
+  "q": 128,
+  "vertices": 14488,
+  "reported_area": "2.0165604",
+  "display_outline_area": 2.0165614079102863,
+  "simplification_tolerance": 5e-08,
+  "chord_guard": 2.9190346405905706e-08,
+  "total_display_guard": 8.11903464059057e-08,
+  "contains_input_fold_geometry": true,
+  "tested_bar_points": 680400,
+  "uncovered_points": 0,
+  "warning": "display is a numerically guarded approximation, not an area certificate"
+}

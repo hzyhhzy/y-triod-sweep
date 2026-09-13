@@ -1,0 +1,82 @@
+[
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_iter5_r2e-5.json",
+    "angular_intervals": 9216,
+    "grid_size": 1e-12,
+    "area": 1.7681297575667465,
+    "perimeter": 10.325228696307471,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 0.7560866000130773
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_iter5_r2e-5.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.7678275112355955,
+    "perimeter": 10.067788708570578,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.5258208001032472
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_timing_r1em5.json",
+    "angular_intervals": 9216,
+    "grid_size": 1e-12,
+    "area": 1.7681293370656683,
+    "perimeter": 10.065929185391262,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 0.7586403000168502
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_timing_r1em5.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.7678270751689447,
+    "perimeter": 11.089144408602722,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.488046900019981
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_timing_r1em4.json",
+    "angular_intervals": 9216,
+    "grid_size": 1e-12,
+    "area": 1.7681282376865803,
+    "perimeter": 10.02618647583556,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 0.7374394000507891
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_timing_r1em4.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.7678258530992577,
+    "perimeter": 10.637115611780617,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.4773215999593958
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_timing_r5em4.json",
+    "angular_intervals": 9216,
+    "grid_size": 1e-12,
+    "area": 1.7681544702158642,
+    "perimeter": 10.308387225974565,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 0.7115626001032069
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_timing_r5em4.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.7678529371264569,
+    "perimeter": 10.704276041245922,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.464215400046669
+  }
+]

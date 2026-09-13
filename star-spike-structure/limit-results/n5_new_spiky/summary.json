@@ -1,0 +1,1749 @@
+{
+  "status": "HEURISTIC_LOCAL_NESTED_REFINEMENT; no global or infinite-limit claim",
+  "n": 5,
+  "original_joint": 6,
+  "sector_shift": -10,
+  "source": "star-spike-structure\\five-ray-followups\\from4_best32.json",
+  "angle_backtracking_allowed": true,
+  "spatial_symmetry_retained": 6,
+  "reflection_not_imposed": true,
+  "levels": [
+    {
+      "level": 1,
+      "half_window_original_intervals": 1.0,
+      "nodes_per_sector": 34,
+      "free_indices": [
+        16,
+        17,
+        18
+      ],
+      "new_indices": [
+        16,
+        18
+      ],
+      "before_by_q": {
+        "64": 2.2053945204141283,
+        "128": 2.2053944844475253,
+        "256": 2.2053944754656447
+      },
+      "trial_by_q": {
+        "64": 2.2053944920154653,
+        "128": 2.205394456062147,
+        "256": 2.205394447085948
+      },
+      "gain_by_q": {
+        "64": 2.839866297676963e-08,
+        "128": 2.8385378492146174e-08,
+        "256": 2.8379696814795352e-08
+      },
+      "gain_last_pair_difference": 5.681677350821701e-12,
+      "accepted": true,
+      "area_gain_from_previous_retained": 2.8381756944639847e-08,
+      "new_exposed_acute_corners_count": 0,
+      "new_exposed_acute_corners": [],
+      "metrics": {
+        "area": 2.205394447085948,
+        "exterior_length_only": 10.839117686789471,
+        "convex_corners_below_degrees": {
+          "30": 12,
+          "10": 12,
+          "1": 12,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [
+          {
+            "point": [
+              -0.79250927208,
+              -0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.033628889185751e-13,
+            "joint": 174,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284897931
+          },
+          {
+            "point": [
+              0.79250927208,
+              0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.036157285344074e-13,
+            "joint": 72,
+            "arm": 0,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.26606162849273957
+          },
+          {
+            "point": [
+              -0.243985272973,
+              -0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.588142636567095e-13,
+            "joint": 140,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.266061628491471
+          },
+          {
+            "point": [
+              0.243985272973,
+              0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.59083614153284e-13,
+            "joint": 38,
+            "arm": 1,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284934067
+          },
+          {
+            "point": [
+              0.548523999107,
+              -0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9024378797169664e-13,
+            "joint": 106,
+            "arm": 4,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284915862
+          },
+          {
+            "point": [
+              -0.548523999107,
+              0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9033782175512923e-13,
+            "joint": 4,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284935682
+          },
+          {
+            "point": [
+              -0.557582749342,
+              -0.590015146591
+            ],
+            "opening_degrees_chord": 0.3681388433607822,
+            "adjacent_edge_min_length": 2.060335166572318e-06,
+            "nearest_joint_endpoint_distance": 2.351629533883297e-13,
+            "joint": 17,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.368155624188555
+          },
+          {
+            "point": [
+              0.557582749342,
+              0.590015146591
+            ],
+            "opening_degrees_chord": 0.3681388433607822,
+            "adjacent_edge_min_length": 2.060335166572318e-06,
+            "nearest_joint_endpoint_distance": 2.350519394540472e-13,
+            "joint": 119,
+            "arm": 0,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.368155624181033
+          },
+          {
+            "point": [
+              0.789759480236,
+              -0.187873252347
+            ],
+            "opening_degrees_chord": 0.36814198088609373,
+            "adjacent_edge_min_length": 2.0603349754216754e-06,
+            "nearest_joint_endpoint_distance": 3.122205196289627e-13,
+            "joint": 153,
+            "arm": 4,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.3681556241939429
+          },
+          {
+            "point": [
+              -0.789759480236,
+              0.187873252347
+            ],
+            "opening_degrees_chord": 0.36814198088609373,
+            "adjacent_edge_min_length": 2.0603349754216754e-06,
+            "nearest_joint_endpoint_distance": 3.124704323128629e-13,
+            "joint": 51,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.36815562419094366
+          },
+          {
+            "point": [
+              0.232176730894,
+              -0.777888398938
+            ],
+            "opening_degrees_chord": 0.36814501087391704,
+            "adjacent_edge_min_length": 2.0603351691859047e-06,
+            "nearest_joint_endpoint_distance": 5.127476936982889e-13,
+            "joint": 187,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.36815562416599984
+          },
+          {
+            "point": [
+              -0.232176730894,
+              0.777888398938
+            ],
+            "opening_degrees_chord": 0.36814501087391704,
+            "adjacent_edge_min_length": 2.0603351691859047e-06,
+            "nearest_joint_endpoint_distance": 5.128947170465026e-13,
+            "joint": 85,
+            "arm": 1,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.36815562418412584
+          }
+        ],
+        "holes": 3,
+        "total_hole_area": 1.7610989179006555e-13
+      },
+      "run": {
+        "calls": 800,
+        "seconds": 67.45350329997018,
+        "baseline_q24": 2.205394813913939,
+        "best_q24": 2.2053947852988465,
+        "best_dimensionless_parameters": [
+          -0.0031707603682548323,
+          -0.5169638330160211,
+          -0.9994417735936962,
+          -0.003106905461044732,
+          -0.004647347516739459,
+          -0.005040472437304156,
+          0.33988590111211725,
+          0.46293607828372557,
+          0.44647078042921645
+        ],
+        "spatial_scale": 0.003747655072750518,
+        "angle_scale_radians": 0.0015921034616286636,
+        "messages": [
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.205394813913939
+          },
+          {
+            "call": 2,
+            "area": 2.2053948137948822
+          },
+          {
+            "call": 6,
+            "area": 2.205394813501694
+          },
+          {
+            "call": 15,
+            "area": 2.205394805651809
+          },
+          {
+            "call": 17,
+            "area": 2.2053948055291657
+          },
+          {
+            "call": 19,
+            "area": 2.205394805232188
+          },
+          {
+            "call": 28,
+            "area": 2.2053947983274145
+          },
+          {
+            "call": 29,
+            "area": 2.2053947982319815
+          },
+          {
+            "call": 33,
+            "area": 2.2053947977596944
+          },
+          {
+            "call": 42,
+            "area": 2.2053947959172793
+          },
+          {
+            "call": 43,
+            "area": 2.205394795778693
+          },
+          {
+            "call": 47,
+            "area": 2.205394795259324
+          },
+          {
+            "call": 61,
+            "area": 2.205394795193544
+          },
+          {
+            "call": 68,
+            "area": 2.2053947927364694
+          },
+          {
+            "call": 69,
+            "area": 2.205394792601482
+          },
+          {
+            "call": 73,
+            "area": 2.2053947920043666
+          },
+          {
+            "call": 80,
+            "area": 2.205394790946447
+          },
+          {
+            "call": 81,
+            "area": 2.2053947908186347
+          },
+          {
+            "call": 85,
+            "area": 2.205394790246404
+          },
+          {
+            "call": 92,
+            "area": 2.205394790181711
+          },
+          {
+            "call": 93,
+            "area": 2.2053947900457462
+          },
+          {
+            "call": 97,
+            "area": 2.2053947894591013
+          },
+          {
+            "call": 104,
+            "area": 2.2053947892402235
+          },
+          {
+            "call": 105,
+            "area": 2.2053947891012733
+          },
+          {
+            "call": 109,
+            "area": 2.205394788512584
+          },
+          {
+            "call": 116,
+            "area": 2.205394788417728
+          },
+          {
+            "call": 117,
+            "area": 2.205394788276407
+          },
+          {
+            "call": 121,
+            "area": 2.2053947876868003
+          },
+          {
+            "call": 134,
+            "area": 2.2053947875996704
+          },
+          {
+            "call": 147,
+            "area": 2.2053947874939017
+          },
+          {
+            "call": 160,
+            "area": 2.2053947874306106
+          },
+          {
+            "call": 709,
+            "area": 2.205394785490848
+          },
+          {
+            "call": 710,
+            "area": 2.2053947854585183
+          },
+          {
+            "call": 713,
+            "area": 2.205394785440547
+          },
+          {
+            "call": 720,
+            "area": 2.205394785440039
+          },
+          {
+            "call": 721,
+            "area": 2.2053947853629294
+          },
+          {
+            "call": 722,
+            "area": 2.2053947853373783
+          },
+          {
+            "call": 726,
+            "area": 2.2053947852988465
+          }
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "half_window_original_intervals": 0.5,
+      "nodes_per_sector": 36,
+      "free_indices": [
+        17,
+        18,
+        19
+      ],
+      "new_indices": [
+        17,
+        19
+      ],
+      "before_by_q": {
+        "64": 2.205394492012966,
+        "128": 2.205394456061498,
+        "256": 2.205394447085747
+      },
+      "trial_by_q": {
+        "64": 2.2053944745577043,
+        "128": 2.205394438602462,
+        "256": 2.205394429625121
+      },
+      "gain_by_q": {
+        "64": 1.7455261680510148e-08,
+        "128": 1.7459035994704664e-08,
+        "256": 1.7460626278165137e-08
+      },
+      "gain_last_pair_difference": 1.5902834604730742e-12,
+      "accepted": true,
+      "area_gain_from_previous_retained": 1.746082700648799e-08,
+      "new_exposed_acute_corners_count": 6,
+      "new_exposed_acute_corners": [
+        {
+          "point": [
+            0.789664816356,
+            -0.187826494416
+          ],
+          "opening_degrees_chord": 0.23046904078964303,
+          "adjacent_edge_min_length": 1.6482650396305888e-06,
+          "nearest_joint_endpoint_distance": 1.5621399173207677e-13,
+          "joint": 161,
+          "arm": 4,
+          "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+          "joint_tangent_opening_degrees": 0.2304612720895937
+        },
+        {
+          "point": [
+            -0.789664816356,
+            0.187826494416
+          ],
+          "opening_degrees_chord": 0.23046904078964303,
+          "adjacent_edge_min_length": 1.6482650396305888e-06,
+          "nearest_joint_endpoint_distance": 1.5607848637707663e-13,
+          "joint": 53,
+          "arm": 2,
+          "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+          "joint_tangent_opening_degrees": 0.23046127207452724
+        },
+        {
+          "point": [
+            0.23216989251,
+            -0.777783038647
+          ],
+          "opening_degrees_chord": 0.2304705084100931,
+          "adjacent_edge_min_length": 1.6482648031445374e-06,
+          "nearest_joint_endpoint_distance": 1.427136126546503e-13,
+          "joint": 197,
+          "arm": 3,
+          "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+          "joint_tangent_opening_degrees": 0.23046127205593556
+        },
+        {
+          "point": [
+            -0.23216989251,
+            0.777783038647
+          ],
+          "opening_degrees_chord": 0.2304705084100931,
+          "adjacent_edge_min_length": 1.6482648031445374e-06,
+          "nearest_joint_endpoint_distance": 1.4291107353807462e-13,
+          "joint": 89,
+          "arm": 1,
+          "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+          "joint_tangent_opening_degrees": 0.23046127207098183
+        },
+        {
+          "point": [
+            -0.557494923846,
+            -0.589956544231
+          ],
+          "opening_degrees_chord": 0.23047688261988242,
+          "adjacent_edge_min_length": 1.6482649578823225e-06,
+          "nearest_joint_endpoint_distance": 8.043671165145752e-14,
+          "joint": 17,
+          "arm": 3,
+          "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+          "joint_tangent_opening_degrees": 0.23046127207694153
+        },
+        {
+          "point": [
+            0.557494923846,
+            0.589956544231
+          ],
+          "opening_degrees_chord": 0.23047688261988242,
+          "adjacent_edge_min_length": 1.6482649578823225e-06,
+          "nearest_joint_endpoint_distance": 8.03286830181674e-14,
+          "joint": 125,
+          "arm": 0,
+          "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+          "joint_tangent_opening_degrees": 0.23046127207460163
+        }
+      ],
+      "metrics": {
+        "area": 2.205394429625121,
+        "exterior_length_only": 10.8374634197098,
+        "convex_corners_below_degrees": {
+          "30": 12,
+          "10": 12,
+          "1": 12,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [
+          {
+            "point": [
+              0.789664816356,
+              -0.187826494416
+            ],
+            "opening_degrees_chord": 0.23046904078964303,
+            "adjacent_edge_min_length": 1.6482650396305888e-06,
+            "nearest_joint_endpoint_distance": 1.5621399173207677e-13,
+            "joint": 161,
+            "arm": 4,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.2304612720895937
+          },
+          {
+            "point": [
+              -0.789664816356,
+              0.187826494416
+            ],
+            "opening_degrees_chord": 0.23046904078964303,
+            "adjacent_edge_min_length": 1.6482650396305888e-06,
+            "nearest_joint_endpoint_distance": 1.5607848637707663e-13,
+            "joint": 53,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.23046127207452724
+          },
+          {
+            "point": [
+              0.23216989251,
+              -0.777783038647
+            ],
+            "opening_degrees_chord": 0.2304705084100931,
+            "adjacent_edge_min_length": 1.6482648031445374e-06,
+            "nearest_joint_endpoint_distance": 1.427136126546503e-13,
+            "joint": 197,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.23046127205593556
+          },
+          {
+            "point": [
+              -0.23216989251,
+              0.777783038647
+            ],
+            "opening_degrees_chord": 0.2304705084100931,
+            "adjacent_edge_min_length": 1.6482648031445374e-06,
+            "nearest_joint_endpoint_distance": 1.4291107353807462e-13,
+            "joint": 89,
+            "arm": 1,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.23046127207098183
+          },
+          {
+            "point": [
+              -0.557494923846,
+              -0.589956544231
+            ],
+            "opening_degrees_chord": 0.23047688261988242,
+            "adjacent_edge_min_length": 1.6482649578823225e-06,
+            "nearest_joint_endpoint_distance": 8.043671165145752e-14,
+            "joint": 17,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.23046127207694153
+          },
+          {
+            "point": [
+              0.557494923846,
+              0.589956544231
+            ],
+            "opening_degrees_chord": 0.23047688261988242,
+            "adjacent_edge_min_length": 1.6482649578823225e-06,
+            "nearest_joint_endpoint_distance": 8.03286830181674e-14,
+            "joint": 125,
+            "arm": 0,
+            "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+            "joint_tangent_opening_degrees": 0.23046127207460163
+          },
+          {
+            "point": [
+              -0.79250927208,
+              -0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.033628889185751e-13,
+            "joint": 184,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284897931
+          },
+          {
+            "point": [
+              0.79250927208,
+              0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.036157285344074e-13,
+            "joint": 76,
+            "arm": 0,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.26606162849273957
+          },
+          {
+            "point": [
+              -0.243985272973,
+              -0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.588142636567095e-13,
+            "joint": 148,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.266061628491471
+          },
+          {
+            "point": [
+              0.243985272973,
+              0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.59083614153284e-13,
+            "joint": 40,
+            "arm": 1,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284934067
+          },
+          {
+            "point": [
+              0.548523999107,
+              -0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9024378797169664e-13,
+            "joint": 112,
+            "arm": 4,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284915862
+          },
+          {
+            "point": [
+              -0.548523999107,
+              0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9033782175512923e-13,
+            "joint": 4,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284935682
+          }
+        ],
+        "holes": 4,
+        "total_hole_area": 6.384844259901073e-16
+      },
+      "run": {
+        "calls": 800,
+        "seconds": 52.06030149990693,
+        "baseline_q24": 2.2053947852798994,
+        "best_q24": 2.205394767928717,
+        "best_dimensionless_parameters": [
+          -0.004410171159330388,
+          -0.09917893972904393,
+          -0.23488432916105131,
+          0.09273108603406371,
+          0.128113747746287,
+          0.15840111348075084,
+          -0.024008022263604677,
+          -0.033073767903850464,
+          -0.03979992274978414
+        ],
+        "spatial_scale": 0.002634422252984481,
+        "angle_scale_radians": 0.0008865705652061841,
+        "messages": [
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.2053947852798994
+          },
+          {
+            "call": 3,
+            "area": 2.2053947852109834
+          },
+          {
+            "call": 15,
+            "area": 2.2053947849466757
+          },
+          {
+            "call": 16,
+            "area": 2.2053947849181297
+          },
+          {
+            "call": 20,
+            "area": 2.2053947848533553
+          },
+          {
+            "call": 29,
+            "area": 2.2053947845614252
+          },
+          {
+            "call": 30,
+            "area": 2.20539478455618
+          },
+          {
+            "call": 33,
+            "area": 2.205394784467087
+          },
+          {
+            "call": 43,
+            "area": 2.205394783858326
+          },
+          {
+            "call": 45,
+            "area": 2.205394783796582
+          },
+          {
+            "call": 49,
+            "area": 2.2053947837682517
+          },
+          {
+            "call": 56,
+            "area": 2.205394781109694
+          },
+          {
+            "call": 58,
+            "area": 2.205394781040766
+          },
+          {
+            "call": 60,
+            "area": 2.2053947810184074
+          },
+          {
+            "call": 73,
+            "area": 2.20539478101096
+          },
+          {
+            "call": 91,
+            "area": 2.205394781010687
+          },
+          {
+            "call": 763,
+            "area": 2.2053947793512108
+          },
+          {
+            "call": 764,
+            "area": 2.205394778616363
+          },
+          {
+            "call": 768,
+            "area": 2.2053947783879724
+          },
+          {
+            "call": 775,
+            "area": 2.2053947771305165
+          },
+          {
+            "call": 776,
+            "area": 2.205394776537236
+          },
+          {
+            "call": 780,
+            "area": 2.2053947759269383
+          },
+          {
+            "call": 787,
+            "area": 2.2053947722581917
+          },
+          {
+            "call": 788,
+            "area": 2.205394771644626
+          },
+          {
+            "call": 792,
+            "area": 2.2053947711736526
+          },
+          {
+            "call": 798,
+            "area": 2.2053947685212387
+          },
+          {
+            "call": 799,
+            "area": 2.205394767928717
+          }
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "half_window_original_intervals": 0.25,
+      "nodes_per_sector": 38,
+      "free_indices": [
+        18,
+        19,
+        20
+      ],
+      "new_indices": [
+        18,
+        20
+      ],
+      "before_by_q": {
+        "64": 2.2053944745577514,
+        "128": 2.2053944386025175,
+        "256": 2.2053944296251364
+      },
+      "trial_by_q": {
+        "64": 2.2053944666979093,
+        "128": 2.205394430747469,
+        "256": 2.2053944217721417
+      },
+      "gain_by_q": {
+        "64": 7.8598421104914e-09,
+        "128": 7.855048611560278e-09,
+        "256": 7.852994698964721e-09
+      },
+      "gain_last_pair_difference": 2.0539125955565396e-12,
+      "accepted": true,
+      "area_gain_from_previous_retained": 7.852979155842377e-09,
+      "new_exposed_acute_corners_count": 0,
+      "new_exposed_acute_corners": [],
+      "metrics": {
+        "area": 2.2053944217721417,
+        "exterior_length_only": 10.837742876393218,
+        "convex_corners_below_degrees": {
+          "30": 12,
+          "10": 12,
+          "1": 6,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [
+          {
+            "point": [
+              -0.79250927208,
+              -0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.033628889185751e-13,
+            "joint": 194,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284897931
+          },
+          {
+            "point": [
+              0.79250927208,
+              0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.036157285344074e-13,
+            "joint": 80,
+            "arm": 0,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.26606162849273957
+          },
+          {
+            "point": [
+              -0.243985272973,
+              -0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.588142636567095e-13,
+            "joint": 156,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.266061628491471
+          },
+          {
+            "point": [
+              0.243985272973,
+              0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.59083614153284e-13,
+            "joint": 42,
+            "arm": 1,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284934067
+          },
+          {
+            "point": [
+              0.548523999107,
+              -0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9024378797169664e-13,
+            "joint": 118,
+            "arm": 4,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284915862
+          },
+          {
+            "point": [
+              -0.548523999107,
+              0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9033782175512923e-13,
+            "joint": 4,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284935682
+          },
+          {
+            "point": [
+              -0.557494923846,
+              -0.589956544231
+            ],
+            "opening_degrees_chord": 8.037754995533902,
+            "adjacent_edge_min_length": 4.3714660235007043e-08,
+            "nearest_joint_endpoint_distance": 8.043671165145752e-14,
+            "joint": 17,
+            "arm": 3,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595333242
+          },
+          {
+            "point": [
+              0.557494923846,
+              0.589956544231
+            ],
+            "opening_degrees_chord": 8.037754995533902,
+            "adjacent_edge_min_length": 4.3714660235007043e-08,
+            "nearest_joint_endpoint_distance": 8.03286830181674e-14,
+            "joint": 131,
+            "arm": 0,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595154967
+          },
+          {
+            "point": [
+              0.789664816356,
+              -0.187826494416
+            ],
+            "opening_degrees_chord": 8.038001070819917,
+            "adjacent_edge_min_length": 4.371519067516156e-08,
+            "nearest_joint_endpoint_distance": 1.5621399173207677e-13,
+            "joint": 169,
+            "arm": 4,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595146105
+          },
+          {
+            "point": [
+              -0.789664816356,
+              0.187826494416
+            ],
+            "opening_degrees_chord": 8.038001070819917,
+            "adjacent_edge_min_length": 4.371519067516156e-08,
+            "nearest_joint_endpoint_distance": 1.5607848637707663e-13,
+            "joint": 55,
+            "arm": 2,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595428693
+          },
+          {
+            "point": [
+              0.23216989251,
+              -0.777783038647
+            ],
+            "opening_degrees_chord": 8.038477536038869,
+            "adjacent_edge_min_length": 4.3714757737699605e-08,
+            "nearest_joint_endpoint_distance": 1.427136126546503e-13,
+            "joint": 207,
+            "arm": 3,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.03800559468797
+          },
+          {
+            "point": [
+              -0.23216989251,
+              0.777783038647
+            ],
+            "opening_degrees_chord": 8.038477536038869,
+            "adjacent_edge_min_length": 4.3714757737699605e-08,
+            "nearest_joint_endpoint_distance": 1.4291107353807462e-13,
+            "joint": 93,
+            "arm": 1,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.03800559554777
+          }
+        ],
+        "holes": 7,
+        "total_hole_area": 2.7534987692378223e-14
+      },
+      "run": {
+        "calls": 800,
+        "seconds": 73.05778170004487,
+        "baseline_q24": 2.2053947679291883,
+        "best_q24": 2.205394759948637,
+        "best_dimensionless_parameters": [
+          -0.04852012937028666,
+          -0.13542524614823306,
+          -0.25283955497633426,
+          0.03523280004025539,
+          0.04851661929036599,
+          0.059612140265006525,
+          -0.042974297238584085,
+          -0.06515556246688797,
+          -0.07896065512914077
+        ],
+        "spatial_scale": 0.0011337048860124252,
+        "angle_scale_radians": 0.0003817835609527168,
+        "messages": [
+          "Optimization terminated successfully",
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.2053947679291883
+          },
+          {
+            "call": 6,
+            "area": 2.2053947678877317
+          },
+          {
+            "call": 18,
+            "area": 2.2053947678449437
+          },
+          {
+            "call": 22,
+            "area": 2.2053947677987185
+          },
+          {
+            "call": 33,
+            "area": 2.205394767790272
+          },
+          {
+            "call": 34,
+            "area": 2.2053947677798122
+          },
+          {
+            "call": 38,
+            "area": 2.2053947677658163
+          },
+          {
+            "call": 58,
+            "area": 2.2053947677656334
+          },
+          {
+            "call": 68,
+            "area": 2.205394767650089
+          },
+          {
+            "call": 72,
+            "area": 2.205394767634329
+          },
+          {
+            "call": 75,
+            "area": 2.2053947676314176
+          },
+          {
+            "call": 95,
+            "area": 2.205394767631039
+          },
+          {
+            "call": 112,
+            "area": 2.2053947676298735
+          },
+          {
+            "call": 410,
+            "area": 2.20539476423061
+          },
+          {
+            "call": 411,
+            "area": 2.205394764141534
+          },
+          {
+            "call": 415,
+            "area": 2.2053947639915483
+          },
+          {
+            "call": 420,
+            "area": 2.2053947626717143
+          },
+          {
+            "call": 421,
+            "area": 2.205394761280627
+          },
+          {
+            "call": 426,
+            "area": 2.20539476120836
+          },
+          {
+            "call": 595,
+            "area": 2.205394760470106
+          },
+          {
+            "call": 597,
+            "area": 2.2053947604488875
+          },
+          {
+            "call": 609,
+            "area": 2.205394760273226
+          },
+          {
+            "call": 611,
+            "area": 2.205394760269394
+          },
+          {
+            "call": 613,
+            "area": 2.205394760268748
+          },
+          {
+            "call": 616,
+            "area": 2.2053947602575383
+          },
+          {
+            "call": 623,
+            "area": 2.205394760133836
+          },
+          {
+            "call": 624,
+            "area": 2.2053947601322954
+          },
+          {
+            "call": 627,
+            "area": 2.205394760130652
+          },
+          {
+            "call": 630,
+            "area": 2.205394760118237
+          },
+          {
+            "call": 637,
+            "area": 2.205394760008226
+          },
+          {
+            "call": 638,
+            "area": 2.2053947600035038
+          },
+          {
+            "call": 641,
+            "area": 2.205394759994187
+          },
+          {
+            "call": 653,
+            "area": 2.2053947599903
+          },
+          {
+            "call": 656,
+            "area": 2.2053947599785366
+          },
+          {
+            "call": 666,
+            "area": 2.2053947599756887
+          },
+          {
+            "call": 667,
+            "area": 2.205394759970015
+          },
+          {
+            "call": 670,
+            "area": 2.205394759959416
+          },
+          {
+            "call": 684,
+            "area": 2.205394759948637
+          }
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "half_window_original_intervals": 0.125,
+      "nodes_per_sector": 40,
+      "free_indices": [
+        19,
+        20,
+        21
+      ],
+      "new_indices": [
+        19,
+        21
+      ],
+      "before_by_q": {
+        "64": 2.2053944666974936,
+        "128": 2.205394430746742,
+        "256": 2.2053944217715116
+      },
+      "trial_by_q": {
+        "64": 2.205394466026398,
+        "128": 2.2053944300775776,
+        "256": 2.2053944211032737
+      },
+      "gain_by_q": {
+        "64": 6.710956235167487e-10,
+        "128": 6.691642795431108e-10,
+        "256": 6.682379094513635e-10
+      },
+      "gain_last_pair_difference": 9.263700917472306e-13,
+      "accepted": true,
+      "area_gain_from_previous_retained": 6.688680720401408e-10,
+      "new_exposed_acute_corners_count": 0,
+      "new_exposed_acute_corners": [],
+      "metrics": {
+        "area": 2.2053944211032737,
+        "exterior_length_only": 10.8377429279717,
+        "convex_corners_below_degrees": {
+          "30": 12,
+          "10": 12,
+          "1": 6,
+          "0.1": 0,
+          "0.01": 0,
+          "0.001": 0
+        },
+        "sharpest": [
+          {
+            "point": [
+              -0.79250927208,
+              -0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.033628889185751e-13,
+            "joint": 204,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284897931
+          },
+          {
+            "point": [
+              0.79250927208,
+              0.175825515512
+            ],
+            "opening_degrees_chord": 0.26605625234162744,
+            "adjacent_edge_min_length": 1.2653750952225475e-05,
+            "nearest_joint_endpoint_distance": 5.036157285344074e-13,
+            "joint": 84,
+            "arm": 0,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.26606162849273957
+          },
+          {
+            "point": [
+              -0.243985272973,
+              -0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.588142636567095e-13,
+            "joint": 164,
+            "arm": 3,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.266061628491471
+          },
+          {
+            "point": [
+              0.243985272973,
+              0.774245920112
+            ],
+            "opening_degrees_chord": 0.2660574018299542,
+            "adjacent_edge_min_length": 1.2653750533676289e-05,
+            "nearest_joint_endpoint_distance": 4.59083614153284e-13,
+            "joint": 44,
+            "arm": 1,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284934067
+          },
+          {
+            "point": [
+              0.548523999107,
+              -0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9024378797169664e-13,
+            "joint": 124,
+            "arm": 4,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284915862
+          },
+          {
+            "point": [
+              -0.548523999107,
+              0.5984204046
+            ],
+            "opening_degrees_chord": 0.26605845380137794,
+            "adjacent_edge_min_length": 1.2653750964948286e-05,
+            "nearest_joint_endpoint_distance": 3.9033782175512923e-13,
+            "joint": 4,
+            "arm": 2,
+            "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 0.2660616284935682
+          },
+          {
+            "point": [
+              -0.557494923846,
+              -0.589956544231
+            ],
+            "opening_degrees_chord": 8.037754995533902,
+            "adjacent_edge_min_length": 4.3714660235007043e-08,
+            "nearest_joint_endpoint_distance": 8.043671165145752e-14,
+            "joint": 17,
+            "arm": 3,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595333242
+          },
+          {
+            "point": [
+              0.557494923846,
+              0.589956544231
+            ],
+            "opening_degrees_chord": 8.037754995533902,
+            "adjacent_edge_min_length": 4.3714660235007043e-08,
+            "nearest_joint_endpoint_distance": 8.03286830181674e-14,
+            "joint": 137,
+            "arm": 0,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595154967
+          },
+          {
+            "point": [
+              0.789664816356,
+              -0.187826494416
+            ],
+            "opening_degrees_chord": 8.038001070819917,
+            "adjacent_edge_min_length": 4.371519067516156e-08,
+            "nearest_joint_endpoint_distance": 1.5621399173207677e-13,
+            "joint": 177,
+            "arm": 4,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595146105
+          },
+          {
+            "point": [
+              -0.789664816356,
+              0.187826494416
+            ],
+            "opening_degrees_chord": 8.038001070819917,
+            "adjacent_edge_min_length": 4.371519067516156e-08,
+            "nearest_joint_endpoint_distance": 1.5607848637707663e-13,
+            "joint": 57,
+            "arm": 2,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.038005595428693
+          },
+          {
+            "point": [
+              0.23216989251,
+              -0.777783038647
+            ],
+            "opening_degrees_chord": 8.038477536038869,
+            "adjacent_edge_min_length": 4.3714757737699605e-08,
+            "nearest_joint_endpoint_distance": 1.427136126546503e-13,
+            "joint": 217,
+            "arm": 3,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.03800559468797
+          },
+          {
+            "point": [
+              -0.23216989251,
+              0.777783038647
+            ],
+            "opening_degrees_chord": 8.038477536038869,
+            "adjacent_edge_min_length": 4.3714757737699605e-08,
+            "nearest_joint_endpoint_distance": 1.4291107353807462e-13,
+            "joint": 97,
+            "arm": 1,
+            "closest_joint_tangent_pair": "previous_endpoint_vs_next_endpoint",
+            "joint_tangent_opening_degrees": 8.03800559554777
+          }
+        ],
+        "holes": 16,
+        "total_hole_area": 6.867870551494796e-13
+      },
+      "run": {
+        "calls": 741,
+        "seconds": 75.05692879995331,
+        "baseline_q24": 2.205394759948597,
+        "best_q24": 2.2053947592554675,
+        "best_dimensionless_parameters": [
+          0.0008843987688196658,
+          -0.0004990535211276748,
+          -0.0017587646090990886,
+          1.969203448105642e-05,
+          -4.768378375388934e-05,
+          -0.00023542518355718173,
+          -0.00018878722657343823,
+          -0.0010132209762961247,
+          -0.001076174512092093
+        ],
+        "spatial_scale": 0.000512116872154673,
+        "angle_scale_radians": 0.000172375095129496,
+        "messages": [
+          "Optimization terminated successfully",
+          "explicit total call/time budget reached"
+        ],
+        "history": [
+          {
+            "call": 1,
+            "area": 2.205394759948597
+          },
+          {
+            "call": 2,
+            "area": 2.205394759942568
+          },
+          {
+            "call": 8,
+            "area": 2.205394759934729
+          },
+          {
+            "call": 15,
+            "area": 2.205394759846689
+          },
+          {
+            "call": 16,
+            "area": 2.205394759840698
+          },
+          {
+            "call": 19,
+            "area": 2.205394759833357
+          },
+          {
+            "call": 22,
+            "area": 2.20539475983289
+          },
+          {
+            "call": 29,
+            "area": 2.205394759670149
+          },
+          {
+            "call": 30,
+            "area": 2.2053947596641703
+          },
+          {
+            "call": 33,
+            "area": 2.205394759661255
+          },
+          {
+            "call": 36,
+            "area": 2.2053947596564183
+          },
+          {
+            "call": 44,
+            "area": 2.2053947596081156
+          },
+          {
+            "call": 46,
+            "area": 2.2053947596060306
+          },
+          {
+            "call": 48,
+            "area": 2.205394759599091
+          },
+          {
+            "call": 51,
+            "area": 2.205394759597356
+          },
+          {
+            "call": 59,
+            "area": 2.2053947595864605
+          },
+          {
+            "call": 60,
+            "area": 2.2053947595857113
+          },
+          {
+            "call": 63,
+            "area": 2.205394759571577
+          },
+          {
+            "call": 78,
+            "area": 2.2053947595685712
+          },
+          {
+            "call": 87,
+            "area": 2.205394759423914
+          },
+          {
+            "call": 88,
+            "area": 2.2053947594239047
+          },
+          {
+            "call": 91,
+            "area": 2.205394759412925
+          },
+          {
+            "call": 101,
+            "area": 2.205394759404646
+          },
+          {
+            "call": 102,
+            "area": 2.205394759404551
+          },
+          {
+            "call": 105,
+            "area": 2.205394759393675
+          },
+          {
+            "call": 115,
+            "area": 2.2053947593863956
+          },
+          {
+            "call": 116,
+            "area": 2.205394759386223
+          },
+          {
+            "call": 119,
+            "area": 2.205394759375383
+          },
+          {
+            "call": 133,
+            "area": 2.205394759363809
+          },
+          {
+            "call": 146,
+            "area": 2.205394759362876
+          },
+          {
+            "call": 152,
+            "area": 2.2053947592867225
+          },
+          {
+            "call": 154,
+            "area": 2.2053947592756984
+          },
+          {
+            "call": 164,
+            "area": 2.2053947592713725
+          },
+          {
+            "call": 166,
+            "area": 2.2053947592563836
+          },
+          {
+            "call": 184,
+            "area": 2.2053947592557286
+          },
+          {
+            "call": 204,
+            "area": 2.2053947592555607
+          },
+          {
+            "call": 224,
+            "area": 2.2053947592554675
+          }
+        ]
+      }
+    }
+  ],
+  "baseline": {
+    "area": 2.205394475467705,
+    "exterior_length_only": 10.838876260183936,
+    "convex_corners_below_degrees": {
+      "30": 12,
+      "10": 12,
+      "1": 12,
+      "0.1": 0,
+      "0.01": 0,
+      "0.001": 0
+    },
+    "sharpest": [
+      {
+        "point": [
+          0.232175467821,
+          -0.777868954504
+        ],
+        "opening_degrees_chord": 0.2660552569480217,
+        "adjacent_edge_min_length": 1.2653751699744717e-05,
+        "nearest_joint_endpoint_distance": 7.445877648710605e-13,
+        "joint": 176,
+        "arm": 3,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 0.26606162849386633
+      },
+      {
+        "point": [
+          -0.232175467821,
+          0.777868954504
+        ],
+        "opening_degrees_chord": 0.2660552569480217,
+        "adjacent_edge_min_length": 1.2653751699744717e-05,
+        "nearest_joint_endpoint_distance": 7.445873091169156e-13,
+        "joint": 80,
+        "arm": 1,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 0.26606162849291226
+      },
+      {
+        "point": [
+          -0.79250927208,
+          -0.175825515512
+        ],
+        "opening_degrees_chord": 0.26605625234162744,
+        "adjacent_edge_min_length": 1.2653750952225475e-05,
+        "nearest_joint_endpoint_distance": 5.033628889185751e-13,
+        "joint": 164,
+        "arm": 2,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 0.2660616284897931
+      },
+      {
+        "point": [
+          0.79250927208,
+          0.175825515512
+        ],
+        "opening_degrees_chord": 0.26605625234162744,
+        "adjacent_edge_min_length": 1.2653750952225475e-05,
+        "nearest_joint_endpoint_distance": 5.036157285344074e-13,
+        "joint": 68,
+        "arm": 0,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 0.26606162849273957
+      },
+      {
+        "point": [
+          0.789742009326,
+          -0.187864623984
+        ],
+        "opening_degrees_chord": 0.26605715175250566,
+        "adjacent_edge_min_length": 1.2653752303772105e-05,
+        "nearest_joint_endpoint_distance": 3.1438627781647966e-13,
+        "joint": 144,
+        "arm": 4,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 0.2660616284936959
+      },
+      {
+        "point": [
+          -0.789742009326,
+          0.187864623984
+        ],
+        "opening_degrees_chord": 0.26605715175250566,
+        "adjacent_edge_min_length": 1.2653752303772105e-05,
+        "nearest_joint_endpoint_distance": 3.1426857167034925e-13,
+        "joint": 48,
+        "arm": 2,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 0.26606162849320714
+      },
+      {
+        "point": [
+          -0.243985272973,
+          -0.774245920112
+        ],
+        "opening_degrees_chord": 0.2660574018299542,
+        "adjacent_edge_min_length": 1.2653750533676289e-05,
+        "nearest_joint_endpoint_distance": 4.588142636567095e-13,
+        "joint": 132,
+        "arm": 3,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 0.266061628491471
+      },
+      {
+        "point": [
+          0.243985272973,
+          0.774245920112
+        ],
+        "opening_degrees_chord": 0.2660574018299542,
+        "adjacent_edge_min_length": 1.2653750533676289e-05,
+        "nearest_joint_endpoint_distance": 4.59083614153284e-13,
+        "joint": 36,
+        "arm": 1,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 0.2660616284934067
+      },
+      {
+        "point": [
+          0.548523999107,
+          -0.5984204046
+        ],
+        "opening_degrees_chord": 0.26605845380137794,
+        "adjacent_edge_min_length": 1.2653750964948286e-05,
+        "nearest_joint_endpoint_distance": 3.9024378797169664e-13,
+        "joint": 100,
+        "arm": 4,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 0.2660616284915862
+      },
+      {
+        "point": [
+          -0.548523999107,
+          0.5984204046
+        ],
+        "opening_degrees_chord": 0.26605845380137794,
+        "adjacent_edge_min_length": 1.2653750964948286e-05,
+        "nearest_joint_endpoint_distance": 3.9033782175512923e-13,
+        "joint": 4,
+        "arm": 2,
+        "closest_joint_tangent_pair": "inward_ray_vs_next_endpoint",
+        "joint_tangent_opening_degrees": 0.2660616284935682
+      },
+      {
+        "point": [
+          -0.557566541505,
+          -0.59000433052
+        ],
+        "opening_degrees_chord": 0.266058588604011,
+        "adjacent_edge_min_length": 1.265375163004255e-05,
+        "nearest_joint_endpoint_distance": 4.516040647324355e-13,
+        "joint": 16,
+        "arm": 3,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 0.26606162849348775
+      },
+      {
+        "point": [
+          0.557566541505,
+          0.59000433052
+        ],
+        "opening_degrees_chord": 0.266058588604011,
+        "adjacent_edge_min_length": 1.265375163004255e-05,
+        "nearest_joint_endpoint_distance": 4.516040647324355e-13,
+        "joint": 112,
+        "arm": 0,
+        "closest_joint_tangent_pair": "inward_ray_vs_previous_endpoint",
+        "joint_tangent_opening_degrees": 0.2660616284937401
+      }
+    ],
+    "holes": 13,
+    "total_hole_area": 1.7707102444919963e-13
+  }
+}

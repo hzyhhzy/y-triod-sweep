@@ -1,0 +1,52 @@
+[
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_iter3_r3e-5.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.767830594203236,
+    "perimeter": 10.386813108703903,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.5746356999734417
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_iter4_r1e-5.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.7678292141627623,
+    "perimeter": 11.040471629471307,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.599582999944687
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_iter4_r2e-5.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.76782875117744,
+    "perimeter": 11.108105242256055,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.580830999999307
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_iter4_r3e-5.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.7678292075103992,
+    "perimeter": 11.210720392652425,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.5617207000032067
+  },
+  {
+    "candidate": "y-triod-sweep\\data\\candidate_m96_iter4_r5e-5.json",
+    "angular_intervals": 18432,
+    "grid_size": 1e-12,
+    "area": 1.7678322729201454,
+    "perimeter": 11.055042000648086,
+    "geom_type": "Polygon",
+    "is_valid": true,
+    "elapsed_seconds": 1.5574325999477878
+  }
+]
