@@ -13,6 +13,11 @@ assert.ok(Buffer.byteLength(html) < 5_000_000, "self-contained player unexpected
 assert.equal(/<script\s+src=/i.test(html), false);
 assert.equal(/\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/.test(html), false);
 assert.match(html, /id="progress"[^>]*step="any"/, "mode conversions need fractional slider values");
+assert.match(html, /<html lang="en">/, "English must be the initial language");
+assert.match(html, /html\[lang="en"\] \[data-lang="zh"\]/);
+assert.match(html, /html\[lang="zh-CN"\] \[data-lang="en"\]/);
+assert.equal((html.match(/data-lang="en"/g) || []).length, (html.match(/data-lang="zh"/g) || []).length,
+  "static copy must have both language variants");
 const programs = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(programs.length, 1);
 const program = programs[0][1];
@@ -133,6 +138,22 @@ assert.equal(ids.angle.textContent, "0.0000000°");
 assert.equal(ids.zoom.textContent, "1.00×");
 assert.equal(ids.loop.textContent, "1 / 1");
 assert.ok(draws > 0 && strokes.length > 5);
+assert.equal(sandbox.document.documentElement.lang, "en");
+assert.equal(ids["language-toggle"].textContent, "中文");
+assert.equal(ids["language-toggle"].getAttribute("aria-label"), "Switch to Chinese");
+assert.equal(ids["latest-option"].textContent, "Current representative");
+const languageShape = obj => Object.fromEntries(Object.entries(obj).map(([key, value]) =>
+  [key, value && typeof value === "object" ? languageShape(value) : typeof value]));
+assert.deepEqual(languageShape(plain(run("LANGUAGE_COPY.en"))), languageShape(plain(run("LANGUAGE_COPY.zh"))));
+const motionAndView = () => plain(run("({ selectedShape, version: versionSelect.value, progress: progress.value,"
+  + " singleLoop: singleLoopToggle.checked, singleLoopOffset, viewZoom, viewPanX, viewPanY,"
+  + " playing, animationStart, animationOrigin, animationFrame })"));
+const toggleLanguage = () => {
+  const before = motionAndView(), pose = state();
+  ids["language-toggle"].dispatch("click");
+  assert.deepEqual(motionAndView(), before, "language switch changed player state");
+  nearPose(state(), pose);
+};
 
 for (const [key, version, d] of variants) {
   select(key, version);
@@ -170,6 +191,18 @@ for (const [key, version, d] of variants) {
     return e;
   })()`);
   assert.ok(error < 1e-12, `centre cache corruption: ${key} ${version}`);
+  assert.doesNotMatch(ids["candidate-info"].textContent, /[\u4e00-\u9fff]|undefined/);
+  toggleLanguage();
+  assert.equal(sandbox.document.documentElement.lang, "zh-CN");
+  assert.equal(ids["language-toggle"].textContent, "English");
+  assert.equal(ids["latest-option"].textContent, "当前代表方案");
+  assert.match(ids["candidate-info"].textContent, /[\u4e00-\u9fff]/);
+  assert.match(ids.progress.getAttribute("aria-valuetext"), /路径进度/);
+  assert.doesNotMatch(ids["candidate-info"].textContent, /undefined/);
+  toggleLanguage();
+  assert.equal(sandbox.document.documentElement.lang, "en");
+  assert.match(sandbox.document.title, /Rotation sweeps/);
+  assert.doesNotMatch(ids["candidate-info"].textContent, /[\u4e00-\u9fff]|undefined/);
 }
 
 for (const key of ["4", "5", "6"]) {
@@ -180,11 +213,12 @@ for (const key of ["4", "5", "6"]) {
   ids.progress.value = String(10000 * (j + .5) / (d.base.length * d.symmetry));
   ids.progress.dispatch("input");
   assert.match(ids.direction.textContent, /backward/);
+  toggleLanguage(); assert.equal(ids.direction.textContent, "回转"); toggleLanguage();
 }
 
 select("5", "control");
 assert.match(ids["candidate-info"].textContent, /0\.0000183/);
-assert.match(ids["candidate-info"].textContent, /角度单调/);
+assert.match(ids["candidate-info"].textContent, /monotone orientation/);
 select("3");
 ids.version.value = "control"; ids.version.dispatch("change");
 assert.equal(ids.version.value, "latest", "unavailable control must not remain selected");
@@ -204,7 +238,8 @@ for (const key of ["triangle", "square"]) {
   let area = 0;
   for (let j = 0; j < n; j++) area += pts[j][0] * pts[(j+1)%n][1] - pts[j][1] * pts[(j+1)%n][0];
   assert.ok(Math.abs(area / 2 - n * Math.sin(2 * Math.PI / n) / 2) < 1e-12);
-  assert.match(ids["body-legend"].textContent, /实心/);
+  assert.match(ids["body-legend"].textContent, /filled polygon/);
+  toggleLanguage(); assert.equal(ids["body-legend"].textContent, "实心多边形"); toggleLanguage();
 }
 
 select("6");
@@ -221,6 +256,7 @@ ids.motion.dispatch("pointerdown", { button: 0, pointerId: 9, clientX: 100, clie
 ids.motion.dispatch("pointermove", { pointerId: 9, clientX: 127, clientY: 115 });
 const afterPan = plain(run("[viewPanX, viewPanY]"));
 assert.deepEqual(afterPan.map((v, i) => v - beforePan[i]), [27, 15]);
+toggleLanguage(); toggleLanguage();
 ids.motion.dispatch("pointerup", { pointerId: 9 });
 assert.equal(ids.motion.classList.contains("dragging"), false);
 ids["reset-view"].dispatch("click"); assert.equal(ids.zoom.textContent, "1.00×");
@@ -230,6 +266,10 @@ for (const size of [320, 360, 736]) {
 }
 ids.reset.dispatch("click"); assert.equal(ids.progress.value, "0");
 ids.play.dispatch("click"); assert.match(ids.play.textContent, /Pause/);
+const queuedFrameCount = pendingFrames.size;
+toggleLanguage(); assert.equal(ids.play.textContent, "暂停");
+toggleLanguage(); assert.equal(ids.play.textContent, "Pause");
+assert.equal(pendingFrames.size, queuedFrameCount, "language switch restarted animation");
 const callback = [...pendingFrames.values()].at(-1); callback(17000);
 assert.equal(ids.progress.value, ids.progress.max); assert.match(ids.play.textContent, /Play/);
 ids.play.dispatch("click"); ids.play.dispatch("click"); assert.match(ids.play.textContent, /Play/);
@@ -240,8 +280,11 @@ const report = {
     "pose-preserving mode conversion", "dataset-specific centre caches and every knot", "4/5/6-ray backtracking",
     "five-ray spiky source and monotone control", "five-ray research numbers and local document links",
     "filled polygon interiors, circumradius and material edge", "seven-decimal angles", "1024x cursor-centred zoom",
-    "pan, reset and playback", "320/360/736 canvas sizes", "no external dependencies"],
+    "pan, reset and playback", "320/360/736 canvas sizes", "no external dependencies",
+    "English default and complete language-key parity", "all 11 variants in English and Chinese",
+    "language switch preserves pose, progress, mode, zoom, pan and active playback"],
   browserVisualCheck: "Not performed; these are numerical and DOM/canvas mock checks, not browser QA.",
 };
-fs.writeFileSync(path.join(root, process.env.SWEEP_PLAYER_HTML ? "player_site_test.json" : "player_test.json"), JSON.stringify(report, null, 2) + "\n");
+if (!process.argv.includes("--no-report"))
+  fs.writeFileSync(path.join(root, process.env.SWEEP_PLAYER_HTML ? "player_site_test.json" : "player_test.json"), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
