@@ -22,7 +22,7 @@ import geometry as geo
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT.parent
 SOURCE = WORK / "regular-stars/legacy-rotation-player.html"
-TARGET = WORK / "regular-stars/rotation-player.html"
+TARGET = WORK / "regular-stars/rotation-player-2026-09.html"
 DATA_PATTERN = r"const DATA = (\{.*\});\r?\nconst canvas"
 
 

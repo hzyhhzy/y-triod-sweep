@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import subprocess
 from fractions import Fraction
 from pathlib import Path
 
@@ -43,7 +44,7 @@ def check_candidate(n: int, directory: Path) -> tuple[dict, dict]:
     return candidate, result
 
 
-def load_player_data(filename="rotation-player.html") -> dict:
+def load_player_data(filename="rotation-player-2026-09.html") -> dict:
     html = (ROOT / filename).read_text(encoding="utf-8")
     prefix = "const DATA = "
     start = html.index(prefix) + len(prefix)
@@ -109,7 +110,7 @@ def main() -> None:
             f"by length {missing.length:.17g}"
         )
 
-    # Check the current fold-aware player against its own source motion too.
+    # Check the September fold-aware player against its own source motion too.
     sys.path.insert(0, str(ROOT.parent / "multi-shape-envelope-search"))
     import geometry as current_geometry
     from build_player import inclusion_test
@@ -122,7 +123,8 @@ def main() -> None:
             raise ValueError(f"{key}: current player angle data differ from source")
         check = inclusion_test(player_outline(dataset), raw, z, f)
         print(f"{key}: {check['tested']} {check['unit']}, uncovered = {check['uncovered']}")
-    print("historical certificates and current six-shape player assets are consistent")
+    subprocess.run([sys.executable, str(ROOT / "research/check_rays.py")], check=True)
+    print("historical certificates, archived player and new player assets are consistent")
 
 
 if __name__ == "__main__":

@@ -1,176 +1,77 @@
-# Current regular-star and filled-polygon sweeps · [中文](README.zh-CN.md)
+# Reproducing the sweeps · [中文](README.zh-CN.md)
 
-Integrated 2026-09-13 from the 2026-09-08 research checkpoint. Every radial arm
-has length 1; filled polygons have circumradius 1. The optimization concerns
-the continuous motion of the complete rigid body, with angular backtracking
-allowed. No current numerical headline is a certified minimum.
+[Main results](../README.md) · [Proof guide](research/README.md) · [Open the player](https://hzyhhzy.github.io/regular-star-sweeps/regular-star-sweeps.html) · [Downloadable HTML](rotation-player.html) · [Data index](current-constructions.json)
 
-## Current candidates
+The default dataset contains one motion per ray count from three through eight, plus two filled polygons. A ray has length 1. A polygon has circumradius 1. The index stores bounds as decimal strings so that the final digits survive parsing. Its SHA-256 hashes refer to the named source files in UTF-8 with LF line endings.
 
-| Body | Numerical area | Orientation | Source motion |
-|---|---:|---|---|
-| 3 rays | **1.7673813** | increasing | [96-interval sector](../multi-shape-envelope-search/retained/rays3.json) |
-| 4 rays | **2.0165604** | backtracking | [40-interval sector](../n4-envelope-search/joint40_from20.json) |
-| 5 rays | **2.2053945** | backtracking | [32-interval spiky representative](../star-spike-structure/five-ray-followups/from4_best32.json) |
-| 6 rays | **2.3156443** | backtracking | [64-interval sector](../multi-shape-envelope-search/retained/rays6.json) |
-| Filled equilateral triangle | **2.52749** | increasing | [128-interval sector](../multi-shape-envelope-search/retained/triangle.json) |
-| Filled square | **2.86634** | increasing | [64-interval sector](../multi-shape-envelope-search/retained/square.json) |
+## Run the checks
 
-These are estimates of continuous swept unions, not unions of finitely many
-static poses. Seven printed decimals do not imply seven certified decimals.
-The two polygon improvements are small; they are not new rigorous certificates.
-The cross still has no construction below area 2.
+Start at the repository root. Use Python 3.11+ with assertions enabled. The first two commands use only the standard library. The first checks all six upper bounds, the monotone cross comparison, the finite parts of the lower bounds and the packaged results. The second regenerates the player and rechecks the upper bounds.
 
-<table><tr>
-  <td align="center"><img src="figures/n3.png" alt="Current three-ray sweep" width="230"></td>
-  <td align="center"><img src="figures/n4-cross.png" alt="Current four-ray sweep" width="230"></td>
-  <td align="center"><img src="figures/n5.png" alt="Current five-ray sweep" width="230"></td>
-  <td align="center"><img src="figures/n6.png" alt="Current six-ray sweep" width="230"></td>
-</tr></table>
+```sh
+python regular-stars/research/verify_all.py
+python regular-stars/scripts/build_rotation_player.py --verify
+```
 
-<table><tr>
-  <td align="center"><img src="figures/triangle.png" alt="Filled triangle sweep" width="280"></td>
-  <td align="center"><img src="figures/square.png" alt="Filled square sweep" width="280"></td>
-</tr></table>
+The [proof directory](research/README.md) lists standalone commands for each individual result. In particular, `verify_wings.py` alone checks the auxiliary cross shape. The finite **rigid** motion requires the additional argument and cost calculation in [verify_recipe.py](research/verify_recipe.py).
 
-[current-constructions.json](current-constructions.json) is the current result
-index: it records the source-file hashes, area estimates, motion parameters,
-backward angular travel and old-reference comparisons. Source JSONs retain
-their original provenance; later validation status is in the linked reports.
+## Inspect or export poses
 
-## Player and exact motion convention
+Open the HTML directly in a current browser. Use English or 中文, switch the loop range without losing the pose, zoom to 1024× and drag to pan. The local slider and arrow keys step through nearby intervals. **Save motion data** includes the parameters and the JavaScript motion model. It excludes the display mesh. The original certificates include the full integer polygons.
 
-Open [rotation-player.html](rotation-player.html), or download it and open it
-locally. All geometry and motion data are inline. The selector contains six
-current bodies, the four former public ray motions, and the earlier local
-monotone five-ray control: **11 versions in total**.
+With Node.js 20+ the [CSV sampler](research/sample.mjs) uses the [same model](research/rays-model.js). Each command emits an initial point and one row per interval, including the endpoint.
 
-The slider measures path progress, so genuine reversals for 4, 5 and 6 rays
-remain visible. By default it traverses one closed centre cycle, with net
-orientation increase `360°/n`. Disable **One centre loop** for n repetitions
-and a literal 360-degree material turn. The lifted angle has seven decimals;
-the mode switch preserves the pose. Wheel zoom reaches 1024x, with drag pan
-and view reset.
+```sh
+node regular-stars/research/sample.mjs 3 240 > triod.csv
+node regular-stars/research/sample.mjs 4 1000 --full > cross.csv
+node regular-stars/research/sample.mjs triangle 360 --full > triangle.csv
+```
 
-For n rays or polygon sides, let s=n+1, omega=exp(-2 pi i/s) and
-Delta=2 pi/(ns). Each file stores centre knots z_0,...,z_(m-1) and angle
-fractions f_0,...,f_m, with f_0=0 and f_m=1. Define z_m=omega z_0.
-Interpolate centre and lifted angle linearly between knots. Sector k uses
-centre omega^k c and angle k Delta+theta. Adjacent sectors join continuously;
-s sectors close the centre and advance the lifted angle by 2 pi/n.
-Repeating that cycle n times completes a literal full turn without enlarging
-the sweep. Nonmonotone fractions are allowed. These symmetry/closure choices
-restrict the search family; the unrestricted problem does not impose them.
+Use `3` through `8`, `triangle` or `square`. The default interval is one closed centre loop. With `--full` a marked arm gains $2\pi$ radians. Columns give progress, centre coordinates, lifted angle and direction of the first arm or vertex. Progress is independent of angle. For the cross the global slider and CSV select poses from a much longer motion. Straight interpolation between exported rows can leave the certified sweep. To inspect individual strokes of a smaller recursive example, run the following from `regular-stars/research`.
 
-The outline has small numerical display guards to preserve narrow tongues.
-Its filled area is slightly larger than the separately reported sweep estimate.
-Sample inclusion checks are not exact-arithmetic area certificates.
+```sh
+python recipe.py --levels 68 9 --part slide --index 0 1 2
+python recipe.py --levels 68 9 --part stroke --digits 80 --index 0 1 2
+```
 
-## Spikes and theory
+The second command uses mpmath. The nine-depth player uses bit addressing to avoid enumerating the entire tree. [Playback details](research/cross-existence.md) describe the sampling and the average thickness bound.
 
-The current five-ray representative has 12 numerically checked acute tips,
-opening approximately 0.2660616 degrees. Its area is about 0.0000183 below the
-earlier local monotone control at 2.2054127500. A net 72-degree centre cycle
-has about 10.8050557 degrees of backward travel. Later roughly 5e-8 local
-refinements are retained in the research logs, not promoted to the headline.
+## Figures, video and regression tests
 
-The cross remains especially thin and multiply switched, but acute tips also
-occur in the 3-, 5- and 6-ray candidates. The 6-ray path backtracks by about
-0.9329676 degrees per net 60-degree cycle. There is no proved parity law.
+Back at the repository root, install the optional numerical and graphics packages and use Node.js 20+.
 
-See [THEORY.md](../star-spike-structure/THEORY.md),
-[OPTIMAL_LIMIT.md](../star-spike-structure/OPTIMAL_LIMIT.md) and
-[LARGE_N_LIMIT.md](../star-spike-structure/LARGE_N_LIMIT.md) for:
-
-- finite analytic decomposition of each fixed finite analytic motion;
-- equal area infima for finite PL and unrestricted continuous motions;
-- legal infinite-tip and higher-dimensional fractal-boundary constructions;
-- the total-curvature necessary condition for infinitely many uniformly sharp tips;
-- the still unresolved structure/existence of an exact fixed-n optimizer;
-- the direct proof that A_n tends to pi as equally spaced unit rays become dense,
-  without imposing monotone angles or finite motion complexity.
-
-## Algorithms and independent checks
-
-[Joint search](../multi-shape-envelope-search/README.md) releases centre
-coordinates and independent angle timing together. Its evaluator splits swept
-parameter rectangles at analytic fold events, then unions approximations to
-the sheet boundaries. Filled polygons include the initial solid body and all
-moving edge sweeps, not just the vertices.
-
-The independent [endpoint-hull checker](../multi-shape-envelope-search/validate.py)
-uses no fold equations. It convex-hulls adjacent poses of each ray, or each
-complete filled polygon, and adds a rotational interpolation guard.
-Both pipelines use floating-point GEOS: their agreement is evidence, not
-a formal interval certificate. The [cross report](../n4-envelope-search/README.md)
-retains the earlier direct-union and parameter-triangulation checks.
-
-## Reproduce from a clean clone
-
-From the repository root:
-
-```bash
+```sh
 python -m pip install -r research-requirements.txt
-python multi-shape-envelope-search/test_geometry.py
-python n4-envelope-search/test_envelope.py
-python star-spike-structure/test_structure.py
-python star-spike-structure/test_limit_research.py
-python star-spike-structure/test_large_n.py
-python regular-stars/scripts/validate_assets.py
-python regular-stars/scripts/test_current_snapshot.py
+python regular-stars/research/check_rays.py
 node regular-stars/scripts/test_rotation_player.mjs
-
-# Rebuild current display data, matched figures and result index
-python regular-stars/scripts/build_rotation_player.py
 python regular-stars/scripts/export_current_results.py
-
-# Re-evaluate a saved trajectory; always write a separate generated result
-python multi-shape-envelope-search/geometry.py multi-shape-envelope-search/retained/rays6.json --q 8 16 32
-python multi-shape-envelope-search/validate.py n4-envelope-search/joint40_from20.json --q 32 64 128 --output results/cross_recheck.generated.json
+python regular-stars/scripts/test_current_snapshot.py
+python regular-stars/scripts/validate_assets.py
+python regular-stars/scripts/generate_rotation_videos.py --rays 4 --height 432 --preview-only
 ```
 
-`test_large_n.py` checks algebra and example paths; the written analytic proof,
-not finite testing, establishes the large-n theorem. The player tests are
-programmatic DOM/canvas regressions, not screenshots or browser visual QA.
+The exporter writes the [overview](figures/current-overview.png), six individual figures and the index. The offline controls test uses a simulated DOM and canvas. The archived checks also test the original filled-polygon trajectories and display guards. Line widths, sampled hairs and rounded meshes are illustrative.
 
-The video renderer reads the latest four ray datasets from the player and
-ignores the additional solid bodies. It retains the existing 15-second,
-one-cycle, 2880x2160 output format:
+For MP4 output, omit `--preview-only`. The default is one 2880×2160 video per ray count, with 2.5 seconds still, 10 seconds for one loop and 2.5 seconds still. Use `--mode full-turn` for a full revolution, `--font` for a Chinese-capable font and `--ffmpeg` to select an encoder. Output goes to the ignored `regular-stars/video-output` directory. For the cross the grey and green curves follow the macro midline. Video frames use sampled poses.
 
-```bash
-python regular-stars/scripts/generate_rotation_videos.py
+## Optional numerical search
+
+From `regular-stars/research`, build the two C++20 libraries with CMake 3.20+. The published bounds can be checked without a compiler. Use a fresh prefix for each experiment.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+python search.py 8 build/test8 --asym --q 4 --it 30
+python enclose.py build/test8_03.json build/outer8.json --verify
+python optim_wings.py build/trial-cross.json --q 8 16 --it 30
+python bound_wings.py seeds/wings/w0600.json build/wfold2.json --fold --q 110 --eps 3e-7 --verify
+python verify_recipe.py build/wfold2.json
 ```
 
-Original seed-import helpers and historical cross-preview scripts retain some
-original-workspace/archive paths. They are not needed for the portable
-commands above: all retained candidates and search seeds are bundled.
-Third-party archives and their source projects have not been redistributed.
+[search.py](research/search.py) varies the centre and lifted angle using visible boundary contributions from [active.cpp](research/active.cpp). The numerical estimate is checked against the independent [fold calculation](../multi-shape-envelope-search/geometry.py). [enclose.py](research/enclose.py) proposes a polygon for exact verification. A new proposal may need finer subdivision or a larger buffer. For four rays the generic search starts at the older direct motion. Use [optim_wings.py](research/optim_wings.py) for the current sliding model. The last two commands reproduce the retained cross input independently of the trial optimization. Re-running a local optimizer need not return the same nodes.
 
-## Historical data and certificates
+## Archive
 
-The directories `n3/`, `n4-cross/`, `n5/` and `n6/` retain the former normalized
-candidates and original result files. They are **historical baselines**, not the
-current result index. The former public player is
-[legacy-rotation-player.html](legacy-rotation-player.html), and the earlier
-full documentation and figures are in
-[the historical module README](../docs/history/regular-stars.original.md).
-
-The exact secondary four-ray certificate is unchanged:
-
-$$
-A\le 2.01915837676665297256871<2.02.
-$$
-
-It certifies its own construction, not the newer 2.0165604 numerical motion.
-The historical three-ray interval at 1.7675370 remains conditional on the
-stored visible-boundary cycle, as explained in the main README.
-
-```bash
-python regular-stars/n4-cross/verify_unit_certificate.py regular-stars/n4-cross/cross_strict_certificate_base_half_length.json --result results/cross_strict.generated.json
-
-# Explicit historical player mode; never overwrites the current player
-python regular-stars/scripts/build_rotation_player.py --legacy
-node regular-stars/scripts/test_rotation_player.mjs --legacy
-```
-
-No build or evaluation command commits, pushes, or deploys the website.
+- [September player](rotation-player-2026-09.html) and [September index](constructions-2026-09.json) retain the earlier ray comparisons and both [filled polygon candidates](../multi-shape-envelope-search/README.md).
+- [Original player](legacy-rotation-player.html), [three rays](n3/), [four rays](n4-cross/), [five rays](n5/) and [six rays](n6/) preserve older paths and certificates. The older scripts live in [scripts](scripts/). Use `--legacy` with the player builder or control test for the original player.
+- [Spike analysis](../star-spike-structure/THEORY.md), [historical module notes](../docs/history/regular-stars.original.md) and [original analytic calculation](../docs/TECHNICAL.md) document the earlier methods.

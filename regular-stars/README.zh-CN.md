@@ -1,149 +1,77 @@
-# 当前正则星形与实心多边形扫掠 · [English](README.md)
+# 扫掠结果复现指南 · [English](README.md)
 
-2026-09-13 同步 2026-09-08 的研究记录。每条射线长 1，实心多边形外接圆半径
-为 1。研究完整刚体的连续整周运动，允许角度回转。当前数值主结论都不是
-已认证的全局最小值。
+[主要结果](../README.zh-CN.md) · [证明目录](research/README.zh-CN.md) · [打开交互页](https://hzyhhzy.github.io/regular-star-sweeps/regular-star-sweeps.html) · [单文件 HTML](rotation-player.html) · [数据索引](current-constructions.json)
 
-## 当前候选
+三至八射线各保留一条当前展示路径，另有两种实心多边形。射线长 1，多边形外接圆半径为 1。数据索引用十进制字符串保存上下界，以保留末位数字。各项 SHA-256 对应所列源文件，统一采用 UTF-8 和 LF 换行。
 
-| 图形 | 数值面积 | 提升角 | 源运动 |
-|---|---:|---|---|
-| 三射线 | **1.7673813** | 递增 | [每扇区 96 段](../multi-shape-envelope-search/retained/rays3.json) |
-| 四射线 | **2.0165604** | 有回转 | [每扇区 40 段](../n4-envelope-search/joint40_from20.json) |
-| 五射线 | **2.2053945** | 有回转 | [32 段带刺代表方案](../star-spike-structure/five-ray-followups/from4_best32.json) |
-| 六射线 | **2.3156443** | 有回转 | [每扇区 64 段](../multi-shape-envelope-search/retained/rays6.json) |
-| 实心正三角形 | **2.52749** | 递增 | [每扇区 128 段](../multi-shape-envelope-search/retained/triangle.json) |
-| 实心正方形 | **2.86634** | 递增 | [每扇区 64 段](../multi-shape-envelope-search/retained/square.json) |
+## 复核面积
 
-这些是连续扫掠并集的估计，不是有限个静态姿态的并。显示七位小数不代表严格
-认证到七位。两个实心多边形只有小幅数值改善，不是新证书；十字尚未达到小于 2。
+以下命令从仓库根目录运行。使用 Python 3.11 或更高版本并开启断言，前两条只依赖标准库。第一条检查六组上界、单调十字的对照结果、下界所需的有限计算，以及已发布数据是否一致。第二条重新生成播放器，并重跑六组上界检查。
 
-<table><tr>
-  <td align="center"><img src="figures/n3.png" alt="当前三射线扫掠" width="230"></td>
-  <td align="center"><img src="figures/n4-cross.png" alt="当前四射线扫掠" width="230"></td>
-  <td align="center"><img src="figures/n5.png" alt="当前五射线扫掠" width="230"></td>
-  <td align="center"><img src="figures/n6.png" alt="当前六射线扫掠" width="230"></td>
-</tr></table>
+```sh
+python regular-stars/research/verify_all.py
+python regular-stars/scripts/build_rotation_player.py --verify
+```
 
-<table><tr>
-  <td align="center"><img src="figures/triangle.png" alt="实心三角形扫掠" width="280"></td>
-  <td align="center"><img src="figures/square.png" alt="实心正方形扫掠" width="280"></td>
-</tr></table>
+[证明目录](research/README.zh-CN.md)列出各结果独立复核的方法。特别地，单独运行 `verify_wings.py` 只检查十字的辅助图形。验证**完整刚体的有限运动**还需要二分证明和 [verify_recipe.py](research/verify_recipe.py) 的外伸面积递推。
 
-[current-constructions.json](current-constructions.json) 是当前结果索引，记录
-源文件哈希、面积估计、运动参数、累计倒转角及原基线比较。源 JSON 保留原始
-出处字段，后续验证状态应以对应报告为准。
+## 观察和导出轨迹
 
-## 播放器与精确运动定义
+用现代浏览器直接打开 HTML。默认英文，支持中文切换。单环与整周互切时保持姿态，滚轮最多放大 1024 倍，可拖动平移。局部滑块和方向键用于查看相邻动作。「导出当前运动数据」包含运动参数和 JavaScript 模型，显示网格另存于网页中。完整整数外包在原始证书内。
 
-打开或下载 [rotation-player.html](rotation-player.html)，所有运动与轮廓数据
-均内置。六个当前图形、四个公开旧版射线方案及原本地单调五射线对照，
-总计 **11 个可选版本**。
+用 Node.js 20 或更高版本运行 [CSV 导出程序](research/sample.mjs)，它与网页使用[同一套运动公式](research/rays-model.js)。每次输出起点和各段末点。
 
-滑块是路径进度，保留四、五、六射线的真实回转。默认走一遍闭合中心环，
-净提升角增加 `360°/n`；关闭“单次中心环”后重复 n 遍，材料射线真正转满 360°。
-提升角显示七位小数，切换模式保持姿态，支持最高 1024 倍滚轮缩放、拖动平移和复位。
+```sh
+node regular-stars/research/sample.mjs 3 240 > triod.csv
+node regular-stars/research/sample.mjs 4 1000 --full > cross.csv
+node regular-stars/research/sample.mjs triangle 360 --full > triangle.csv
+```
 
-对 n 根射线或 n 边形，令 s=n+1、omega=exp(-2 pi i/s)、Delta=2 pi/(ns)。
-每份文件保存 m 个中心节点 z_0,...,z_(m-1) 与 m+1 个提升角比例 f_0,...,f_m，
-其中 f_0=0、f_m=1，定义 z_m=omega z_0。相邻中心及提升角都线性插值。
-第 k 扇区使用中心 omega^k c、提升角 k Delta+theta。各扇区连续相接；
-s 个扇区使中心闭合，角度净增 2 pi/n；重复 n 遍得到完整 360°，不增加扫掠并集。
+可选参数为 `3` 至 `8`、`triangle` 或 `square`。默认输出一环，加 `--full` 后标记臂转满 $2\pi$ 弧度。每行依次为路径进度、中心横纵坐标、提升角和第一根臂或第一个顶点的方向角。进度与角度分开计量。十字的全局滑块和 CSV 只选取漫长运动中的部分真实姿态，直接在相邻导出行间插值可能越出已证外包。要检查较浅的递归，可在 `regular-stars/research` 中运行
 
-比例节点允许非单调。这里的对称、闭合与有限分段只是搜索族的选择，不是
-原问题强制条件，也不构成全局最优性证明。轮廓有微小数值显示余量，以免细舌被
-简化裁掉；显示填充面积略大于单独报告的面积估计。采样包含检查不是严格证书。
+```sh
+python recipe.py --levels 68 9 --part slide --index 0 1 2
+python recipe.py --levels 68 9 --part stroke --digits 80 --index 0 1 2
+```
 
-## 尖刺与理论结论
+第二条命令依赖 mpmath。九层递归使用二进制寻址，避免枚举所有节点。[播放说明](research/cross-existence.md)介绍了抽样方法和细刺平均厚度的上界。
 
-新五射线代表方案有 12 个数值复核的急尖角，开角约 0.2660616°；
-比原本地单调对照 2.2054127500 小约 0.0000183。一个净转 72° 的中心周期
-累计倒转约 10.8050557°。后续约 5e-8 的局部精修保留在日志，不作为主结果。
+## 配图、视频和回归测试
 
-十字仍有特别细的边界长舌及频繁分支切换，但三、五、六射线也检出了急尖角。
-六射线一个净转 60° 的中心周期累计倒转约 0.9329676°。尚无简单奇偶定理。
+回到仓库根目录，安装可选数值和绘图库，并使用 Node.js 20 或更高版本。
 
-完整文档：[理论汇总](../star-spike-structure/THEORY.md)、
-[最优极限研究](../star-spike-structure/OPTIMAL_LIMIT.md)、
-[大 n 完整证明](../star-spike-structure/LARGE_N_LIMIT.md)，包括：
-
-- 固定有限解析运动的真实边界具有有限解析分解；
-- 有限 PL 运动和任意连续运动具有相同面积下确界；
-- 无限尖刺但维数 1、以及真正高维分形边界片的合法构造；
-- 无限个统一尖锐的角所需的端点总曲率必要条件；
-- 固定 n 精确最优的存在性及无限尖刺必然性仍未解决；
-- 对等角单位射线，A_n 严格趋于 pi，不要求单调角度或有限运动复杂度。
-
-## 算法与独立检查
-
-[联合优化](../multi-shape-envelope-search/README.md)同时释放中心坐标和独立
-角度节点。评价器在解析折叠事件处切分扫掠参数矩形，近似各片的端点／折叠边界
-后取并。实心多边形计入初始完整内部及所有边的连续扫掠，不是只看顶点。
-
-[独立端点凸包检查](../multi-shape-envelope-search/validate.py)不使用折叠方程：
-对每根射线或整个实心多边形的相邻姿态取凸包，再加旋转插值余量。
-两种方法都使用浮点 GEOS，一致性不能升级为严格区间证书。
-[十字报告](../n4-envelope-search/README.md)也保留了早期直接并集和参数三角剖分检查。
-
-## 从干净克隆复算
-
-在仓库根目录运行：
-
-```bash
+```sh
 python -m pip install -r research-requirements.txt
-python multi-shape-envelope-search/test_geometry.py
-python n4-envelope-search/test_envelope.py
-python star-spike-structure/test_structure.py
-python star-spike-structure/test_limit_research.py
-python star-spike-structure/test_large_n.py
-python regular-stars/scripts/validate_assets.py
-python regular-stars/scripts/test_current_snapshot.py
+python regular-stars/research/check_rays.py
 node regular-stars/scripts/test_rotation_player.mjs
-
-# 重建当前网页数据、配图和结果索引
-python regular-stars/scripts/build_rotation_player.py
 python regular-stars/scripts/export_current_results.py
-
-# 独立复核十字，另写生成结果而不覆盖历史报告
-python multi-shape-envelope-search/validate.py n4-envelope-search/joint40_from20.json --q 32 64 128 --output results/cross_recheck.generated.json
+python regular-stars/scripts/test_current_snapshot.py
+python regular-stars/scripts/validate_assets.py
+python regular-stars/scripts/generate_rotation_videos.py --rays 4 --height 432 --preview-only
 ```
 
-理论测试只检查代数和例子；严格大 n 定理由文档中的解析论证建立，不是有限
-测试“证出”的。网页测试是 DOM/canvas 程序回归，不冒充浏览器截图检查。
+导出程序会生成[对照图](figures/current-overview.png)、六张单图与结果索引。控件测试使用模拟 DOM 和画布。旧版检查也会覆盖实心多边形的轨迹与显示余量。线宽、抽样细刺和取整轮廓只用于说明。
 
-视频程序读取最新四种射线数据，忽略新增实心图形，仍按原设定生成单周期、
-15 秒、2880×2160 视频：
+去掉 `--preview-only` 即可输出 MP4。默认每个射线数生成一个 2880×2160 视频，首尾各静止 2.5 秒，中间 10 秒走一环。`--mode full-turn` 改为一整周，`--font` 指定中文字体，`--ffmpeg` 指定编码器。成品保存在 Git 忽略的 `regular-stars/video-output`。十字的灰线和绿线表示滑动中线，画面抽样展示真实姿态。
 
-```bash
-python regular-stars/scripts/generate_rotation_videos.py
+## 可选的数值搜索
+
+在 `regular-stars/research` 中用 CMake 3.20 或更高版本编译两套 C++20 动态库。核验已发布的上界无需编译。每次实验请使用新的输出文件名。
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+python search.py 8 build/test8 --asym --q 4 --it 30
+python enclose.py build/test8_03.json build/outer8.json --verify
+python optim_wings.py build/trial-cross.json --q 8 16 --it 30
+python bound_wings.py seeds/wings/w0600.json build/wfold2.json --fold --q 110 --eps 3e-7 --verify
+python verify_recipe.py build/wfold2.json
 ```
 
-部分历史种子导入／早期预览脚本保留原工作区或外部压缩包路径，以上可移植
-复算不依赖它们；所需候选和搜索种子已随仓库保存。没有重新分发第三方压缩包
-及其源码项目。
+[search.py](research/search.py)用 [active.cpp](research/active.cpp) 计算可见边界对面积的贡献，联合调整中心和提升角，随后用独立的[折叠曲线计算](../multi-shape-envelope-search/geometry.py)作数值复核。[enclose.py](research/enclose.py)提出多边形供整数程序验证。新候选若不通过，可能需要更细的划分或更大余量。四射线的通用搜索从早期直接运动出发，现有滑动模型请用 [optim_wings.py](research/optim_wings.py)。最后两条命令从保留的节点重建十字外包并复核，不依赖刚才的试验搜索。局部优化重跑时可能得到不同节点。
 
-## 历史数据与证书
+## 历史资料
 
-原 `n3/`、`n4-cross/`、`n5/`、`n6/` 中的候选及 result.json 原样保留，
-它们是**历史基线**，不是当前结果索引。原网页保存在
-[legacy-rotation-player.html](legacy-rotation-player.html)，旧完整说明和旧图
-见[历史模块 README](../docs/history/regular-stars.original.zh-CN.md)。
-
-四射线次要精确证书不变：
-
-$$
-A\le2.01915837676665297256871<2.02.
-$$
-
-它认证的是自己的构造，不是新的 2.0165604 数值运动。历史三射线 1.7675370
-的窄区间仍以已保存可见循环正确为条件，详见主 README。
-
-```bash
-python regular-stars/n4-cross/verify_unit_certificate.py regular-stars/n4-cross/cross_strict_certificate_base_half_length.json --result results/cross_strict.generated.json
-
-# 显式历史模式，不会覆盖当前网页
-python regular-stars/scripts/build_rotation_player.py --legacy
-node regular-stars/scripts/test_rotation_player.mjs --legacy
-```
-
-所有构建与复算命令都不会自动 commit、push 或部署网站。
+- [九月播放器](rotation-player-2026-09.html)和[九月数据索引](constructions-2026-09.json)保留早期射线对照和两种[实心多边形候选](../multi-shape-envelope-search/README.md)。
+- [最早的播放器](legacy-rotation-player.html)、[三射线](n3/)、[四射线](n4-cross/)、[五射线](n5/)、[六射线](n6/)保存了旧轨迹和证书。旧脚本位于 [scripts](scripts/)。给播放器生成和控件测试命令加入 `--legacy` 即可选择原版。
+- 另见[尖刺研究](../star-spike-structure/THEORY.md)、[历史模块说明](../docs/history/regular-stars.original.zh-CN.md)和[最初的解析计算](../docs/TECHNICAL.zh-CN.md)。

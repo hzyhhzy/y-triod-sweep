@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="regular-star-sweeps-v4">
+<title>Rotating regular stars · 3–8 rays</title>
+<style>
+__BASE_CSS__
+header .title{gap:12px}
+h1{font-weight:680}
+header p{font-size:12px}
+#logoArms{stroke:var(--arm);stroke-width:2.6;stroke-linecap:round;fill:none}
+.variant span::before{display:none}
+.variant span svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;fill:none}
+.variant span{white-space:nowrap}
+.variant[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--primary)}
+.variant b{font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:.012em}
+.variant{padding:7px 12px;min-height:38px}
+#numbers .metric:last-child dd{color:var(--trace)}
+#legendTip .c{background:repeating-linear-gradient(90deg,var(--tip) 0px 2px,transparent 2px 4px);height:9px;border-radius:0}
+#traceKey{height:2px}
+#guide output{font-size:14px;font-variant-numeric:tabular-nums;color:var(--primary)}
+#summary #observation{color:var(--text)}
+#summary p{line-height:1.55}
+#stage{overflow:hidden}
+#scaleNote{max-width:63%}
+#optionRow #tips+span{color:var(--tip)}
+#optionRow label{min-height:19px}
+#summary .row{flex-wrap:wrap}
+.link{color:var(--primary);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#formula{font-size:13px;font-variant-numeric:tabular-nums;max-width:100%;line-height:1.6;overflow-wrap:anywhere}
+#tipText,#scaleNote{font-variant-numeric:tabular-nums}
+#sourceName{overflow-wrap:anywhere}
+#microLabel{white-space:nowrap}
+#angle{font-family:"Segoe UI",system-ui,sans-serif}
+#crossDetail{padding:9px 12px;background:var(--soft);border-radius:9px;line-height:1.5;font-size:12px;margin:8px 0}
+#crossDetail p{margin:3px 0;line-height:1.5}
+#crossDetail .sum{color:var(--text);font-weight:550}
+#tipMsg{font-size:11px;font-weight:500;color:var(--tip);line-height:1.4;display:block;max-width:230px}
+@media(max-width:900px) and (min-width:601px){
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .variant{flex-direction:column;padding:5px;gap:1px}
+ .variant span svg{width:17px;height:17px}
+ aside section:nth-child(2){padding-top:15px}
+ aside #numbers{gap:2px}
+}
+@media(max-width:600px){
+ .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .variant{padding:6px 1px;gap:2px}
+ .variant span{gap:5px}
+ .variant span svg{width:16px;height:16px}
+ .variant b{font-size:13px}
+ #tipMsg{font-size:10px;max-width:146px}
+ #microRow button{font-size:11px}
+ header .title{gap:4px}
+}
+.solid b:before{content:"≈";font-size:14px}
+#interval{font-size:12px;font-weight:600;white-space:nowrap}
+#intervalRow dt{font-size:11px}
+.solids{grid-template-columns:1fr 1fr;margin-bottom:10px}
+.solids .variant{padding:6px 4px;flex-direction:column;gap:2px}
+.solids .variant span{gap:4px}
+.solids .variant svg{width:15px;height:15px}
+.solids .variant b{font-size:13px}
+#theory .formula{font-variant-numeric:tabular-nums;font-weight:600;color:var(--primary)}
+@media(min-width:901px){
+ .choices:not(.solids){grid-template-columns:1fr 1fr;gap:6px}
+ .choices:not(.solids) .variant{flex-direction:column;padding:6px 5px;gap:1px}
+ .choices:not(.solids) .variant span svg{width:18px;height:18px}
+}
+@media(max-width:375px){#intervalRow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="title">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+   <circle cx="20" cy="20" r="19" fill="var(--tint)" stroke="var(--rule)"/>
+   <g transform="rotate(-23 20 20)">
+    <path id="logoArms" d="M20 7V33M7 20H20"/>
+    <path stroke="var(--orange)" stroke-linecap="round" stroke-width="2.9" d="M20 20H33"/>
+   </g>
+  </svg>
+  <div><h1 data-i="title">Rotating regular stars</h1><p><span id="subtitle">3–8 rays · Unit arms · One full rotation</span> &nbsp;·&nbsp; <a href="https://github.com/hzyhhzy/y-triod-sweep" rel="noopener noreferrer" target="_blank" data-i="repo">Project on GitHub ↗</a></p></div>
+ </div>
+ <button type="button" id="lang">中文</button>
+</header>
+<div class="workspace">
+ <div class="player">
+  <div class="stage" id="stage">
+   <canvas id="backdrop" aria-hidden="true"></canvas>
+   <canvas id="motion" role="img" data-a="canvas"></canvas>
+   <div class="zoomers">
+    <button id="minus" data-a="out"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10H16"/></svg></button>
+    <output id="zoom">1×</output>
+    <button id="plus" data-a="in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10H16M10 4V16"/></svg></button>
+    <button id="home" data-a="fit"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8V3H8 M12 3H17V8 M17 12V17H12 M8 17H3V12"/></svg></button>
+   </div>
+   <div id="readout"><strong id="angle" data-a="angle">0.0000000°</strong><span id="direction"></span></div>
+  </div>
+  <div class="keys">
+   <span><i class="s"></i><span id="legendBase"></span></span>
+   <span id="legendTip"><i class="c"></i><span id="tipText"></span></span>
+   <span id="legendArm"><i class="o"></i><span id="tagLabel"></span></span>
+   <span id="legendPath"><i id="traceKey" class="t"></i><span id="pathText"></span></span>
+  </div>
+  <div class="controls"><div class="meter">
+    <div class="tools">
+     <label for="progress"><strong data-i="progress"></strong></label>
+     <label class="switch"><input id="single" type="checkbox" role="switch" checked><span data-i="single"></span></label>
+    </div>
+    <output id="progressValue" for="progress">0.000%</output>
+   </div>
+   <input id="progress" min="0" max="1" step="any" value="0" type="range" data-a="progress">
+   <div class="transport">
+    <div class="tools">
+     <button id="play"><svg viewBox="0 0 20 20" fill="currentColor"><path id="playIcon" d="M4 2L18 10L4 18Z"/></svg><span id="playText"></span></button>
+     <div class="steps">
+     <button class="icon" id="prev" data-a="prev"><svg viewBox="0 0 20 20" stroke="currentColor" fill="currentColor" stroke-width="1.4"><path d="M4 3V17M16 4L7 10L16 16Z"/></svg></button>
+     <button class="icon" id="next" data-a="next"><svg viewBox="0 0 20 20" stroke="currentColor" fill="currentColor" stroke-width="1.4"><path d="M16 3V17M4 4L13 10L4 16Z"/></svg></button>
+     <button class="icon" id="rewind" data-a="reset"><svg viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M3 4V9H8M3.4 8.5A7 7 0 1 1 4 14"/></svg></button>
+     </div>
+     <select id="speed" data-a="speed">
+      <option value=".05">0.05×</option><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+     </select>
+    </div>
+    <span id="loop" class="hint"></span>
+   </div>
+
+   <div id="microRow">
+    <button id="micro" aria-pressed="false"><b aria-hidden="true">⌖</b><span id="microLabel"></span></button>
+    <span id="segSub"></span>
+    <div id="segment"><button id="jumpLabel" aria-expanded="false" aria-controls="seekBox" data-a="goSegment"><span id="indexText"></span><span aria-hidden="true">↗</span></button></div>
+    <div id="localArea" hidden>
+     <div class="row"><span id="localNotice"></span><output id="localValue" for="local"></output></div>
+     <input type="range" id="local" min="0" max="1" step="any" value="0" data-a="localSeek">
+    </div>
+    <form id="seekBox" hidden>
+     <label for="address" id="addressName"></label>
+     <input type="text" id="address" inputmode="numeric" spellcheck="false" autocomplete="off" pattern="[0-9, ]+" required>
+     <button type="submit" data-i="jump"></button>
+     <p class="hint" id="seekHint"></p>
+    </form>
+   </div>
+  </div>
+ </div>
+ <aside>
+  <section>
+   <div class="row"><h2 data-i="mode"></h2><span class="tiny" data-i="area"></span></div>
+   <div class="choices" role="group" data-a="mode">
+    __CHOICES__
+   </div>
+   <div class="row"><h2 data-i="solids"></h2><span class="tiny" data-i="estimated"></span></div>
+   <div class="choices solids" role="group" data-a="solids">
+    __SOLIDS__
+   </div>
+   <div id="numbers">
+    <dl class="metric" id="intervalRow"><dt data-i="bounds"></dt><dd id="interval"></dd></dl>
+    <dl class="metric"><dt data-i="net"></dt><dd id="val1"></dd></dl>
+    <dl class="metric"><dt id="stat2"></dt><dd id="val2"></dd></dl>
+    <dl class="metric"><dt data-i="cycles"></dt><dd id="val3"></dd></dl>
+   </div>
+  </section>
+  <section>
+   <div class="row"><h2 data-i="inspect"></h2><button id="fit" data-i="fit"></button></div>
+   <div class="views">
+    <button id="left" data-i="left"></button>
+    <button id="right" data-i="right"></button>
+    <button id="center" data-i="center"></button>
+    <button id="reversal" data-i="reversal"></button>
+   </div>
+   <div id="optionRow">
+    <label><input type="checkbox" id="rays" checked><span id="objectLabel"></span></label>
+    <label><input type="checkbox" id="trace" checked><span id="traceText"></span></label>
+    <label id="tipsBox"><input type="checkbox" id="tips" checked><span data-i="boost"></span></label>
+    <label><input type="checkbox" id="outline" checked><span data-i="border"></span></label>
+   </div>
+   <p id="problems" data-i="hint"></p>
+  </section>
+  <section id="summary">
+   <div class="row"><h2 id="obTitle"></h2><a href="#guide" class="link" id="more" data-i="details"></a></div>
+   <p id="observation"></p>
+   <p id="note"></p>
+  </section>
+ </aside>
+</div>
+<details id="guide">
+ <summary data-i="method"></summary>
+ <div class="evidence">
+  <div>
+   <h3 id="proofLabel"></h3>
+   <output id="fullBound"></output>
+   <div id="crossDetail" hidden>
+    <p id="baseSize"></p>
+    <p id="additional"></p>
+    <p class="sum" id="sum"></p>
+   </div>
+   <p id="accuracy"></p>
+   <p id="obstruction" hidden></p>
+   <p id="thin" hidden></p>
+   <h3 data-i="how"></h3>
+   <p id="explanation"></p>
+   <p id="formula"></p>
+  </div>
+  <div>
+   <div id="theory">
+    <h3 data-i="limitTitle"></h3>
+    <p data-i="limitText"></p>
+    <p class="formula">max(2π/9, π − 207/n) ≤ Aₙ ≤ π[1 − n/(n+2)²]</p>
+    <p><a class="link" href="https://github.com/hzyhhzy/y-triod-sweep/tree/main/regular-stars/research" target="_blank" rel="noopener noreferrer" data-i="papers"></a></p>
+   </div>
+   <h3 data-i="modelHead"></h3><p id="modelText"></p>
+   <h3 data-i="timeHead"></h3><p id="timeText"></p>
+   <h3 data-i="keysHead"></h3><p data-i="keys"></p>
+  </div>
+ </div>
+ <div class="row"><span id="sourceName"></span><button id="export" data-i="download"></button></div>
+</details>
+<p id="foot" data-i="foot"></p>
+</main>
+<script type="application/json" id="rays-data">__DATA__</script>
+<script>
+"use strict";
+__MODEL__
+</script>
+<script>
+"use strict";
+/*__APP__*/
+</script>
+</body>
+</html>

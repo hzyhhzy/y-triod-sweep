@@ -650,9 +650,7 @@ def main() -> None:
     # Keep the original builder (including the thin-tongue containment fix)
     # available explicitly, but never overwrite current results with old data.
     if "--legacy" not in sys.argv:
-        if len(sys.argv) != 1:
-            raise SystemExit("The current builder has fixed display settings. Use --legacy for historical --q/--output options.")
-        builder = MODULE.parent / "multi-shape-envelope-search/build_player.py"
+        builder = MODULE / "research/build_rays.py"
         sys.path.insert(0, str(builder.parent))
         runpy.run_path(str(builder), run_name="__main__")
         return

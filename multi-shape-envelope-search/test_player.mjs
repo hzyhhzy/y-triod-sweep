@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const workspace = path.dirname(root);
-const player = path.resolve(process.env.SWEEP_PLAYER_HTML || path.join(workspace, "regular-stars/rotation-player.html"));
+const player = path.resolve(process.env.SWEEP_PLAYER_HTML || path.join(workspace, "regular-stars/rotation-player-2026-09.html"));
 const html = fs.readFileSync(player, "utf8");
 assert.ok(Buffer.byteLength(html) < 5_000_000, "self-contained player unexpectedly large");
 assert.equal(/<script\s+src=/i.test(html), false);
@@ -275,7 +275,7 @@ assert.equal(ids.progress.value, ids.progress.max); assert.match(ids.play.textCo
 ids.play.dispatch("click"); ids.play.dispatch("click"); assert.match(ids.play.textContent, /Play/);
 
 const report = {
-  player, bytes: Buffer.byteLength(html), datasets: Object.keys(data), variants: variants.length,
+  player: path.basename(player), bytes: Buffer.byteLength(html), datasets: Object.keys(data), variants: variants.length,
   checked: ["exact retained motion parameters", "unchanged old ray data", "all single-loop/full-turn endpoints",
     "pose-preserving mode conversion", "dataset-specific centre caches and every knot", "4/5/6-ray backtracking",
     "five-ray spiky source and monotone control", "five-ray research numbers and local document links",

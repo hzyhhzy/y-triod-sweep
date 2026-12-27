@@ -130,6 +130,6 @@ $$
 与 [Shen 的 Weierstrass 图像维数定理](https://arxiv.org/abs/1505.03986)。
 没有把“查找中未发现某个定理”改写成“文献中一定没有”。
 
-本地播放器：[regular-star-sweeps-preview.html](../regular-stars/rotation-player.html)。
+[当时的播放器](../regular-stars/rotation-player-2026-09.html) · [当前结果](../README.zh-CN.md)
 2026-09-13：这些研究记录和新候选已同步到研究仓库工作区；没有 commit 或 push。
 旧实验记录中的“只改本地／未改仓库”描述的是当时的研究阶段。

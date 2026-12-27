@@ -9,6 +9,8 @@ import path from "node:path";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 if (!process.argv.includes("--legacy")) {
+  await import("../research/test_ui.mjs");
+  process.argv.push("--no-report");
   await import("../../multi-shape-envelope-search/test_player.mjs");
   process.exit(0);
 }

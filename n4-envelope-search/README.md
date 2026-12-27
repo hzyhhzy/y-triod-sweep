@@ -229,11 +229,10 @@ consistency, and agreement between explicit five-sector motion and rotated
 sector unions. These are sanity checks, not a formal proof of the geometry
 library.
 
-## Local player preview
+## September player preview
 
-[`../regular-stars/rotation-player.html`](../regular-stars/rotation-player.html)
-is a standalone local copy of the existing player. It selects the new
-four-ray candidate by default; the embedded 3-, 5-, and 6-ray data are unchanged.
+The [September archive](../regular-stars/rotation-player-2026-09.html) includes the direct four-ray candidate discussed here. The [current cross](../regular-stars/research/cross-existence.md) uses recursive slides. The following details describe the earlier preview.
+
 The existing unit-loop/full-turn switch, seven-decimal angles, playback,
 1024x wheel zoom, and drag-to-pan controls are retained. The displayed centre
 trajectory includes every actual PL knot instead of cutting across corners.

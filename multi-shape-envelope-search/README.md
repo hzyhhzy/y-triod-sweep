@@ -1,22 +1,14 @@
-# Joint centre–orientation search: regular stars and filled polygons
+# Joint centre and orientation search, September archive
 
-Research checkpoint, 2026-09-08; repository integration, 2026-09-13.
-**Numerical candidates, not global minima or certified area bounds.**
+[Current motions and proofs](../regular-stars/README.md) · [September results](../regular-stars/constructions-2026-09.json)
 
-The five-ray row in the original joint-search tables below is now the
-monotone control, not the current headline. The subsequent spiky representative
-has area approximately 2.2053945; see
-[the spike follow-up](../star-spike-structure/OPTIMAL_LIMIT.md) and
-[the current six-shape index](../regular-stars/current-constructions.json).
+This September 2026 checkpoint retains numerical candidates for 3–6 rays and two solid polygons. The triangle and square still supply the current solid motions. The later [five-ray experiment](../star-spike-structure/OPTIMAL_LIMIT.md) recorded the spiky candidate near 2.2053945. For the newer certified ray bounds see the [main table](../README.md).
 
-本轮优化了 3、5、6 射线与实心正三角形、正方形。射线长度均为 1；实心多边形外接圆半径均为 1。允许角度回转，没有强制单调。三个射线候选的估计下降都超过 0.0001；两个实心多边形只得到小改进。新候选随后已加入工作区的本地预览页，两个 GitHub 仓库未改动。
+本目录保留 2026 年 9 月的数值研究。实心正三角形和正方形的轨迹仍在使用。射线的新结果见[主表](../README.zh-CN.md)。
 
-## Current interactive player
+## Archived interactive player
 
-[Open the single-file player](../regular-stars/rotation-player.html). It contains
-the updated four ray counts and two filled polygons. Each ray count also has
-its former public motion under **Published / 公开旧版**; five rays additionally
-has its earlier local monotone control. There are 11 selectable versions.
+[Open the September player](../regular-stars/rotation-player-2026-09.html) to compare the four ray counts, two filled polygons and the earlier controls. This archive has 11 selectable versions.
 
 The player keeps the path-progress slider, pose-preserving one-loop/full-turn switch, seven-decimal lifted angle, 1024x cursor-centred wheel zoom and drag pan. Filled polygons are drawn with actual filled interiors and a marked material edge, not as radial stars. The centre-path cache is keyed by the complete dataset, so switching between a 3-ray star and a triangle (or between old/new versions) cannot reuse the wrong path. New and old ray versions share a view frame for easier comparison.
 
@@ -25,7 +17,7 @@ python build_player.py
 node test_player.mjs
 ```
 
-The repository-adapted builder updates the DATA inside the current player and
+The repository-adapted builder updates the DATA inside the September player and
 its build report. The archived legacy player is an input, never an output.
 It uses q=128 fold-aware display outlines with simplification, curve-chord and
 rounding guards. The displayed outline is slightly larger than the estimated

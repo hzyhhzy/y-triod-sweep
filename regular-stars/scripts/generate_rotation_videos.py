@@ -1,4 +1,4 @@
-"""Render 15-second videos for the stored 3-, 4-, 5-, and 6-ray motions.
+"""Render 15-second videos for the stored 3- through 8-ray motions.
 
 The program reads the compact geometry embedded in the repository's standalone
 path player, so the videos use exactly the same centre paths, orientation
@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import re
 import shutil
 import subprocess
 import sys
@@ -69,19 +68,31 @@ def display_width(base_width: float, project: Projection, supersample: int = 1) 
     return max(1, round(base_width * project.width / 1920 * supersample))
 
 
+def player_geometry(repo: Path) -> dict[str, dict]:
+    """Use the same decoder, orientation and tip samples as the offline JS model."""
+    directory = repo / "regular-stars"
+    script = directory / "research" / "sample.mjs"
+    player = directory / "rotation-player.html"
+    result = subprocess.check_output(["node", script, "--geometry", "--player", player])
+    data = json.loads(result)
+    cross = data["4"]
+    cross["samples"] = {}
+    cross["sampler"] = ["node", str(script), "4", "--batch", "--player", str(player)]
+    return data
+
+
 def parse_player_data(repo: Path) -> dict[str, dict]:
-    player = repo / "regular-stars" / "rotation-player.html"
-    text = player.read_text(encoding="utf-8")
-    match = re.search(r"const DATA = (\{.*\});\r?\nconst canvas", text, re.DOTALL)
-    if not match:
-        raise ValueError(f"could not find embedded motion data in {player}")
-    data = json.loads(match.group(1))
-    keys = ["3", "4", "5", "6"]
-    if not all(key in data and data[key].get("kind", "rays") == "rays" for key in keys):
-        raise ValueError("the player does not contain the four required ray datasets")
-    # The current player also contains filled polygons and historical controls.
-    # This program still renders exactly the four requested latest ray motions.
-    return {key: data[key] for key in keys}
+    data = player_geometry(repo)
+    return {str(i): data[str(i)] for i in range(3, 9)}
+
+
+def sample_cross(dataset: dict, positions) -> None:
+    needed = sorted(set(positions) - dataset["samples"].keys())
+    if not needed:
+        return
+    raw = subprocess.check_output(dataset["sampler"], input=json.dumps(needed).encode())
+    for u, (x, y, t) in zip(needed, json.loads(raw), strict=True):
+        dataset["samples"][u] = MotionState(complex(x, y), t, u)
 
 
 def rotate(point: complex, angle: float) -> complex:
@@ -90,6 +101,9 @@ def rotate(point: complex, angle: float) -> complex:
 
 def loop_motion(dataset: dict, position: float) -> MotionState:
     n = int(dataset["n"])
+    if "sampler" in dataset:
+        sample_cross(dataset, [position])
+        return dataset["samples"][position]
     symmetry = int(dataset["symmetry"])
     base = [complex(*point) for point in dataset["base"]]
     fractions = dataset["fractions"]
@@ -115,8 +129,7 @@ def loop_motion(dataset: dict, position: float) -> MotionState:
     return MotionState(centre, (sector + local_fraction) * delta, position)
 
 
-def full_turn_motion(dataset: dict, position: float) -> MotionState:
-    n = int(dataset["n"])
+def split_loop(n: int, position: float) -> tuple[int, float]:
     if position >= 1:
         phase_repetition, local = n - 1, 1.0
     else:
@@ -126,6 +139,12 @@ def full_turn_motion(dataset: dict, position: float) -> MotionState:
         if phase_repetition > 0 and local < 1e-10:
             phase_repetition -= 1
             local = 1.0
+    return phase_repetition, local
+
+
+def full_turn_motion(dataset: dict, position: float) -> MotionState:
+    n = int(dataset["n"])
+    phase_repetition, local = split_loop(n, position)
     state = loop_motion(dataset, local)
     return MotionState(
         state.centre,
@@ -147,7 +166,10 @@ def make_projection(dataset: dict, width: int, height: int, fit: float) -> Proje
 
 
 def sample_centre_loop(dataset: dict) -> list[complex]:
-    count = max(1440, len(dataset["base"]) * int(dataset["symmetry"]) * 2)
+    if dataset["midline"]:
+        # Macro reference path only. Repeated slides are visible in the body itself.
+        return [complex(*p) for p in dataset["midline"]]
+    count = len(dataset["base"]) * int(dataset["symmetry"])
     return [loop_motion(dataset, index / count).centre for index in range(count + 1)]
 
 
@@ -178,6 +200,9 @@ def build_static_frame(
     high_project = scaled_projection(project, supersample)
     frame_high = Image.new("RGB", (high_project.width, high_project.height), BACKGROUND)
     draw = ImageDraw.Draw(frame_high)
+    for segment in dataset["hairs"]:
+        draw.line(polygon_points(segment, high_project), fill="#c94272",
+                  width=display_width(1.5, project, supersample))
     for polygon in dataset["polygons"]:
         outer = polygon_points(polygon["outer"], high_project)
         draw.polygon(outer, fill=SWEEP_FILL)
@@ -207,7 +232,7 @@ def build_static_frame(
     )
     frame = frame_high.resize((project.width, project.height), Image.Resampling.LANCZOS)
     draw = ImageDraw.Draw(frame)
-    left_label = f'{dataset["n"]}射线\n面积={dataset["area"]}'
+    left_label = f'{dataset["n"]}射线\n面积<{dataset["bound"]}'
     margin_x = round(project.width * 70 / 1920)
     margin_y = round(project.width * 52 / 1920)
     spacing = round(project.width * 10 / 1920)
@@ -382,6 +407,15 @@ def encode_video(
         f'title={dataset["n"]}射线低面积{"整周旋转" if mode == "full-turn" else "单周期运动"}',
         str(temporary),
     ]
+    def frame_position(index):
+        return min(1.0, max(0.0, (index / fps - pause_seconds) / motion_seconds))
+
+    if "sampler" in dataset:
+        positions = [frame_position(i) for i in range(frame_count)]
+        if mode == "full-turn":
+            positions = [split_loop(dataset["n"], p)[1] for p in positions]
+        sample_cross(dataset, positions)
+
     creation_flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
     process = subprocess.Popen(
         command,
@@ -396,13 +430,7 @@ def encode_video(
         previous_position: float | None = None
         frame_bytes: bytes | None = None
         for frame_index in range(frame_count):
-            current_time = frame_index / fps
-            if current_time < pause_seconds:
-                position = 0.0
-            elif current_time < pause_seconds + motion_seconds:
-                position = (current_time - pause_seconds) / motion_seconds
-            else:
-                position = 1.0
+            position = frame_position(frame_index)
             if previous_position != position:
                 frame = render_frame(
                     static_frame,
@@ -454,7 +482,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=DEFAULT_REPO)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--rays", type=int, nargs="+", choices=(3, 4, 5, 6), default=(3, 4, 5, 6))
+    parser.add_argument("--rays", type=int, nargs="+", choices=range(3, 9), default=range(3, 9))
     parser.add_argument("--height", type=int, default=2160)
     parser.add_argument("--supersample", type=int, default=2, help="geometry antialiasing factor")
     parser.add_argument("--fps", type=int, default=30)

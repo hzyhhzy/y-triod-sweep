@@ -1,5 +1,7 @@
 # Many unit rays: the optimal swept area tends to pi
 
+> [Sharper bounds and convergence in shape](../regular-stars/research/asymptotics.md) · [更新后的渐近阶与形状收敛证明](../regular-stars/research/asymptotics.md)
+
 2026-09-08. 本文给出直接的解析证明，不依赖数值优化、边界采样、有限分段、
 角度单调性、中心闭合或空间对称性。不声称此证明具有文献优先权。
 
